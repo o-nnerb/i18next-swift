@@ -96,6 +96,11 @@ i18n.addFormat("uppercase") { value, _ in .string(value.interpolationString.uppe
 The `I18nextFormatters` product provides the ones i18next ships: `number`, `currency`, `datetime`, `relativetime` and
 `list`.
 
+## Another message syntax
+
+``I18next/Options/messageFormat`` replaces interpolation and nesting with a ``MessageFormat``, as i18next's
+`i18nFormat` plugins do. The `I18nextICU` product is one, for ICU MessageFormat.
+
 ## Arrays and objects
 
 `t` returns text. Use ``I18next/object(_:_:)`` for a resource that holds an array or an object: it returns the

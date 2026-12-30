@@ -93,6 +93,8 @@ Translating is synchronous; only loading resources from a ``Backend`` is asynchr
 - ``InterpolationOptions``
 - ``I18next/Format``
 - ``I18next/FormatContext``
+- ``MessageFormat``
+- ``I18next/MessageContext``
 - ``I18next/MissingInterpolation``
 - ``I18next/MissingInterpolationHandler``
 - ``I18next/ReturnedObjectHandler``
