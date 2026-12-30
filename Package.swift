@@ -14,6 +14,7 @@ let package = Package(
         .library(name: "I18next", targets: ["I18next"]),
         .library(name: "I18nextHTTP", targets: ["I18nextHTTP"]),
         .library(name: "I18nextFormatters", targets: ["I18nextFormatters"]),
+        .library(name: "I18nextICU", targets: ["I18nextICU"]),
     ],
     dependencies: [
         // Provides `Lock` (os_unfair_lock / pthread / SRWLOCK) and `AsyncSemaphore`.
@@ -54,6 +55,13 @@ let package = Package(
                 .defaultIsolation(nil)
             ]
         ),
+        .target(
+            name: "I18nextICU",
+            dependencies: ["I18next", "I18nextFormatters"],
+            swiftSettings: [
+                .defaultIsolation(nil)
+            ]
+        ),
         .testTarget(
             name: "I18nextTests",
             dependencies: ["I18next"],
@@ -64,6 +72,13 @@ let package = Package(
         .testTarget(
             name: "I18nextFormattersTests",
             dependencies: ["I18nextFormatters"],
+            swiftSettings: [
+                .defaultIsolation(nil)
+            ]
+        ),
+        .testTarget(
+            name: "I18nextICUTests",
+            dependencies: ["I18nextICU"],
             swiftSettings: [
                 .defaultIsolation(nil)
             ]

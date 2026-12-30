@@ -6,7 +6,7 @@ A from-scratch Swift port of [i18next](https://github.com/i18next/i18next). Swif
 |---|---|
 | Platforms | macOS 12, iOS 15, tvOS 15, watchOS 9, visionOS 1, Linux, Windows |
 | Foundation | `FoundationEssentials` where it exists; the system `Foundation` on Apple SDKs (only `JSONValue` and `FileSystemBackend` import it) |
-| Dependencies | [swift-async-stream](https://github.com/o-nnerb/swift-async-stream) for `Lock` and `AsyncSemaphore` (internal import); `I18nextHTTP` also pulls [request-dl-nio](https://github.com/request-dl/request-dl-nio); `I18nextFormatters` uses Foundation (the full one on Linux) |
+| Dependencies | [swift-async-stream](https://github.com/o-nnerb/swift-async-stream) for `Lock` and `AsyncSemaphore` (internal import); `I18nextHTTP` also pulls [request-dl-nio](https://github.com/request-dl/request-dl-nio); `I18nextFormatters` and `I18nextICU` use Foundation (the full one on Linux) |
 
 Reads the i18next v4 JSON format (`key_one` / `key_other`, `key_ordinal_one`, `key_context`, `ns:key`, `{{var}}`, `$t(key)`).
 
@@ -76,6 +76,28 @@ variants listed in the DocC page). Other locales get whole-number relative times
 Apple platforms only. The remaining gaps are the number units Foundation has no `Unit` for (`day`, `week`, `month`,
 `year`, `percent`, per-compounds).
 
+## ICU MessageFormat
+
+`import I18nextICU` replaces `{{value}}` interpolation with ICU MessageFormat, as the
+[i18next-icu](https://github.com/i18next/i18next-icu) plugin does:
+
+```swift
+options.messageFormat = ICUMessageFormat()
+// "{count, plural, =0 {No files} one {# file} other {# files}}"  →  "1,500 files"
+```
+
+`{name}`, `number`, `date`, `time`, `plural` (with `offset:` and `=N`), `selectordinal` and `select` are read the way
+`intl-messageformat` reads them, apostrophe escapes included; numbers and dates are printed by the formatters above.
+Keys get no plural or context suffix, `$t()` and `{{}}` are not processed, and a message that can't be formatted is
+shown as written (or passed to `errorHandler`). Rich-text tags stay as text.
+
+It is checked against i18next with i18next-icu on 1,889 scenarios on Apple platforms. The differences: with a boolean
+argument the plugin hands back a list of pieces and the port prints the text; `date` also reads ISO 8601 text; and the
+number skeletons `compact-long` and `engineering` (like `measure-unit`, `unit-width-*`, `rounding-mode-*` and
+accounting signs) are not supported.
+
+Another syntax can be plugged in the same way, by conforming to `MessageFormat`.
+
 ## Conformance
 
 `Tests/I18nextTests/ConformanceFixtures.swift` holds 2,042 scenarios, most taken from the i18next test suite (lookup, plurals,
@@ -90,6 +112,14 @@ swift Scripts/conformance/generate.swift path/to/i18next.js 27.2.2 Tests/I18next
 
 `cases.js` holds only inputs; add a scenario there and regenerate. A known difference is listed, with its reason, in
 `ConformanceTests.swift`, and the run fails if one of them starts matching.
+
+ICU MessageFormat has its own scenarios, `cases-icu.js`, run with
+[`i18nextICU.min.js`](https://github.com/i18next/i18next-icu) as a plugin:
+
+```sh
+swift Scripts/conformance/generate.swift path/to/i18next.js 27.2.2 Tests/I18nextICUTests/ICUFixtures.swift \
+    cases-icu.js ICUFixtures path/to/i18nextICU.min.js
+```
 
 ## Plural rules
 
@@ -130,9 +160,10 @@ escaping, nesting, `returnObjects`, `joinArrays`, `returnDetails`, custom format
 `returnedObjectHandler`, `missingKeyNoValueFallbackToKey`, `useRawValueToEscape`, `hydrate`, `cloneInstance`
 (shared or forked store), and conformance with i18next 27.2.2 (2,042 scenarios, 4 known differences).
 
-Also: the `I18nextFormatters` product (`number`, `currency`, `datetime`, `relativetime`, `list`).
+Also: the `I18nextFormatters` product (`number`, `currency`, `datetime`, `relativetime`, `list`), and `messageFormat`
+(i18next's `i18nFormat`) with the `I18nextICU` product.
 
-Not yet: `i18nFormat`, and the `-u-` keyword aliases of BCP 47 tags.
+Not yet: the `-u-` keyword aliases of BCP 47 tags.
 
 Not ported, by design: `overloadTranslationOptionHandler` turns `t("key", "default")`-style positional arguments into
 an options object; `t` takes a typed `TranslationOptions`, so there is nothing to interpret (an extension can add the
