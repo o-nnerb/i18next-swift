@@ -49,6 +49,8 @@ public struct TranslationOptions: Sendable {
     var joinArraysDisabled = false
     /// Set on the options of a nested `$t(...)` call: the key whose template contained it.
     var lastKey: String?
+    /// The `$t(...)` expansions left to the top-level call, shared by everything nested in it.
+    var nestingBudget: NestingBudget?
 
     public init(
         lng: String? = nil,
@@ -120,6 +122,21 @@ public struct TranslationOptions: Sendable {
             case ("nsSeparator", .bool(false)): nsSeparator = .disabled
             default: variables[key] = value
             }
+        }
+    }
+}
+
+/// Depth alone doesn't bound nesting: keys holding several `$t(...)` each grow exponentially with it.
+final class NestingBudget: Sendable {
+    private let left: Protected<Int>
+
+    init(_ expansions: Int) { left = Protected(expansions) }
+
+    func take() -> Bool {
+        left.withLock {
+            guard $0 > 0 else { return false }
+            $0 -= 1
+            return true
         }
     }
 }

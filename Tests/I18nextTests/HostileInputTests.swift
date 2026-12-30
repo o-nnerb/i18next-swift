@@ -16,6 +16,26 @@ struct HostileInputTests {
         }
     }
 
+    @Test func nestingThatFansOutEnds() {
+        let many = { (key: String) in JSONValue.string(String(repeating: "$t(\(key))", count: 20) + "x") }
+        let i18n = makeI18n(["a": many("b"), "b": many("c"), "c": many("a")])
+        // One `x` for each of the thousand expansions, and one for the key itself.
+        #expect(i18n.t("a").count == 1001)
+        #expect(i18n.t("a", .init(context: "m")).count == 1001)
+    }
+
+    @Test(arguments: [("{\"a\":", "}"), ("[", "]")])
+    func deeplyNestedJSONIsRefused(open: String, close: String) async {
+        let document = { (depth: Int) in
+            String(repeating: open, count: depth) + "1" + String(repeating: close, count: depth)
+        }
+        await Task.detached {
+            #expect(throws: Never.self) { try JSONValue(json: document(64)) }
+            #expect(throws: DecodingError.self) { try JSONValue(json: document(65)) }
+            #expect(throws: DecodingError.self) { try JSONValue(json: document(500)) }
+        }.value
+    }
+
     @Test func aKeyWithThousandsOfSegmentsIsSaved() async {
         let i18n = makeI18n([:], saveMissing: true)
         let key = String(repeating: "a.", count: 20_000) + "b"

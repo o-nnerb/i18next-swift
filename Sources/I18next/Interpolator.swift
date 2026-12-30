@@ -14,6 +14,7 @@ public struct InterpolationOptions: Sendable {
     public var nestingPrefix = "$t("
     public var nestingSuffix = ")"
     public var nestingOptionsSeparator = ","
+    /// The most placeholders replaced in one text, and the most `$t(...)` one `t` call expands.
     public var maxReplaces = 1000
     /// A variable that isn't provided leaves `{{name}}` in place (i18next's default). When false it becomes empty.
     public var skipOnVariables = true

@@ -515,6 +515,8 @@ extension I18next {
         inherited.applyPostProcessor = false
         if inherited.lng == nil { inherited.lng = language ?? usedLng }
         let currentKey = keys.last
+        let maxExpansions = interpolator.options.maxReplaces
+        var budget = opt.nestingBudget
 
         result = interpolator.nest(
             result,
@@ -524,7 +526,11 @@ extension I18next {
                 // A key reached again from the key it was nested in ends the recursion (`a` → `b` → `a`).
                 if opt.lastKey == key, opt.context == nil { return "" }
                 guard opt.nestingDepth < 10 else { return "" }
+                let shared = budget ?? NestingBudget(maxExpansions)
+                budget = shared
+                guard shared.take() else { return "" }
                 var next = nested
+                next.nestingBudget = shared
                 next.nestingDepth = opt.nestingDepth + 1
                 next.lastKey = currentKey
                 return self.translate([key], next)

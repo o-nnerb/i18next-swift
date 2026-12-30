@@ -22,6 +22,8 @@ public enum JSONValue: Sendable, Hashable {
 // MARK: - Codable
 
 extension JSONValue: Codable {
+    /// Fails on a document nested deeper than 64 objects and arrays: decoding one recurses, and a few hundred levels
+    /// would overflow the small stack of a background thread.
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
         if container.decodeNil() {
@@ -32,12 +34,21 @@ extension JSONValue: Codable {
             self = .number(value)
         } else if let value = try? container.decode(String.self) {
             self = .string(value)
-        } else if let value = try? container.decode([JSONValue].self) {
-            self = .array(value)
         } else {
-            self = .object(try container.decode([String: JSONValue].self))
+            // Asked only of objects and arrays: building `codingPath` for every text would slow a bundle down.
+            guard decoder.codingPath.count < Self.maximumDecodingDepth else {
+                let reason = "JSON nested deeper than \(Self.maximumDecodingDepth) levels"
+                throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: reason))
+            }
+            if let value = try? container.decode([JSONValue].self) {
+                self = .array(value)
+            } else {
+                self = .object(try container.decode([String: JSONValue].self))
+            }
         }
     }
+
+    private static let maximumDecodingDepth = 64
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
