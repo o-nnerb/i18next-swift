@@ -40,6 +40,15 @@ struct ICUMessageFormatTests {
         #expect(format("{name}", ["name": "<a href='x'>&\""], using: icu) == "&lt;a href=&#39;x&#39;&gt;&amp;&quot;")
     }
 
+    @Test func escapesStringsInLists() {
+        let icu = ICUMessageFormat(escapeVariables: true)
+        let values: [String: JSONValue] = ["v": ["<b>", ["\"&", 1], "'"]]
+        let escaped = "&lt;b&gt;,&quot;&amp;,1,&#39;"
+        #expect(format("{v}", values, using: icu) == escaped)
+        #expect(format("{v, select, other {{v}}}", values, using: icu) == escaped)
+        #expect(format("{v}", values) == "<b>,\"&,1,'")
+    }
+
     @Test func choosesPluralForms() {
         #expect(format(files, ["count": 0]) == "No files")
         #expect(format(files, ["count": 1]) == "1 file")

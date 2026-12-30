@@ -35,7 +35,7 @@ is built on, and is checked against both on Apple platforms.
 - A key is looked up exactly as written: no `_one` or `_male` suffixes. The message chooses the form.
 - `{{value}}`, `$t(…)` and `skipInterpolation` have no effect.
 - Objects and arrays are returned as stored.
-- `interpolation.escapeValue` doesn't apply. Use `ICUMessageFormat(escapeVariables: true)` to HTML-escape variables.
+- `interpolation.escapeValue` doesn't apply. Use `ICUMessageFormat(escapeVariables: true)` to HTML-escape the strings in the variables, lists included. `i18next-icu` leaves lists as they are.
 - Post-processors still run.
 
 ### Syntax

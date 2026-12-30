@@ -47,7 +47,8 @@ public struct ICUMessageFormat: MessageFormat {
 
     /// - Parameters:
     ///   - styles: Named number, date and time styles.
-    ///   - escapeVariables: HTML-escapes the string variables before formatting. Off, as in `i18next-icu`.
+    ///   - escapeVariables: HTML-escapes the strings in the variables, lists included, before formatting. Off, as in
+    ///     `i18next-icu`, which only escapes a variable that is itself a string.
     ///   - requiresOtherClause: Whether `plural` and `select` must have an `other` case.
     ///   - errorHandler: What to show for a broken message or a missing variable. Without one, the message as written.
     public init(
@@ -66,17 +67,23 @@ public struct ICUMessageFormat: MessageFormat {
         do {
             let nodes = try cache.nodes(for: message, requiresOtherClause: requiresOtherClause).get()
             var values = context.values
-            if escapeVariables {
-                values = values.mapValues { value in
-                    if case .string(let text) = value { return .string(text.escapingHTML()) }
-                    return value
-                }
-            }
+            if escapeVariables { values = values.mapValues(Self.escapingHTML) }
             var output = ""
             try render(nodes, values: values, language: context.language, pound: nil, into: &output)
             return output
         } catch {
             return errorHandler?(error, message, context) ?? message
+        }
+    }
+
+    // MARK: escaping
+
+    /// A list prints its items, so they are escaped too. An object prints none of its content.
+    private static func escapingHTML(_ value: JSONValue) -> JSONValue {
+        switch value {
+        case .string(let text): return .string(text.escapingHTML())
+        case .array(let items): return .array(items.map(escapingHTML))
+        default: return value
         }
     }
 
