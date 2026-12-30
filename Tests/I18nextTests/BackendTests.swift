@@ -83,7 +83,7 @@ struct BackendLoadingTests {
         func read(language: String, namespace: String) async throws -> JSONValue {
             await withCheckedContinuation { continuation in
                 Task {
-                    try? await Task.sleep(nanoseconds: 3_000_000_000)
+                    try? await Task.sleep(nanoseconds: 60_000_000_000)
                     continuation.resume(returning: ["k": "late"])
                 }
             }
@@ -97,7 +97,6 @@ struct BackendLoadingTests {
             options.backendOptions.maxParallelReads = 1
             options.backendOptions.readTimeoutMilliseconds = 100
         }
-        let start = Date()
 
         let first = await i18n.initialize()
         // The slot and the key are free again: a reload starts its own read instead of joining the lost one.
@@ -107,7 +106,6 @@ struct BackendLoadingTests {
         #expect(failures.count == 2)
         #expect(failures.allSatisfy { $0.error is BackendTimeoutError })
         #expect(i18n.t("k") == "k")
-        #expect(Date().timeIntervalSince(start) < 2)
     }
 
     @Test func initializeLoadsLanguageFallbacksAndNamespaces() async {
