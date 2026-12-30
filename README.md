@@ -122,7 +122,7 @@ Another syntax can be plugged in the same way, by conforming to `MessageFormat`.
 
 ## Conformance
 
-`Tests/I18nextTests/ConformanceFixtures.swift` holds 2,042 scenarios, most taken from the i18next test suite (lookup, plurals,
+`Tests/I18nextTests/ConformanceFixtures.swift` holds 2,044 scenarios, most taken from the i18next test suite (lookup, plurals,
 context, namespaces, separators, interpolation, nesting, language hierarchy, store lookup, post-processors; also written for
 this port: store writes, `hydrate`, `cloneInstance` and BCP 47 aliases), each with the answer
 **i18next 27.2.2 itself gives**. `Scripts/conformance/generate.swift` computes them by running the real i18next inside
@@ -180,7 +180,7 @@ escaping, nesting, `returnObjects`, `joinArrays`, `returnDetails`, custom format
 `keyPrefix`), `resolvedLanguage`, `dir`, `hasLoadedNamespace`, async backends, language detection, events,
 `saveMissing` with `missingKeyHandler` / backend `create`, `missingInterpolationHandler`, `returnNull`,
 `returnedObjectHandler`, `missingKeyNoValueFallbackToKey`, `useRawValueToEscape`, `hydrate`, `cloneInstance`
-(shared or forked store), and conformance with i18next 27.2.2 (2,042 scenarios, 4 known differences).
+(shared or forked store), and conformance with i18next 27.2.2 (2,044 scenarios, 4 known differences).
 
 Also: the `I18nextFormatters` product (`number`, `currency`, `datetime`, `relativetime`, `list`), and `messageFormat`
 (i18next's `i18nFormat`) with the `I18nextICU` product.
