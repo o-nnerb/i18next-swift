@@ -172,12 +172,62 @@ extension JSONValue {
         }
     }
 
-    /// Returns a copy with `value` stored at `path`, creating intermediate objects as needed.
-    func setting(_ path: some Collection<String>, to value: JSONValue) -> JSONValue {
-        guard let head = path.first else { return value }
-        var object = objectValue ?? [:]
-        object[head] = (object[head] ?? .null).setting(path.dropFirst(), to: value)
-        return .object(object)
+    /// The deepest level ``setting(_:to:)`` creates: a longer path ends in one key.
+    static let maximumDepth = 100
+
+    /// Returns a copy with `value` stored at `path`, creating objects on the way, as i18next's `setPath` does.
+    ///
+    /// What is already there is kept: a text, `true` or a number other than zero on the way can't hold the rest of the
+    /// path, which then becomes one key (`"a.b"`) next to it. An empty text, zero, `false` and `null` give way.
+    func setting(_ path: [String], to value: JSONValue) -> JSONValue {
+        guard !path.isEmpty else { return value }
+        var root = self
+        if !root.isContainer { root = .object([:]) }
+        // A list at the root that can't take the path is left as it is.
+        _ = root.store(value, at: path[...], depth: 0)
+        return root
+    }
+
+    /// False when `path` can't be stored under this value, which is then unchanged.
+    private mutating func store(_ value: JSONValue, at path: ArraySlice<String>, depth: Int) -> Bool {
+        guard let head = path.first else { return false }
+        let tail = path.dropFirst()
+
+        /// The value under `head` with the rest of the path stored in it, or nil when it can't hold it.
+        func updated(_ current: JSONValue?) -> JSONValue? {
+            if tail.isEmpty { return value }
+            guard depth < Self.maximumDepth else { return nil }
+            var child = current ?? .null
+            if !child.isContainer {
+                guard !child.isTruthy else { return nil }
+                child = .object([:])
+            }
+            // Not a ternary: there the literal `nil` would be `JSONValue.null`.
+            guard child.store(value, at: tail, depth: depth + 1) else { return nil }
+            return child
+        }
+
+        switch self {
+        case .object(var object):
+            if let child = updated(object[head]) {
+                object[head] = child
+            } else {
+                object[path.joined(separator: ".")] = value
+            }
+            self = .object(object)
+            return true
+        case .array(var array):
+            // A list grows to take an index near its end; anything else becomes a key of the object around it.
+            guard let index = Int(head), index >= 0, index <= array.count + 100,
+                let child = updated(index < array.count ? array[index] : nil)
+            else { return false }
+            while array.count <= index { array.append(.null) }
+            array[index] = child
+            self = .array(array)
+            return true
+        default:
+            return false
+        }
     }
 
     /// Recursive merge. Existing leaves are replaced only when `overwrite` is true.

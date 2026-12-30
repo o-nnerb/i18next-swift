@@ -1078,6 +1078,32 @@ sessionSuite('store/addResource', __store, [
     ['i18n', 'getResource', ['en', 'translation', 'deep.er.key']],
     ['i18n', 'hasLanguageSomeTranslations', ['fr']]
 ]);
+// A text or a list on the way to a key is kept: the rest of the path becomes one key next to it.
+var __throughValues = {
+    lng: 'en', fallbackLng: 'en',
+    resources: { en: { translation: { greeting: 'Hello', list: ['a', 'b'], empty: '', zero: 0, deep: { s: 'S' } } } }
+};
+sessionSuite('store/addResource-through-a-value', __throughValues, [
+    ['i18n', 'addResource', ['en', 'translation', 'greeting.formal', 'Dear']],
+    ['i18n', 'addResource', ['en', 'translation', 'greeting.formal', 'Dearest']],
+    ['i18n', 'addResource', ['en', 'translation', 'deep.s.x.y', 'XY']],
+    ['i18n', 'addResource', ['en', 'translation', 'list.2', 'c']],
+    ['i18n', 'addResource', ['en', 'translation', 'list.0', 'A']],
+    ['i18n', 'addResource', ['en', 'translation', 'list.5', 'f']],
+    ['i18n', 'addResource', ['en', 'translation', 'empty.a', 'EA']],
+    ['i18n', 'addResource', ['en', 'translation', 'zero.a', 'ZA']],
+    ['i18n', 'toJSON'],
+    ['i18n', 't', ['greeting']],
+    ['i18n', 't', ['greeting.formal']],
+    ['i18n', 't', ['deep.s.x.y']]
+]);
+sessionSuite('store/saveMissing-through-a-value',
+    { lng: 'en', fallbackLng: 'en', saveMissing: true, resources: __throughValues.resources }, [
+    ['i18n', 't', ['greeting.formal']],
+    ['i18n', 't', ['list.5']],
+    ['i18n', 't', ['greeting']],
+    ['i18n', 'toJSON']
+]);
 sessionSuite('store/addResource-empty-key', __store, [
     ['i18n', 'addResource', ['en', 'translation', '', { whole: 'bundle' }]],
     ['i18n', 'getResourceBundle', ['en', 'translation']],
