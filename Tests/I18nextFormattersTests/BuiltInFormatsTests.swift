@@ -55,6 +55,18 @@ struct BuiltInFormatsTests {
         #expect(i18n.t("d", .init(variables: ["when": "2023-11-14T22:13:20Z"])) == "November 14, 2023")  // ISO text
     }
 
+    @Test func twoDigitHoursStayPadded() {
+        let i18n = makeI18n(["t": "{{when, datetime(hour: 2-digit; minute: 2-digit; timeZone: UTC)}}"])
+        let text = i18n.t("t", .init(variables: ["when": 32_730_000]))  // 09:05:30 UTC
+        #expect(text.hasPrefix("09:05"))
+    }
+
+    @Test func blankTextIsZeroAsInIntl() {
+        let i18n = makeI18n(["n": "{{v, number}}", "d": "{{v, datetime(timeZone: UTC)}}"])
+        #expect(i18n.t("n", .init(variables: ["v": ""])) == "0")
+        #expect(i18n.t("d", .init(variables: ["v": " "])) == "1/1/1970")
+    }
+
     @Test func relativeTimesComeFromTheLocaleDataOnEveryPlatform() {
         let i18n = makeI18n([
             "r": "{{n, relativetime(day)}}", "a": "{{n, relativetime(range: day; numeric: auto)}}",

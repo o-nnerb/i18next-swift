@@ -102,11 +102,13 @@ struct FormatOptions {
 }
 
 extension JSONValue {
-    /// A number, or text that reads as one, as `Intl.NumberFormat` accepts.
+    /// A number, or text that reads as one, as `Intl.NumberFormat` accepts (blank text is zero).
     var asNumber: Double? {
         switch self {
         case .number(let number): return number
-        case .string(let text): return Double(text.trimmingCharacters(in: .whitespaces))
+        case .string(let text):
+            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? 0 : Double(trimmed)
         case .bool(let flag): return flag ? 1 : 0
         default: return nil
         }
