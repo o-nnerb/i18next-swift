@@ -168,6 +168,38 @@ struct BuiltInFormatsTests {
         #expect(i18n.t("b", .init(variables: ["v": nil])) == "")
     }
 
+    @Test(arguments: [1e30, .infinity, -.infinity, .nan, 9_223_372_036_854_775_807, 22, 0])
+    func digitOptionsOutOfRangeKeepTheValue(digits: Double) {
+        let i18n = makeI18n(["n": "{{v, number}}"])
+        for option in [
+            "minimumIntegerDigits", "minimumFractionDigits", "maximumFractionDigits", "minimumSignificantDigits",
+            "maximumSignificantDigits",
+        ] where digits != 0 || !option.hasSuffix("FractionDigits") {
+            if digits == 22, option.hasSuffix("FractionDigits") { continue }  // up to 100
+            #expect(i18n.t("n", .init(variables: ["v": 1, option: .number(digits)])) == "1", "\(option)")
+        }
+        let written = makeI18n(["n": "{{v, number(minimumIntegerDigits: 9223372036854775807)}}"])
+        #expect(written.t("n", .init(variables: ["v": 1])) == "1")
+    }
+
+    /// `sw` has no generated data, so it goes through `RelativeDateTimeFormatter`, which takes an `Int`.
+    @Test(arguments: ["second", "minute", "hour", "day", "week", "month", "quarter", "year"])
+    func hugeRelativeTimesDoNotTrap(unit: String) {
+        let i18n = makeI18n(lng: "sw", ["n": "{{v, relativetime(\(unit))}}"])
+        for value: JSONValue in [1e300, -1e300, "1e19", 1e15, -1e15] {
+            _ = i18n.t("n", .init(variables: ["v": value]))
+        }
+        #expect(i18n.t("n", .init(variables: ["v": 1e300])).hasPrefix("1"))
+    }
+
+    @Test func unitListsLeaveBracesInItemsAlone() {
+        let i18n = makeI18n(["l": "{{- v, list(type: unit)}}"])
+        #expect(i18n.t("l", .init(variables: ["v": ["{1}", "b"]])) == "{1}, b")
+        #expect(i18n.t("l", .init(variables: ["v": ["a{1}", "{0}", "c"]])) == "a{1}, {0}, c")
+        let many = [JSONValue](repeating: "{1}{1}", count: 40)
+        #expect(i18n.t("l", .init(variables: ["v": .array(many)])).count < 400)
+    }
+
     @Test func addBuiltInFormatsRegistersThemOnAnInstance() {
         let i18n = I18next { options in
             options.lng = "en-US"

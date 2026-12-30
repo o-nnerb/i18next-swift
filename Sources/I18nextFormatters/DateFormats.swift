@@ -239,8 +239,12 @@ enum DateFormats {
         // `RelativeDateTimeFormatter` takes whole numbers, where `Intl` prints "in 2.5 days".
         guard amount == amount.rounded() else { throw FormatFailure("relative times must be whole numbers") }
 
+        // Far past any date, and still safe for `Calendar` to add up.
+        guard abs(amount) <= 1e15, let whole = Int(exactly: amount) else {
+            throw FormatFailure("relative time out of range")
+        }
         var components = DateComponents()
-        components.setValue(Int(amount), for: unit)
+        components.setValue(whole, for: unit)
         let text = formatter.localizedString(from: components)
         guard !text.isEmpty else { throw FormatFailure("\(unitName) is not supported") }  // quarters
         return .string(text)

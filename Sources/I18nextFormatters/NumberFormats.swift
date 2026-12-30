@@ -97,6 +97,9 @@ enum NumberFormats {
     private static func digitOptions(_ options: FormatOptions, style: String, currency: String?) throws -> Digits {
         var digits = Digits()
         digits.integerMinimum = try options.int("minimumIntegerDigits")
+        if let integer = digits.integerMinimum, !(1...21 ~= integer) {
+            throw FormatFailure("invalid integer digits")
+        }
 
         let minimumSignificant = try options.int("minimumSignificantDigits")
         let maximumSignificant = try options.int("maximumSignificantDigits")

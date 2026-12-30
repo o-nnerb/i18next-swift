@@ -54,8 +54,11 @@ enum ListFormats {
         let (start, middle, end, pair) = (all[offset], all[offset + 1], all[offset + 2], all[offset + 3])
 
         let isolated = items.map { isolating($0, language: language) }
+        // Only the pattern is searched: a `{1}` inside an item is text.
         func join(_ pattern: String, _ first: String, _ second: String) -> String {
-            pattern.replacingOccurrences(of: "{0}", with: first).replacingOccurrences(of: "{1}", with: second)
+            pattern.splitKeepingEmpty(on: "{0}")
+                .map { $0.splitKeepingEmpty(on: "{1}").joined(separator: second) }
+                .joined(separator: first)
         }
         switch isolated.count {
         case 0: return ""

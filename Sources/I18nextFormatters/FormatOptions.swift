@@ -26,7 +26,7 @@ struct FormatOptions {
     func int(_ name: String) throws -> Int? {
         guard let value = values[name] else { return nil }
         switch value {
-        case .number(let number) where number == number.rounded(): return Int(number)
+        case .number(let number): if let whole = Int(exactly: number) { return whole }
         case .string(let text): if let number = Int(text) { return number }
         default: break
         }
