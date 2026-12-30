@@ -35,6 +35,10 @@ await i18n.initialize()
 ```
 
 `{{lng}}` and `{{ns}}` are substituted in the path and in query values, so `i18n/{{ns}}.json?lng={{lng}}` works too.
+They are percent-encoded: a language or namespace that holds `?`, `#` or `%` can't change which path is asked for.
+
+The `headers` go with every request and stay behind on a redirect to another origin (scheme, host or port), so that
+an API key doesn't reach a server it wasn't meant for.
 
 ### Saving missing keys
 

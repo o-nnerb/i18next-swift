@@ -28,11 +28,14 @@ public struct HTTPBackend: Backend {
     /// Scheme and authority (`host[:port]`) plus an optional path prefix, e.g. `https://cdn.example.com/app`.
     public let baseURL: String
     /// Relative to `baseURL`. `{{lng}}` and `{{ns}}` are substituted in the path and in query values,
-    /// e.g. `locales/{{lng}}/{{ns}}.json` or `i18n/{{ns}}.json?lng={{lng}}`.
+    /// e.g. `locales/{{lng}}/{{ns}}.json` or `i18n/{{ns}}.json?lng={{lng}}`. They are percent-encoded, so a
+    /// language or namespace stays inside the segment or the value it is put in.
     public let loadPath: String
     /// Where missing keys are posted, relative to `baseURL`, with `{{lng}}` and `{{ns}}` substituted as in
     /// ``loadPath``. `nil` turns sending off.
     public let addPath: String?
+    /// Sent with every request. A redirect to another origin (scheme, host or port) doesn't get them, since any of
+    /// them may hold a credential.
     public let headers: [String: String]
     /// Applied to connecting and reading: the longest the server may stay silent.
     public let timeoutSeconds: Int
@@ -186,6 +189,7 @@ public struct HTTPBackend: Backend {
                 PropertyForEach(queryItems, id: \.id) { Query(name: $0.name, value: $0.value) }
                 AcceptHeader(.json)
                 PropertyForEach(headerItems, id: \.id) { CustomHeader(name: $0.name, value: $0.value) }
+                    .hiddenOnRedirect(.otherOrigins)
                 if let payload {
                     RequestMethod(.post)
                     Payload(payload)
@@ -234,20 +238,23 @@ public struct HTTPBackend: Backend {
         language: String,
         namespace: String
     ) -> (path: String, query: [(String, String)]) {
-        func expand(_ text: String) -> String {
+        func expand(_ text: String, language: String, namespace: String) -> String {
             text.splitKeepingEmpty(on: "{{lng}}").joined(separator: language)
                 .splitKeepingEmpty(on: "{{ns}}").joined(separator: namespace)
         }
 
         let parts = template.splitKeepingEmpty(on: "?")
-        let path = expand(parts[0]).trimmingSlashes()
+        // RequestDL reads `?` in a path as the start of a query and keeps the escapes it finds, so what comes from
+        // the caller is encoded before it gets there. Query values are encoded by RequestDL.
+        let path = expand(parts[0], language: language.asPathText, namespace: namespace.asPathText).trimmingSlashes()
         guard parts.count > 1 else { return (path, []) }
 
         let items = parts.dropFirst().joined(separator: "?").splitKeepingEmpty(on: "&").compactMap {
             pair -> (String, String)? in
             guard !pair.isEmpty else { return nil }
             let halves = pair.splitKeepingEmpty(on: "=")
-            return (halves[0], expand(halves.dropFirst().joined(separator: "=")))
+            let value = halves.dropFirst().joined(separator: "=")
+            return (halves[0], expand(value, language: language, namespace: namespace))
         }
         return (path, items)
     }
@@ -275,6 +282,25 @@ public enum HTTPBackendError: Error, Sendable {
 }
 
 extension String {
+    /// The text as part of one path segment: every byte that is not allowed there (RFC 3986 `pchar`), `%` included,
+    /// becomes a `%XX` escape.
+    fileprivate var asPathText: String {
+        let allowed = Set("-._~!$&'()*+,;=:@".utf8)
+        let digits = Array("0123456789ABCDEF")
+        var result = ""
+        for byte in utf8 {
+            let scalar = Unicode.Scalar(byte)
+            if byte < 0x80, scalar.properties.isAlphabetic || ("0"..."9").contains(scalar) || allowed.contains(byte) {
+                result.unicodeScalars.append(scalar)
+            } else {
+                result.append("%")
+                result.append(digits[Int(byte >> 4)])
+                result.append(digits[Int(byte & 0xF)])
+            }
+        }
+        return result
+    }
+
     fileprivate func trimmingSlashes() -> String {
         var slice = Substring(self)
         while slice.first == "/" { slice = slice.dropFirst() }

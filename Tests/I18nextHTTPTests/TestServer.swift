@@ -24,6 +24,8 @@ final class TestServer: Sendable {
     struct Response: Sendable {
         var status = 200
         var body = "{}"
+        /// The `Location` header of a redirect.
+        var location: String?
         /// Sends the head, then one byte of the body every 100 ms, never reaching the length it announced.
         var trickles = false
     }
@@ -147,6 +149,7 @@ final class TestServer: Sendable {
                 headers.add(name: "Content-Length", value: "\(payload.readableBytes)")
             }
             headers.add(name: "Connection", value: "close")
+            if let location = response.location { headers.add(name: "Location", value: location) }
 
             let status = HTTPResponseStatus(statusCode: response.status)
             if response.trickles {

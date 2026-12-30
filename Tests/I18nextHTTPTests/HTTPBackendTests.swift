@@ -72,6 +72,58 @@ struct HTTPBackendTests {
         #expect(i18n.t("k") == "v")
     }
 
+    @Test func aRedirectToAnotherOriginDoesNotTakeTheCustomHeaders() async throws {
+        let elsewhere = try TestServer { _, _ in ok(#"{"k":"v"}"#) }
+        defer { elsewhere.stop() }
+        let target = "\(elsewhere.baseURL)/moved.json"
+        let server = try TestServer { _, _ in .init(status: 302, location: target) }
+        defer { server.stop() }
+
+        let backend = try HTTPBackend(baseURL: server.baseURL, headers: ["X-Api-Key": "secret"], timeoutSeconds: 5)
+        let bundle = try await backend.read(language: "pt", namespace: "translation")
+
+        #expect(bundle == ["k": "v"])
+        #expect(server.requests.first?.headers["x-api-key"] == "secret")
+        let moved = try #require(elsewhere.requests.first, "\(server.summary)")
+        #expect(moved.headers["x-api-key"] == nil)
+        #expect(moved.headers["accept"]?.contains("application/json") == true)
+    }
+
+    @Test func aRedirectOnTheSameOriginKeepsTheCustomHeaders() async throws {
+        let server = try TestServer { request, _ in
+            request.path == "/moved.json" ? ok(#"{"k":"v"}"#) : .init(status: 302, location: "/moved.json")
+        }
+        defer { server.stop() }
+
+        let backend = try HTTPBackend(baseURL: server.baseURL, headers: ["X-Api-Key": "secret"], timeoutSeconds: 5)
+        _ = try await backend.read(language: "pt", namespace: "translation")
+
+        #expect(server.requests.map(\.path) == ["/locales/pt/translation.json", "/moved.json"])
+        #expect(server.requests.last?.headers["x-api-key"] == "secret")
+    }
+
+    @Test func languageAndNamespaceStayInsideTheirSegment() async throws {
+        let server = try TestServer { _, _ in ok("{}") }
+        defer { server.stop() }
+
+        let backend = try HTTPBackend(
+            baseURL: server.baseURL,
+            loadPath: "locales/{{lng}}/{{ns}}.json?lng={{lng}}",
+            timeoutSeconds: 5
+        )
+        _ = try await backend.read(language: "x?admin=1", namespace: "a#b")
+        _ = try await backend.read(language: "%2e%2e%2f", namespace: "é b")
+        _ = try await backend.read(language: "sr@latin", namespace: "a:b")
+
+        #expect(
+            server.requests.map(\.target) == [
+                "/locales/x%3Fadmin=1/a%23b.json?lng=x?admin%3D1",
+                "/locales/%252e%252e%252f/%C3%A9%20b.json?lng=%252e%252e%252f",
+                "/locales/sr@latin/a:b.json?lng=sr%40latin",
+            ]
+        )
+    }
+
     @Test func notFoundIsFinalAndNotRetried() async throws {
         let server = try TestServer { _, _ in .init(status: 404, body: "nope") }
         defer { server.stop() }
