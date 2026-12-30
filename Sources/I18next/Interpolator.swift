@@ -136,7 +136,8 @@ struct Interpolator: Sendable {
         var unescaped = false
         if !unescapeSuffix.isEmpty {
             let suffix = unescapeSuffix.unicodeScalars
-            if name.unicodeScalars.count > suffix.count, name.unicodeScalars.suffix(suffix.count).elementsEqual(suffix) {
+            if name.unicodeScalars.count > suffix.count, name.unicodeScalars.suffix(suffix.count).elementsEqual(suffix)
+            {
                 name = String(name.unicodeScalars.dropLast(suffix.count))
                 unescaped = true
             }
@@ -367,7 +368,10 @@ struct Interpolator: Sendable {
     }
 
     /// `( … )` holding no other parentheses, with quoted strings allowed inside.
-    private func skipParenthesisGroup(in scalars: String.UnicodeScalarView, openingAt open: String.Index)
+    private func skipParenthesisGroup(
+        in scalars: String.UnicodeScalarView,
+        openingAt open: String.Index
+    )
         -> String.Index?
     {
         var index = scalars.index(after: open)
@@ -429,8 +433,12 @@ struct Interpolator: Sendable {
         if inner.last != nil { inner = inner.dropLast() }  // the closing parenthesis
 
         let text = String(inner)
-        if name == "currency", !text.unicodeScalars.contains(":") { return (name, ["currency": .string(trimmed(text))]) }
-        if name == "relativetime", !text.unicodeScalars.contains(":") { return (name, ["range": .string(trimmed(text))]) }
+        if name == "currency", !text.unicodeScalars.contains(":") {
+            return (name, ["currency": .string(trimmed(text))])
+        }
+        if name == "relativetime", !text.unicodeScalars.contains(":") {
+            return (name, ["range": .string(trimmed(text))])
+        }
 
         var arguments: [String: JSONValue] = [:]
         for pair in text.unicodeScalars.split(separator: ";") {
