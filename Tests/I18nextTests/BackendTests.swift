@@ -78,6 +78,38 @@ private func makeI18n(
 
 @Suite("Backend loading")
 struct BackendLoadingTests {
+    /// Answers long after the deadline, and takes no notice of being cancelled.
+    private struct Unanswering: Backend {
+        func read(language: String, namespace: String) async throws -> JSONValue {
+            await withCheckedContinuation { continuation in
+                Task {
+                    try? await Task.sleep(nanoseconds: 3_000_000_000)
+                    continuation.resume(returning: ["k": "late"])
+                }
+            }
+        }
+    }
+
+    @Test func aReadThatDoesNotAnswerIsGivenUp() async {
+        let i18n = I18next { options in
+            options.lng = "en"
+            options.backend = Unanswering()
+            options.backendOptions.maxParallelReads = 1
+            options.backendOptions.readTimeoutMilliseconds = 100
+        }
+        let start = Date()
+
+        let first = await i18n.initialize()
+        // The slot and the key are free again: a reload starts its own read instead of joining the lost one.
+        let second = await i18n.reloadResources()
+
+        let failures = first.failures + second.failures
+        #expect(failures.count == 2)
+        #expect(failures.allSatisfy { $0.error is BackendTimeoutError })
+        #expect(i18n.t("k") == "k")
+        #expect(Date().timeIntervalSince(start) < 2)
+    }
+
     @Test func initializeLoadsLanguageFallbacksAndNamespaces() async {
         let i18n = makeI18n(backend: InMemoryBackend(sample), lng: "pt-BR") { $0.ns = ["translation", "common"] }
         #expect(i18n.t("hello") == "hello")  // nothing loaded yet

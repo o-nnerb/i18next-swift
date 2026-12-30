@@ -24,6 +24,8 @@ final class TestServer: Sendable {
     struct Response: Sendable {
         var status = 200
         var body = "{}"
+        /// Sends the head, then one byte of the body every 100 ms, never reaching the length it announced.
+        var trickles = false
     }
 
     /// The request log and the scripted answers, shared with the connection handlers on the event loop thread.
@@ -147,6 +149,21 @@ final class TestServer: Sendable {
             headers.add(name: "Connection", value: "close")
 
             let status = HTTPResponseStatus(statusCode: response.status)
+            if response.trickles {
+                headers.replaceOrAdd(name: "Content-Length", value: "1000")
+                context.writeAndFlush(
+                    wrapOutboundOut(.head(HTTPResponseHead(version: .http1_1, status: status, headers: headers))),
+                    promise: nil
+                )
+                let channel = context.channel
+                context.eventLoop.scheduleRepeatedTask(initialDelay: .zero, delay: .milliseconds(100)) { task in
+                    guard channel.isActive else { return task.cancel() }
+                    let byte = HTTPServerResponsePart.body(.byteBuffer(ByteBuffer(string: " ")))
+                    channel.writeAndFlush(byte, promise: nil)
+                }
+                context.eventLoop.scheduleTask(in: .seconds(5)) { channel.close(promise: nil) }
+                return
+            }
             context.write(
                 wrapOutboundOut(.head(HTTPResponseHead(version: .http1_1, status: status, headers: headers))),
                 promise: nil

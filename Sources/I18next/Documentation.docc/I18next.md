@@ -74,6 +74,7 @@ Translating is synchronous; only loading resources from a ``Backend`` is asynchr
 - ``Backend``
 - ``BackendOptions``
 - ``BackendError``
+- ``BackendTimeoutError``
 - ``RetryableBackendError``
 - ``LoadReport``
 - ``LoadFailure``

@@ -34,8 +34,10 @@ public struct HTTPBackend: Backend {
     /// ``loadPath``. `nil` turns sending off.
     public let addPath: String?
     public let headers: [String: String]
-    /// Applied to connecting and reading.
+    /// Applied to connecting and reading: the longest the server may stay silent.
     public let timeoutSeconds: Int
+    /// The longest one request may take from start to end, however steadily the answer arrives.
+    public let resourceTimeoutSeconds: Int
 
     private let scheme: URLScheme
     private let host: String
@@ -46,9 +48,13 @@ public struct HTTPBackend: Backend {
         loadPath: String = "locales/{{lng}}/{{ns}}.json",
         addPath: String? = "locales/add/{{lng}}/{{ns}}",
         headers: [String: String] = [:],
-        timeoutSeconds: Int = 10
+        timeoutSeconds: Int = 10,
+        resourceTimeoutSeconds: Int = 30
     ) throws(HTTPBackendError) {
         guard timeoutSeconds > 0 else { throw .invalidConfiguration("timeoutSeconds must be positive") }
+        guard resourceTimeoutSeconds > 0 else {
+            throw .invalidConfiguration("resourceTimeoutSeconds must be positive")
+        }
 
         let rest: Substring
         if baseURL.hasPrefix("https://") {
@@ -71,6 +77,7 @@ public struct HTTPBackend: Backend {
         self.addPath = addPath
         self.headers = headers
         self.timeoutSeconds = timeoutSeconds
+        self.resourceTimeoutSeconds = resourceTimeoutSeconds
         self.host = authority
         self.pathPrefix = String(rest[authorityEnd...]).trimmingSlashes()
     }
@@ -170,6 +177,7 @@ public struct HTTPBackend: Backend {
         let scheme = scheme
         let host = host
         let timeout = Int64(timeoutSeconds)
+        let resourceTimeout = Int64(resourceTimeoutSeconds)
 
         do {
             return try await DataTask {
@@ -183,6 +191,7 @@ public struct HTTPBackend: Backend {
                     Payload(payload)
                 }
                 Timeout(.seconds(timeout))
+                Timeout(.seconds(resourceTimeout), for: .resource)
                 Session().requiredExecutor(Self.executor)
             }
             .result()

@@ -53,6 +53,7 @@ they come back in the `LoadReport`, and translation keeps falling through the la
 - Failed bundles (`pt-BR` when only `pt` exists) aren't requested again until `reloadResources()`.
 - Errors conforming to `RetryableBackendError` are retried with exponential back-off (`maxRetries`, `retryDelayMilliseconds`).
 - `maxParallelReads` caps simultaneous reads.
+- A read that takes longer than `readTimeoutMilliseconds` (60 s) is given up with `BackendTimeoutError`.
 - `resources` passed in the options disable the backend unless `partialBundledLanguages` is true, as in i18next.
 
 Included: `InMemoryBackend`, `FileSystemBackend`, and `HTTPBackend` (separate `I18nextHTTP` product).

@@ -53,6 +53,12 @@ The body holds the key and its default value (an empty string when there is none
 all of them are attempted, and ``HTTPTransientError`` or ``HTTPBackendError/unexpectedStatus(_:)`` reports the first
 failure. The connector sends each key once, without retrying.
 
+### Timeouts
+
+`timeoutSeconds` (10) is the longest the server may stay silent, and `resourceTimeoutSeconds` (30) the longest one
+request may take from start to end. Either is an ``HTTPTransientError``. The connector also gives up on a read after
+`BackendOptions/readTimeoutMilliseconds`.
+
 ### Status codes
 
 | Response | Result |

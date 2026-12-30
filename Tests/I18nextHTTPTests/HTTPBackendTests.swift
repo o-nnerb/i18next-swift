@@ -46,6 +46,19 @@ struct HTTPBackendTests {
         #expect(i18n.t("common:ok") == "Certo")
     }
 
+    @Test func aBodyThatNeverEndsHasADeadline() async throws {
+        let server = try TestServer { _, _ in .init(trickles: true) }
+        defer { server.stop() }
+
+        let backend = try HTTPBackend(baseURL: server.baseURL, timeoutSeconds: 3, resourceTimeoutSeconds: 1)
+        let error = await #expect(throws: HTTPTransientError.self) {
+            try await backend.read(language: "pt", namespace: "translation")
+        }
+
+        // The server would have gone on for five seconds, and no gap between bytes reaches `timeoutSeconds`.
+        #expect(error?.underlying.map { "\(type(of: $0))" } == "ResourceTimeoutError", "\(server.summary)")
+    }
+
     @Test func sendsAcceptAndCustomHeaders() async throws {
         let server = try TestServer { _, _ in ok(#"{"k":"v"}"#) }
         defer { server.stop() }

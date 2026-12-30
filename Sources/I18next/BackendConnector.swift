@@ -119,6 +119,43 @@ final class BackendConnector: Sendable {
         return outcome
     }
 
+    /// `backend.read` within ``BackendOptions/readTimeoutMilliseconds``. A task group would wait for a backend that
+    /// ignores cancellation, so the read is left behind instead, and what it returns later is dropped.
+    private func read(_ key: ResourceKey) async throws -> JSONValue {
+        let backend = backend
+        let limit = options.readTimeoutMilliseconds
+        guard limit > 0 else { return try await backend.read(language: key.language, namespace: key.namespace) }
+
+        let (nanoseconds, overflow) = UInt64(limit).multipliedReportingOverflow(by: 1_000_000)
+        let waiting = Protected<CheckedContinuation<JSONValue, any Error>?>(nil)
+
+        return try await withCheckedThrowingContinuation { continuation in
+            waiting.withLock { $0 = continuation }
+
+            // True for the one that answers first.
+            @Sendable func finish(_ result: Result<JSONValue, any Error>) -> Bool {
+                let continuation = waiting.withLock { waiting in
+                    defer { waiting = nil }
+                    return waiting
+                }
+                continuation?.resume(with: result)
+                return continuation != nil
+            }
+
+            let reading = Task { try await backend.read(language: key.language, namespace: key.namespace) }
+            let deadline = Task {
+                try await Task.sleep(nanoseconds: overflow ? .max : nanoseconds)
+                if finish(.failure(BackendTimeoutError(language: key.language, namespace: key.namespace))) {
+                    reading.cancel()
+                }
+            }
+            Task {
+                _ = finish(await reading.result)
+                deadline.cancel()
+            }
+        }
+    }
+
     private func readWithRetry(_ key: ResourceKey, force: Bool) async -> Outcome {
         var delay = UInt64(max(0, options.retryDelayMilliseconds))
         var attempt = 0
@@ -126,7 +163,7 @@ final class BackendConnector: Sendable {
         while true {
             do {
                 let bundle = try await readSlots.withPermit {
-                    try await self.backend.read(language: key.language, namespace: key.namespace)
+                    try await self.read(key)
                 }
                 if force {
                     store.setResourceBundle(lng: key.language, ns: key.namespace, resources: bundle)

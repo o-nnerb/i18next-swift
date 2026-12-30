@@ -31,6 +31,8 @@ For HTTP, add the `I18nextHTTP` product and use `HTTPBackend`.
 - **Transient errors are retried.** An error that conforms to ``RetryableBackendError`` is retried with exponential
   back-off, up to ``BackendOptions/maxRetries``.
 - **Reads are capped** by ``BackendOptions/maxParallelReads``.
+- **Reads have a deadline.** One that takes longer than ``BackendOptions/readTimeoutMilliseconds`` fails with
+  ``BackendTimeoutError``, and is not retried.
 - **Bundled resources win.** If you pass ``I18next/Options/resources``, the backend is ignored unless
   ``I18next/Options/partialBundledLanguages`` is true.
 
