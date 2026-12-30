@@ -8,10 +8,11 @@
 // Runs Scripts/conformance/cases.js against a real i18next, inside JavaScriptCore (no Node needed), and writes
 // the answers as a Swift file for the conformance tests.
 //
-//   swift Scripts/conformance/generate.swift <i18next.js (UMD bundle)> <i18next version> <output.swift> [cases file] [enum]
+//   swift Scripts/conformance/generate.swift <i18next.js (UMD bundle)> <i18next version> <output.swift> [cases file] [enum] [plugin.js]
 //
 // `cases file` defaults to `cases.js` and `enum` to `ConformanceFixtures`; the formatters use
-// `cases-formatters.js` and `FormatterFixtures`.
+// `cases-formatters.js` and `FormatterFixtures`, and ICU MessageFormat `cases-icu.js` and `ICUFixtures`, with
+// i18nextICU.min.js (https://github.com/i18next/i18next-icu) as the plugin.
 //
 // macOS only (JavaScriptCore). Get the bundle from https://cdn.jsdelivr.net/npm/i18next@<version>/dist/umd/i18next.js
 
@@ -20,14 +21,15 @@ import Foundation
 import JavaScriptCore
 
 let arguments = CommandLine.arguments
-guard (4...6).contains(arguments.count) else {
+guard (4...7).contains(arguments.count) else {
     FileHandle.standardError.write(
-        Data("usage: generate.swift <i18next.js> <version> <output.swift> [cases file] [enum]\n".utf8))
+        Data("usage: generate.swift <i18next.js> <version> <output.swift> [cases file] [enum] [plugin.js]\n".utf8))
     exit(2)
 }
 let (bundlePath, version, outputPath) = (arguments[1], arguments[2], arguments[3])
 let casesName = arguments.count > 4 ? arguments[4] : "cases.js"
 let enumName = arguments.count > 5 ? arguments[5] : "ConformanceFixtures"
+let pluginPath = arguments.count > 6 ? arguments[6] : nil
 
 let directory = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
 func read(_ path: String) -> String {
@@ -45,11 +47,17 @@ context.exceptionHandler = { _, exception in
 }
 context.evaluateScript("var console = { log() {}, warn() {}, error() {}, info() {}, debug() {} };")
 context.evaluateScript(read(bundlePath))  // the bundle sets `globalThis.i18next`
+if let pluginPath { context.evaluateScript(read(pluginPath)) }  // `globalThis.i18nextICU`
 context.evaluateScript(read(directory.appendingPathComponent("harness.js").path))
 context.evaluateScript(read(directory.appendingPathComponent(casesName).path))
 
 let bundleSource = read(bundlePath)
-let digest = SHA256.hash(data: Data(bundleSource.utf8)).map { String(format: "%02x", $0) }.joined()
+func sha256(_ text: String) -> String {
+    SHA256.hash(data: Data(text.utf8)).map { String(format: "%02x", $0) }.joined()
+}
+let digest = sha256(bundleSource)
+let pluginNote =
+    pluginPath.map { "\n// Plugin: \(URL(fileURLWithPath: $0).lastPathComponent), sha256 \(sha256(read($0)))" } ?? ""
 
 guard let json = context.evaluateScript("JSON.stringify(__run())")?.toString() else { exit(1) }
 precondition(!json.contains("\"\"\"#"), "fixtures contain the raw-string terminator")
@@ -63,7 +71,7 @@ let source = """
 //
 // Most scenarios come from the i18next test suite (MIT, Copyright (c) 2011-present i18next); the expected values are
 // what i18next \(version) itself answers for them.
-// Bundle: dist/umd/i18next.js, sha256 \(digest)
+// Bundle: dist/umd/i18next.js, sha256 \(digest)\(pluginNote)
 
 enum \(enumName) {
     static let i18nextVersion = "\(version)"

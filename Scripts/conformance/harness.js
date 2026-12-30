@@ -167,6 +167,18 @@ function __call(instance, kind, key, options) {
     }
 }
 
+// Named `parseErrorHandler`s for i18next-icu. ICUConformanceTests.swift implements the same ones.
+var __icuHandlers = {
+    describe: function (err, key, res) { return 'error:' + key + ':' + res; }
+};
+
+// The i18next-icu plugin with a suite's options. `generate.swift` loads it when given its bundle.
+function __plugin(options) {
+    var copy = __clone(options);
+    if (copy.parseErrorHandler) copy.parseErrorHandler = __icuHandlers[copy.parseErrorHandler];
+    return new i18nextICU(copy);
+}
+
 function __run() {
     var out = [];
     __suites.forEach(function (s) {
@@ -185,6 +197,10 @@ function __run() {
             };
             try {
                 var instance = i18next.createInstance();
+                if (s.options.plugin) {
+                    record.plugin = s.options.plugin;
+                    instance.use(__plugin(s.options.plugin));
+                }
                 var init = Object.assign({ initAsync: false, debug: false }, __withHandlers(__clone(s.init)));
                 var calls = [];
                 if (kind === 'missing') {
