@@ -64,7 +64,10 @@ extension I18next {
         // An object or array: returned only with `returnObjects`, with every leaf translated in its own right.
         var holder = found
         if found?.isTruthy != true, opt.hasDefaultValue { holder = defaultValue.map(JSONValue.string) }
-        let isObjectHit = holder?.isContainer == true && !(joinArrays != nil && holder?.isArray == true)
+        // A message format takes text only: objects and arrays come back as stored.
+        let handlesObjects = options.messageFormat == nil
+        let isObjectHit =
+            handlesObjects && holder?.isContainer == true && !(joinArrays != nil && holder?.isArray == true)
 
         if isObjectHit, !returnObjects, let handler = options.returnedObjectHandler, let holder {
             var handled = opt
@@ -90,7 +93,7 @@ extension I18next {
             return (holder.rebuilt(from: leaves), resolved)
         }
 
-        if let joinArrays, case .array(let items)? = found {
+        if handlesObjects, let joinArrays, case .array(let items)? = found {
             var joined = items.map(\.interpolationString).joined(separator: joinArrays)
             if !joined.isEmpty {
                 joined = extendTranslation(joined, keys: keys, opt: opt, resolved: resolved)
@@ -355,6 +358,8 @@ extension I18next {
         let contextSeparator = options.contextSeparator.isEmpty ? "_" : options.contextSeparator
 
         var keys = [key]
+        // The message chooses the plural or context form itself.
+        if options.messageFormat != nil { return keys }
         let plural = opt.count != nil
         let zero = plural && !opt.ordinal && opt.count == 0
         let contextual = opt.context?.isEmpty == false
@@ -419,10 +424,30 @@ extension I18next {
         )
     }
 
-    /// Interpolates and nests the text, then runs the post-processors (which also see texts that skip interpolation).
+    /// Formats the text (with the message format, or by interpolating and nesting), then runs the post-processors, which
+    /// also see texts that skip interpolation.
     func extendTranslation(_ text: String, keys: [String], opt: TranslationOptions, resolved: Resolved) -> String {
-        let output = opt.skipInterpolation ? text : interpolate(text, keys: keys, opt: opt, usedLng: resolved.usedLng)
+        let output: String
+        if let messageFormat = options.messageFormat {
+            output = messageFormat.format(text, messageContext(opt: opt, resolved: resolved))
+        } else if opt.skipInterpolation {
+            output = text
+        } else {
+            output = interpolate(text, keys: keys, opt: opt, usedLng: resolved.usedLng)
+        }
         return postProcess(output, keys: keys, opt: opt, resolved: resolved)
+    }
+
+    private func messageContext(opt: TranslationOptions, resolved: Resolved) -> MessageContext {
+        var values = options.interpolation.defaultVariables
+        for (name, value) in Interpolator.data(for: opt) { values[name] = value }
+        return MessageContext(
+            key: resolved.usedKey,
+            namespace: resolved.usedNS,
+            language: opt.lng ?? language ?? resolved.usedLng,
+            values: values,
+            options: opt
+        )
     }
 
     private func postProcess(_ text: String, keys: [String], opt: TranslationOptions, resolved: Resolved) -> String {

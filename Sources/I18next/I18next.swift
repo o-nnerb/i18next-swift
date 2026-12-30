@@ -11,6 +11,13 @@ public final class I18next: Sendable {
         public let options: [String: JSONValue]
         /// The name of the variable being formatted.
         public let variable: String
+
+        /// For calling a formatter outside a template, as a ``MessageFormat`` or a test does.
+        public init(language: String?, options: [String: JSONValue] = [:], variable: String = "value") {
+            self.language = language
+            self.options = options
+            self.variable = variable
+        }
     }
 
     /// A `{{value, name(arg: x)}}` formatter. Throwing leaves the value as it was, as in i18next.
@@ -70,6 +77,9 @@ public final class I18next: Sendable {
         /// Formatters available from the start, by lower-cased name. See the `I18nextFormatters` product for the
         /// ones i18next ships (`number`, `currency`, `datetime`, `relativetime`, `list`).
         public var formats: [String: Format] = [:]
+        /// A message syntax that replaces interpolation and nesting, as i18next's `i18nFormat` plugins do. See
+        /// ``MessageFormat`` for what else changes with one.
+        public var messageFormat: (any MessageFormat)?
         /// Post-processors available from the start, by name (case-sensitive).
         public var postProcessors: [String: PostProcessor] = [:]
         /// Post-processors applied, in order, to every translation. A call's ``TranslationOptions/postProcess``
