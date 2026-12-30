@@ -29,7 +29,7 @@ Add the package and the products you use to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/o-nnerb/i18next-swift.git", from: "0.1.2")
+    .package(url: "https://github.com/o-nnerb/i18next-swift.git", from: "0.1.3")
 ],
 targets: [
     .target(
