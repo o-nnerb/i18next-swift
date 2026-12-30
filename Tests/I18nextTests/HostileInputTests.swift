@@ -44,6 +44,60 @@ struct HostileInputTests {
         #expect(i18n.exists(key))
     }
 
+    // i18next overflows its stack on these: a leaf named `a:obj` is looked up as `obj`, its own object, in `fallbackNS`.
+    private func makeObjects(_ translation: JSONValue) -> I18next {
+        I18next { options in
+            options.lng = "en"
+            options.fallbackNS = ["translation"]
+            options.returnObjects = true
+            options.resources = ["en": ["translation": translation]]
+        }
+    }
+
+    @Test func aLeafThatLeadsBackToItsObjectKeepsItsText() async {
+        let i18n = makeObjects([
+            "obj": ["a:obj": "x"], "list": [["a:list": "y"]], "p": ["z:q": "p to q"], "q": ["z:p": "q to p"],
+        ])
+        await Task.detached {
+            #expect(i18n.object("obj") == ["a:obj": "x"])
+            #expect(i18n.object("list") == [["a:list": "y"]])
+            #expect(i18n.object("p") == ["z:q": ["z:p": "q to p"]])
+        }.value
+    }
+
+    @Test func objectsThatAllLeadToEachOtherEnd() async {
+        var objects: [String: JSONValue] = [:]
+        for name in 0..<12 {
+            let others = (0..<12).filter { $0 != name }.map { ("z:o\($0)", JSONValue.string("leaf")) }
+            objects["o\(name)"] = .object(Dictionary(uniqueKeysWithValues: others))
+        }
+        let i18n = makeObjects(.object(objects))
+        await Task.detached { #expect(i18n.object("o0").isContainer) }.value
+    }
+
+    @Test func aLongChainOfObjectsEnds() async {
+        var objects: [String: JSONValue] = [:]
+        for name in 0..<2000 { objects["o\(name)"] = ["z:o\(name + 1)": "leaf"] }
+        let i18n = makeObjects(.object(objects))
+        await Task.detached { #expect(i18n.object("o0").isContainer) }.value
+    }
+
+    @Test func aDeeplyNestedObjectIsTranslatedToTheBottom() async {
+        var tree: JSONValue = "{{v}}"
+        for _ in 0..<30 { tree = ["k": tree] }
+        let i18n = makeObjects(["tree": tree])
+        var expected: JSONValue = "1"
+        for _ in 0..<30 { expected = ["k": expected] }
+        await Task.detached { [expected] in
+            #expect(i18n.object("tree", .init(variables: ["v": 1])) == expected)
+        }.value
+    }
+
+    @Test func aLeafThatNestsItsOwnObjectEnds() async {
+        let i18n = makeObjects(["obj": ["a": "$t(obj)", "b": "$t(obj, {\"returnObjects\": true})"]])
+        await Task.detached { #expect(i18n.object("obj").isContainer) }.value
+    }
+
     @Test func aFarIndexDoesNotGrowAList() {
         let i18n = makeI18n(["list": ["a"]])
         i18n.store.addResource(lng: "en", ns: "translation", key: "list.1000000000", value: "z")

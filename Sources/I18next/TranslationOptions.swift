@@ -51,6 +51,10 @@ public struct TranslationOptions: Sendable {
     var lastKey: String?
     /// The `$t(...)` expansions left to the top-level call, shared by everything nested in it.
     var nestingBudget: NestingBudget?
+    /// The objects whose leaves are being translated.
+    var openObjects: Set<String> = []
+    /// What is left for leaves that are looked up somewhere else than inside their object.
+    var detourBudget: NestingBudget?
 
     public init(
         lng: String? = nil,

@@ -79,6 +79,11 @@ extension I18next {
         if isObjectHit, returnObjects, let holder {
             guard let separator else { return (holder, resolved) }
             let prefixKey = holder.isArray ? (resolved.exactUsedKey ?? key) : (resolved.usedKey)
+            // A leaf led back to an object that is being translated: it keeps its text, as a missing one does.
+            // i18next overflows its stack here.
+            let object = [resolved.usedLng ?? "", resolved.usedNS ?? "", prefixKey].joined(separator: "\u{0}")
+            guard !opt.openObjects.contains(object) else { return (.string(lastKey), resolved) }
+            let detours = opt.detourBudget ?? NestingBudget(Self.maximumDetours)
             var leaves = holder.containerEntries
             for index in leaves.indices {
                 let name = leaves[index].name
@@ -86,7 +91,15 @@ extension I18next {
                 var next = opt
                 next.joinArraysDisabled = true
                 next.ns = namespaces
+                next.openObjects.insert(object)
+                next.detourBudget = detours
                 if opt.hasDefaultValue, found?.isTruthy != true { next.defaultValue = nil }
+                // A name with a namespace separator sends the lookup elsewhere, from where it can go on forever
+                // without ever coming back, so those are limited.
+                let target = extractFromKey(deepKey, next)
+                if target.key != deepKey || target.namespaces != namespaces {
+                    guard opt.openObjects.count < Self.maximumDetourDepth, detours.take() else { continue }
+                }
                 let translated = translateValue([deepKey], next)
                 leaves[index].value = translated == .string(deepKey) ? leaves[index].value : translated
             }
@@ -147,6 +160,10 @@ extension I18next {
         }
         return (.string(output), resolved)
     }
+
+    private static let maximumDetours = 1000
+    /// Each level is a recursion, and a debug build on a secondary thread has room for about forty.
+    private static let maximumDetourDepth = 16
 
     // MARK: missing keys
 

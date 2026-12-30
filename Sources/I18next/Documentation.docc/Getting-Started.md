@@ -113,6 +113,9 @@ i18n.object("steps", .init(variables: ["app": "Mail"]))   // ["Open Mail", "Sign
 i18n.t("steps", .init(variables: ["app": "Mail"], joinArrays: " → "))
 ```
 
+A name inside an object that holds the namespace separator (`a:obj`) is looked up in that namespace, as in i18next.
+When it leads back to an object being translated, where i18next overflows its stack, the name keeps its text.
+
 ``I18next/Options/returnedObjectHandler`` takes over when `t` reaches an object or array and `returnObjects` is off:
 it gets the key, the value and the call's options, and whatever it returns is the result. By default `null` in the
 resources counts as missing; ``I18next/Options/returnNull`` keeps it (`t` then gives an empty string and
