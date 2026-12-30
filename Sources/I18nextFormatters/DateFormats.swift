@@ -43,6 +43,7 @@ enum DateFormats {
             ]
             let needsDate = !fields.contains { options.string($0) != nil }
             formatter.setLocalizedDateFormatFromTemplate(needsDate ? "yMd" + template : template)
+            if options.string("hour") == "2-digit" { formatter.dateFormat = paddingHour(formatter.dateFormat) }
         }
         return .string(formatter.string(from: date))
     }
@@ -54,6 +55,7 @@ enum DateFormats {
         case .number(let milliseconds): return Date(timeIntervalSince1970: milliseconds / 1000)
         case .bool(let flag): return Date(timeIntervalSince1970: flag ? 0.001 : 0)
         case .string(let text):
+            if text.allSatisfy(\.isWhitespace) { return Date(timeIntervalSince1970: 0) }
             if let milliseconds = Double(text) { return Date(timeIntervalSince1970: milliseconds / 1000) }
             let formats: [Date.ISO8601FormatStyle] = [
                 .iso8601, Date.ISO8601FormatStyle(includingFractionalSeconds: true),
@@ -63,6 +65,27 @@ enum DateFormats {
             throw FormatFailure("not a date: \(text)")
         default: throw FormatFailure("not a date")
         }
+    }
+
+    /// Foundation turns `hh` in a template into the locale's own hour width; `Intl` keeps the two digits.
+    private static func paddingHour(_ pattern: String) -> String {
+        var result = ""
+        var quoted = false
+        var previous: Character?
+        var padded = false
+        for (index, character) in zip(pattern.indices, pattern) {
+            if character == "'" { quoted.toggle() }
+            result.append(character)
+            if !quoted, !padded, "hHkK".contains(character) {
+                let next = pattern.index(after: index)
+                if previous != character, next == pattern.endIndex || pattern[next] != character {
+                    result.append(character)
+                }
+                padded = true
+            }
+            previous = character
+        }
+        return result
     }
 
     private static func style(_ name: String) -> DateFormatter.Style {
