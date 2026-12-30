@@ -42,8 +42,8 @@ extension BackendError {
     /// climb out of their root (`../`) or add segments.
     package static func isSafePathComponent(_ value: String) -> Bool {
         !value.isEmpty
-            && !value.contains("/")
-            && !value.contains("\\")
+            && !value.unicodeScalars.contains("/")
+            && !value.unicodeScalars.contains("\\")
             && value.indexRange(of: "..") == nil
     }
 }

@@ -85,8 +85,8 @@ struct Interpolator: Sendable {
             let afterOpen = rest[open.upperBound...]
 
             // `(.+?)` needs at least one character, which may itself start the suffix.
-            guard afterOpen.first != nil,
-                let close = afterOpen.dropFirst().indexRange(of: options.suffix)
+            guard !afterOpen.isEmpty,
+                let close = Substring(afterOpen.unicodeScalars.dropFirst()).indexRange(of: options.suffix)
             else {
                 output += rest[open.lowerBound...]
                 return output
@@ -95,8 +95,8 @@ struct Interpolator: Sendable {
             let expression = afterOpen[..<close.lowerBound]
             if expression.contains(where: \.isNewline) {
                 // `.` doesn't match a line break, so the search resumes one character further on.
-                output.append(rest[open.lowerBound])
-                rest = rest[rest.index(after: open.lowerBound)...]
+                output.unicodeScalars.append(rest.unicodeScalars[open.lowerBound])
+                rest = rest[rest.unicodeScalars.index(after: open.lowerBound)...]
                 continue
             }
 
@@ -134,12 +134,15 @@ struct Interpolator: Sendable {
         var name = expression
         var unescaped = false
         if !unescapeSuffix.isEmpty {
-            if name.count > unescapeSuffix.count, name.hasSuffix(unescapeSuffix) {
-                name = String(name.dropLast(unescapeSuffix.count))
+            let suffix = unescapeSuffix.unicodeScalars
+            if name.unicodeScalars.count > suffix.count, name.unicodeScalars.suffix(suffix.count).elementsEqual(suffix) {
+                name = String(name.unicodeScalars.dropLast(suffix.count))
                 unescaped = true
             }
-        } else if name.count > unescapePrefix.count, name.hasPrefix(unescapePrefix) {
-            name = String(name.dropFirst(unescapePrefix.count))
+        } else if name.unicodeScalars.count > unescapePrefix.unicodeScalars.count,
+            name.starts(withScalarsOf: unescapePrefix)
+        {
+            name = String(name.unicodeScalars.dropFirst(unescapePrefix.unicodeScalars.count))
             unescaped = true
         }
         let innerExpression = name
@@ -176,7 +179,7 @@ struct Interpolator: Sendable {
         } else {
             text = ""
         }
-        return escape && !unescaped && !isRaw ? Self.escapeHTML(text) : text
+        return escape && !unescaped && !isRaw ? text.escapingHTML() : text
     }
 
     /// i18next's `deepFindWithDefaults`: the nested path first, then keys that contain the separator.
@@ -270,10 +273,12 @@ struct Interpolator: Sendable {
 
         optionsText = interpolate(optionsText, data: Self.data(for: cloned), escape: escape, format: format)
 
-        let singles = optionsText.filter { $0 == "'" }.count
-        let doubles = optionsText.filter { $0 == "\"" }.count
+        let singles = optionsText.unicodeScalars.filter { $0 == "'" }.count
+        let doubles = optionsText.unicodeScalars.filter { $0 == "\"" }.count
         if (singles % 2 == 0 && doubles == 0) || doubles % 2 != 0 {
-            optionsText = String(optionsText.map { $0 == "'" ? "\"" : $0 })
+            var quoted = String.UnicodeScalarView()
+            quoted.append(contentsOf: optionsText.unicodeScalars.map { $0 == "'" ? "\"" : $0 })
+            optionsText = String(quoted)
         }
 
         guard case .object(let parsed)? = try? JSONValue(json: optionsText) else {
@@ -295,12 +300,12 @@ struct Interpolator: Sendable {
 
         while let range = rest.indexRange(of: separator) {
             var after = rest[range.upperBound...]
-            while after.first == " " { after = after.dropFirst() }
-            if after.first == "{" {
+            while after.unicodeScalars.first == " " { after = Substring(after.unicodeScalars.dropFirst()) }
+            if after.unicodeScalars.first == "{" {
                 current += rest[..<range.lowerBound]
                 pieces.append(current)
                 current = ""
-                rest = after.dropFirst()
+                rest = Substring(after.unicodeScalars.dropFirst())
             } else {
                 current += rest[..<range.upperBound]
                 rest = rest[range.upperBound...]
@@ -313,8 +318,9 @@ struct Interpolator: Sendable {
     /// Where formatters start after the key: after the closing `}` of an options object, else at the first
     /// format separator.
     private func formatterStart(in content: String) -> String.Index? {
-        if let open = content.firstIndex(of: "{"), let close = content.lastIndex(of: "}"), open < close {
-            return content.index(after: close)
+        let scalars = content.unicodeScalars
+        if let open = scalars.firstIndex(of: "{"), let close = scalars.lastIndex(of: "}"), open < close {
+            return scalars.index(after: close)
         }
         return content.indexRange(of: options.formatSeparator)?.lowerBound
     }
@@ -329,50 +335,53 @@ struct Interpolator: Sendable {
         var search = start
         while let prefix = text[search...].indexRange(of: options.nestingPrefix) {
             if let match = matchNesting(in: text, prefix: prefix) { return match }
-            search = text.index(after: prefix.lowerBound)
+            search = text.unicodeScalars.index(after: prefix.lowerBound)
         }
         return nil
     }
 
     private func matchNesting(in text: String, prefix: Range<String.Index>) -> NestingMatch? {
+        let scalars = text.unicodeScalars
         let contentStart = prefix.upperBound
         var index = contentStart
 
-        while index < text.endIndex {
-            if text[index...].hasPrefix(options.nestingSuffix) {
-                let end = text.index(index, offsetBy: options.nestingSuffix.count)
+        while index < scalars.endIndex {
+            if text[index...].starts(withScalarsOf: options.nestingSuffix) {
+                let end = scalars.index(index, offsetBy: options.nestingSuffix.unicodeScalars.count)
                 return NestingMatch(whole: prefix.lowerBound..<end, content: contentStart..<index)
             }
-            let character = text[index]
-            switch character {
+            let scalar = scalars[index]
+            switch scalar {
             case "\"", "'":
-                guard let closing = text[text.index(after: index)...].firstIndex(of: character) else { return nil }
-                index = text.index(after: closing)
+                guard let closing = scalars[scalars.index(after: index)...].firstIndex(of: scalar) else { return nil }
+                index = scalars.index(after: closing)
             case "(":
-                guard let after = skipParenthesisGroup(in: text, openingAt: index) else { return nil }
+                guard let after = skipParenthesisGroup(in: scalars, openingAt: index) else { return nil }
                 index = after
             default:
-                index = text.index(after: index)
+                index = scalars.index(after: index)
             }
         }
         return nil
     }
 
     /// `( … )` holding no other parentheses, with quoted strings allowed inside.
-    private func skipParenthesisGroup(in text: String, openingAt open: String.Index) -> String.Index? {
-        var index = text.index(after: open)
-        while index < text.endIndex {
-            let character = text[index]
-            switch character {
+    private func skipParenthesisGroup(in scalars: String.UnicodeScalarView, openingAt open: String.Index)
+        -> String.Index?
+    {
+        var index = scalars.index(after: open)
+        while index < scalars.endIndex {
+            let scalar = scalars[index]
+            switch scalar {
             case ")":
-                return text.index(after: index)
+                return scalars.index(after: index)
             case "(":
                 return nil
             case "\"", "'":
-                guard let closing = text[text.index(after: index)...].firstIndex(of: character) else { return nil }
-                index = text.index(after: closing)
+                guard let closing = scalars[scalars.index(after: index)...].firstIndex(of: scalar) else { return nil }
+                index = scalars.index(after: closing)
             default:
-                index = text.index(after: index)
+                index = scalars.index(after: index)
             }
         }
         return nil
@@ -396,7 +405,7 @@ struct Interpolator: Sendable {
         var index = 0
         while index < raw.count {
             var current = raw[index]
-            while current.contains("("), !current.contains(")"), index + 1 < raw.count {
+            while current.unicodeScalars.contains("("), !current.unicodeScalars.contains(")"), index + 1 < raw.count {
                 index += 1
                 current += separator + raw[index]
             }
@@ -411,22 +420,22 @@ struct Interpolator: Sendable {
     /// Values are typed like i18next does: `true`/`false` become booleans and numbers become numbers; `currency(EUR)`
     /// and `relativetime(hour)` are shorthands for `currency: EUR` and `range: hour`.
     static func parseFormat(_ specification: String) -> (String, [String: JSONValue]) {
-        guard let open = specification.firstIndex(of: "(") else {
+        guard let open = specification.unicodeScalars.firstIndex(of: "(") else {
             return (trimmed(specification).lowercased(), [:])
         }
         let name = trimmed(specification[..<open]).lowercased()
-        var inner = specification[specification.index(after: open)...]
+        var inner = specification.unicodeScalars[specification.unicodeScalars.index(after: open)...]
         if inner.last != nil { inner = inner.dropLast() }  // the closing parenthesis
 
         let text = String(inner)
-        if name == "currency", !text.contains(":") { return (name, ["currency": .string(trimmed(text))]) }
-        if name == "relativetime", !text.contains(":") { return (name, ["range": .string(trimmed(text))]) }
+        if name == "currency", !text.unicodeScalars.contains(":") { return (name, ["currency": .string(trimmed(text))]) }
+        if name == "relativetime", !text.unicodeScalars.contains(":") { return (name, ["range": .string(trimmed(text))]) }
 
         var arguments: [String: JSONValue] = [:]
-        for pair in text.split(separator: ";") {
+        for pair in text.unicodeScalars.split(separator: ";") {
             guard let colon = pair.firstIndex(of: ":") else { continue }
-            let key = trimmed(pair[..<colon])
-            var raw = trimmed(pair[pair.index(after: colon)...])
+            let key = trimmed(Substring(pair[..<colon]))
+            var raw = trimmed(Substring(pair[pair.index(after: colon)...]))
             while raw.hasPrefix("'") { raw.removeFirst() }
             while raw.hasSuffix("'") { raw.removeLast() }
 
@@ -457,26 +466,9 @@ struct Interpolator: Sendable {
     }
 
     static func trimmed(_ text: some StringProtocol) -> String {
-        var slice = Substring(text)
-        while let first = slice.first, first.isWhitespace { slice = slice.dropFirst() }
-        while let last = slice.last, last.isWhitespace { slice = slice.dropLast() }
-        return String(slice)
-    }
-
-    /// `& < > " '`. (i18next 27 no longer escapes `/`.)
-    static func escapeHTML(_ text: String) -> String {
-        var result = ""
-        result.reserveCapacity(text.count)
-        for character in text {
-            switch character {
-            case "&": result += "&amp;"
-            case "<": result += "&lt;"
-            case ">": result += "&gt;"
-            case "\"": result += "&quot;"
-            case "'": result += "&#39;"
-            default: result.append(character)
-            }
-        }
-        return result
+        var slice = Substring(text).unicodeScalars
+        while let first = slice.first, first.properties.isWhitespace { slice.removeFirst() }
+        while let last = slice.last, last.properties.isWhitespace { slice.removeLast() }
+        return String(Substring(slice))
     }
 }

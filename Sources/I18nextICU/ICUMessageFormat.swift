@@ -68,7 +68,7 @@ public struct ICUMessageFormat: MessageFormat {
             var values = context.values
             if escapeVariables {
                 values = values.mapValues { value in
-                    if case .string(let text) = value { return .string(Self.escaped(text)) }
+                    if case .string(let text) = value { return .string(text.escapingHTML()) }
                     return value
                 }
             }
@@ -210,21 +210,6 @@ public struct ICUMessageFormat: MessageFormat {
             return trimmed.isEmpty ? 0 : Double(trimmed) ?? .nan
         default: return .nan
         }
-    }
-
-    private static func escaped(_ text: String) -> String {
-        var escaped = ""
-        for character in text {
-            switch character {
-            case "&": escaped += "&amp;"
-            case "<": escaped += "&lt;"
-            case ">": escaped += "&gt;"
-            case "\"": escaped += "&quot;"
-            case "'": escaped += "&#39;"
-            default: escaped.append(character)
-            }
-        }
-        return escaped
     }
 
     // MARK: parsed messages

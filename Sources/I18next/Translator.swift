@@ -297,11 +297,12 @@ extension I18next {
         }
         if possible.isEmpty { return true }
 
-        var matched = !key.contains(where: { possible.contains($0) })
+        let stops = possible.flatMap(\.unicodeScalars)
+        var matched = !key.unicodeScalars.contains(where: { stops.contains($0) })
         if !matched, !keySeparator.isEmpty, let range = key.indexRange(of: keySeparator),
             range.lowerBound > key.startIndex
         {
-            matched = !key[..<range.lowerBound].contains(where: { possible.contains($0) })
+            matched = !key[..<range.lowerBound].unicodeScalars.contains(where: { stops.contains($0) })
         }
         return matched
     }

@@ -27,6 +27,14 @@ struct ICUMessageFormatTests {
         )
     }
 
+    @Test func escapesCharactersThatCarryAMark() {
+        let escaping = ICUMessageFormat(escapeVariables: true)
+        #expect(
+            format("{v}", ["v": "<\u{301}\"\u{200D}\u{600}<"], using: escaping)
+                == "&lt;\u{301}&quot;\u{200D}\u{600}&lt;"
+        )
+    }
+
     @Test func escapesWhenAsked() {
         let icu = ICUMessageFormat(escapeVariables: true)
         #expect(format("{name}", ["name": "<a href='x'>&\""], using: icu) == "&lt;a href=&#39;x&#39;&gt;&amp;&quot;")
