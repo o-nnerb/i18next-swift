@@ -14,6 +14,8 @@
 // `cases-formatters.js` and `FormatterFixtures`, and ICU MessageFormat `cases-icu.js` and `ICUFixtures`, with
 // i18nextICU.min.js (https://github.com/i18next/i18next-icu) as the plugin.
 //
+// Recorded in UTC, whatever the zone of the machine that runs it: a date with no `timeZone` shows local time.
+//
 // macOS only (JavaScriptCore). Get the bundle from https://cdn.jsdelivr.net/npm/i18next@<version>/dist/umd/i18next.js
 
 import CryptoKit
@@ -40,6 +42,7 @@ func read(_ path: String) -> String {
     return text
 }
 
+setenv("TZ", "UTC", 1)  // before JavaScriptCore reads it
 let context = JSContext()!
 context.exceptionHandler = { _, exception in
     FileHandle.standardError.write(Data("JS error: \(exception?.toString() ?? "?")\n".utf8))

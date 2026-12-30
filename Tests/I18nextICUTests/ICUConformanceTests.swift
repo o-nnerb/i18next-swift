@@ -90,12 +90,34 @@ struct ICUCase: Sendable, CustomTestStringConvertible {
             options.interpolation.defaultVariables = defaultVariables
         }
         var options = TranslationOptions()
-        var call = call
+        var call = inRecordedTimeZone(call)
         if case .object(let replacements)? = call.removeValue(forKey: "replace") {
             call.merge(replacements) { _, new in new }
         }
         options.apply(call)
         return i18n.object(key, options)
+    }
+
+    /// The fixtures were recorded in UTC. A style that names no time zone, which a skeleton can't, shows the
+    /// machine's local time, so the instant is moved until the local clock reads what the UTC one did.
+    private func inRecordedTimeZone(_ call: [String: JSONValue]) -> [String: JSONValue] {
+        guard id.hasPrefix("date") || id.hasPrefix("time"), !namesTimeZone, case .number(let milliseconds)? = call["d"]
+        else { return call }
+        let offset = TimeZone.current.secondsFromGMT(for: Date(timeIntervalSince1970: milliseconds / 1000))
+        var moved = call
+        moved["d"] = .number(milliseconds - Double(offset) * 1000)
+        return moved
+    }
+
+    /// Whether the style of a `{d, date, style}` or `{d, time, style}` message has a `timeZone`.
+    private var namesTimeZone: Bool {
+        let parts = message.dropFirst().dropLast().split(separator: ",")
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+        guard parts.count >= 2, case .object(let formats)? = plugin["formats"],
+            case .object(let styles)? = formats[parts[1]],
+            case .object(let options)? = styles[parts.count > 2 ? parts[2] : parts[1] == "time" ? "medium" : ""]
+        else { return false }
+        return options["timeZone"] != nil
     }
 
     /// Newer ICU releases put a narrow no-break space before `PM`, older ones a plain space. A lone argument that is
