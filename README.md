@@ -23,6 +23,27 @@ i18n.t("item", .init(count: 3))              // synchronous
 await i18n.changeLanguage("en")              // loads first, applies after; the latest request wins
 ```
 
+## Installation
+
+Add the package and the products you use to your `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/o-nnerb/i18next-swift.git", from: "0.1.0")
+],
+targets: [
+    .target(
+        name: "YourTarget",
+        dependencies: [
+            .product(name: "I18next", package: "i18next-swift"),
+            // Optional: "I18nextHTTP", "I18nextFormatters", "I18nextICU"
+        ]
+    )
+]
+```
+
+It needs Swift 6.4.
+
 ## Backends
 
 Implement `Backend.read(language:namespace:)`. Failures never throw out of `initialize()` / `changeLanguage(_:)`;
