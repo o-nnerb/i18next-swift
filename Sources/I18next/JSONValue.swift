@@ -191,12 +191,20 @@ extension JSONValue {
     /// What is already there is kept: a text, `true` or a number other than zero on the way can't hold the rest of the
     /// path, which then becomes one key (`"a.b"`) next to it. An empty text, zero, `false` and `null` give way.
     func setting(_ path: [String], to value: JSONValue) -> JSONValue {
-        guard !path.isEmpty else { return value }
         var root = self
-        if !root.isContainer { root = .object([:]) }
-        // A list at the root that can't take the path is left as it is.
-        _ = root.store(value, at: path[...], depth: 0)
+        root.set(path, to: value)
         return root
+    }
+
+    /// ``setting(_:to:)`` in place: what nothing else holds is changed without being copied.
+    mutating func set(_ path: [String], to value: JSONValue) {
+        guard !path.isEmpty else {
+            self = value
+            return
+        }
+        if !isContainer { self = .object([:]) }
+        // A list at the root that can't take the path is left as it is.
+        _ = store(value, at: path[...], depth: 0)
     }
 
     /// False when `path` can't be stored under this value, which is then unchanged.
@@ -204,41 +212,57 @@ extension JSONValue {
         guard let head = path.first else { return false }
         let tail = path.dropFirst()
 
-        /// The value under `head` with the rest of the path stored in it, or nil when it can't hold it.
-        func updated(_ current: JSONValue?) -> JSONValue? {
-            if tail.isEmpty { return value }
-            guard depth < Self.maximumDepth else { return nil }
-            var child = current ?? .null
-            if !child.isContainer {
-                guard !child.isTruthy else { return nil }
-                child = .object([:])
-            }
-            // Not a ternary: there the literal `nil` would be `JSONValue.null`.
-            guard child.store(value, at: tail, depth: depth + 1) else { return nil }
-            return child
+        /// Stores the rest of the path in `child`, or leaves it as it was when it can't hold it.
+        func place(in child: inout JSONValue) -> Bool {
+            guard depth < Self.maximumDepth else { return false }
+            if child.isContainer { return child.store(value, at: tail, depth: depth + 1) }
+            guard !child.isTruthy else { return false }
+            var fresh = JSONValue.object([:])
+            guard fresh.store(value, at: tail, depth: depth + 1) else { return false }
+            child = fresh
+            return true
         }
 
-        switch self {
-        case .object(var object):
-            if let child = updated(object[head]) {
-                object[head] = child
+        // Everything that changes is left with one owner: `self` is emptied, and a child is taken out of its
+        // container. Otherwise every key added to a bundle would copy the whole of it. (A `switch` over `self` would
+        // keep the copy alive.)
+        if case .object(var object) = self {
+            self = .null
+            if tail.isEmpty {
+                object[head] = value
             } else {
-                object[path.joined(separator: ".")] = value
+                var child = JSONValue.null
+                let slot = object.index(forKey: head)
+                if let slot { swap(&child, &object.values[slot]) }
+                if place(in: &child) {
+                    object[head] = child
+                } else {
+                    if slot != nil { object[head] = child }
+                    object[path.joined(separator: ".")] = value
+                }
             }
             self = .object(object)
             return true
-        case .array(var array):
+        }
+        if case .array(var array) = self {
             // A list grows to take an index near its end; anything else becomes a key of the object around it.
-            guard let index = Int(head), index >= 0, index <= array.count + 100,
-                let child = updated(index < array.count ? array[index] : nil)
-            else { return false }
+            guard let index = Int(head), index >= 0, index <= array.count + 100 else { return false }
+            self = .null
+            var child = JSONValue.null
+            if index < array.count { swap(&child, &array[index]) }
+            if tail.isEmpty {
+                child = value
+            } else if !place(in: &child) {
+                if index < array.count { array[index] = child }
+                self = .array(array)
+                return false
+            }
             while array.count <= index { array.append(.null) }
             array[index] = child
             self = .array(array)
             return true
-        default:
-            return false
         }
+        return false
     }
 
     /// Recursive merge. Existing leaves are replaced only when `overwrite` is true.

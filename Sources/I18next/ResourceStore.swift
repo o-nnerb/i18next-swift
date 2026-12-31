@@ -173,21 +173,37 @@ public final class ResourceStore: Sendable {
     private func setResource(lng: String, ns: String, key: String, value: JSONValue, deep: Bool, overwrite: Bool) {
         // An empty key addresses the whole bundle, which is replaced (i18next skips the key part of the path).
         let path = key.isEmpty ? [] : splitKey(key)
-        storage.withLock { resources in
-            let bundle = resources[lng]?[ns] ?? .object([:])
-            let updated: JSONValue
-            if deep, let existing = bundle.value(at: path), case .object = existing {
-                updated = bundle.setting(path, to: existing.deepExtended(with: value, overwrite: overwrite))
-            } else {
-                updated = bundle.setting(path, to: value)
-            }
-            resources[lng, default: [:]][ns] = updated
+        storage.withLock { Self.set(value, at: path, lng: lng, ns: ns, deep: deep, overwrite: overwrite, in: &$0) }
+    }
+
+    private static func set(
+        _ value: JSONValue,
+        at path: [String],
+        lng: String,
+        ns: String,
+        deep: Bool,
+        overwrite: Bool,
+        in resources: inout Resources
+    ) {
+        // Taken out while it changes, so that it isn't copied.
+        var bundle = resources[lng]?.removeValue(forKey: ns) ?? .object([:])
+        if deep, let existing = bundle.value(at: path), case .object = existing {
+            bundle.set(path, to: existing.deepExtended(with: value, overwrite: overwrite))
+        } else {
+            bundle.set(path, to: value)
         }
+        resources[lng, default: [:]][ns] = bundle
     }
 
     public func addResources(lng: String, ns: String, resources: [String: JSONValue]) {
-        for (key, value) in resources {
-            setResource(lng: lng, ns: ns, key: key, value: value, deep: false, overwrite: false)
+        let entries = resources.map { (path: $0.key.isEmpty ? [] : splitKey($0.key), value: $0.value) }
+        // Under one lock, so that no reader sees half of them.
+        if !entries.isEmpty {
+            storage.withLock { all in
+                for entry in entries {
+                    Self.set(entry.value, at: entry.path, lng: lng, ns: ns, deep: false, overwrite: false, in: &all)
+                }
+            }
         }
         changed(.added(language: lng, namespace: ns))
     }
