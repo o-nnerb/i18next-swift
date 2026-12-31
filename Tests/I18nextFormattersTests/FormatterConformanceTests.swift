@@ -85,6 +85,13 @@ private func knownDifference(for scenario: FormatterCase) -> String? {
     if template.contains("style: unit"), let unit = scenario.unit, unsupportedUnits.contains(unit) {
         return "Foundation has no `Unit` that formats like Intl's \(unit)"
     }
+    // Only shows with an hour of one digit; `hour12`, when given, decides over `hourCycle`.
+    if scenario.language == "ko-KR", template.contains("timeStyle: medium"), !template.contains("hour12: true"),
+        template.contains("hour12: false") || template.contains("hourCycle: h23"),
+        scenario.variables["d"] == .number(1_699_920_309_000)
+    {
+        return "Apple's pattern generator pads the Korean 24-hour clock, which Intl doesn't"
+    }
     return nil
 }
 

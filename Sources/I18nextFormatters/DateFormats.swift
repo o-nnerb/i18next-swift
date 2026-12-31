@@ -11,7 +11,6 @@ enum DateFormats {
 
     static func datetime(_ value: JSONValue, _ context: I18next.FormatContext) throws -> JSONValue {
         let options = FormatOptions(values: context.options)
-        let date = try self.date(from: value)
 
         let formatter = DateFormatter()
         formatter.locale = FormatOptions.locale(for: context.language)
@@ -19,16 +18,22 @@ enum DateFormats {
             // ECMA-402 treats UTC, GMT, Etc/UTC and Etc/GMT as one zone, "UTC"; Foundation's "UTC" and "GMT" are the
             // Greenwich zone instead, which names itself "GMT" and "Greenwich Mean Time".
             let canonical = ["utc", "gmt", "etc/utc", "etc/gmt"].contains(zone.lowercased()) ? "Etc/UTC" : zone
-            guard let timeZone = TimeZone(identifier: canonical) ?? TimeZone(abbreviation: zone) else {
+            let offset = offsetZone(zone)
+            guard let timeZone = offset ?? TimeZone(identifier: canonical) ?? TimeZone(abbreviation: zone) else {
                 throw FormatFailure("invalid time zone \(zone)")
             }
             formatter.timeZone = timeZone
         }
+        let date = try self.date(from: value, in: formatter.timeZone)
 
         let styles = ["full", "long", "medium", "short"]
         let dateStyle = try options.choice("dateStyle", styles)
         let timeStyle = try options.choice("timeStyle", styles)
-        let template = try componentTemplate(options)
+        let hourCycle = try options.choice("hourCycle", ["h11", "h12", "h23", "h24"])
+        // `hour12` wins over `hourCycle`, which then says nothing.
+        let hour12 = options.bool("hour12")
+        let cycle = hour12 == nil ? hourCycle.flatMap { Self.hourSymbols[$0] } : nil
+        let template = try componentTemplate(options, hour12: hour12, cycle: cycle, locale: formatter.locale)
 
         if dateStyle != nil || timeStyle != nil {
             guard template.isEmpty else {
@@ -36,6 +41,9 @@ enum DateFormats {
             }
             formatter.dateStyle = dateStyle.map(style) ?? .none
             formatter.timeStyle = timeStyle.map(style) ?? .none
+            if timeStyle != nil, hour12 != nil || cycle != nil {
+                applyHourCycle(to: formatter, hour12: hour12 ?? (cycle == "h" || cycle == "K"), cycle: cycle)
+            }
         } else {
             // `Intl` shows the date when no date or time field is asked for, a zone name being no field.
             let fields = [
@@ -44,27 +52,107 @@ enum DateFormats {
             let needsDate = !fields.contains { options.string($0) != nil }
             formatter.setLocalizedDateFormatFromTemplate(needsDate ? "yMd" + template : template)
             if options.string("hour") == "2-digit" { formatter.dateFormat = paddingHour(formatter.dateFormat) }
+            if let cycle { formatter.dateFormat = replacingHour(in: formatter.dateFormat, with: cycle) }
         }
         return .string(formatter.string(from: date))
     }
 
     /// JavaScript reads a number (or numeric text, or a boolean) as milliseconds since the epoch. Beyond what `Intl`
     /// accepts, text is also read as an ISO 8601 date, since JSON has no date type.
-    private static func date(from value: JSONValue) throws -> Date {
+    /// Text that names no zone, a date on its own included, is a time of `zone`: the one it is going to be shown in.
+    private static func date(from value: JSONValue, in zone: TimeZone) throws -> Date {
         switch value {
-        case .number(let milliseconds): return Date(timeIntervalSince1970: milliseconds / 1000)
-        case .bool(let flag): return Date(timeIntervalSince1970: flag ? 0.001 : 0)
+        case .number(let milliseconds): return try date(milliseconds: milliseconds)
+        case .bool(let flag): return try date(milliseconds: flag ? 1 : 0)
         case .string(let text):
-            if text.allSatisfy(\.isWhitespace) { return Date(timeIntervalSince1970: 0) }
-            if let milliseconds = Double(text) { return Date(timeIntervalSince1970: milliseconds / 1000) }
+            if text.allSatisfy(\.isWhitespace) { return try date(milliseconds: 0) }
+            if let milliseconds = Double(text) { return try date(milliseconds: milliseconds) }
+            let local = Date.ISO8601FormatStyle(timeZone: zone).year().month().day()
             let formats: [Date.ISO8601FormatStyle] = [
                 .iso8601, Date.ISO8601FormatStyle(includingFractionalSeconds: true),
-                Date.ISO8601FormatStyle(timeZone: .current).year().month().day(),
+                local.time(includingFractionalSeconds: true), local.time(includingFractionalSeconds: false), local,
             ]
             for style in formats { if let date = try? style.parse(text) { return date } }
             throw FormatFailure("not a date: \(text)")
         default: throw FormatFailure("not a date")
         }
+    }
+
+    /// `Intl` refuses what a JavaScript `Date` can't hold: a hundred million days to either side of 1970.
+    private static func date(milliseconds: Double) throws -> Date {
+        guard milliseconds.isFinite, abs(milliseconds) <= 8.64e15 else { throw FormatFailure("date out of range") }
+        return Date(timeIntervalSince1970: milliseconds / 1000)
+    }
+
+    /// `+03`, `-0330` or `+05:30`, the offsets `Intl` takes as a `timeZone`.
+    private static func offsetZone(_ text: String) -> TimeZone? {
+        let characters = Array(text.utf8)
+        guard let sign = characters.first, sign == UInt8(ascii: "+") || sign == UInt8(ascii: "-") else { return nil }
+        var digits = Array(characters.dropFirst())
+        if digits.count == 5, digits[2] == UInt8(ascii: ":") { digits.remove(at: 2) }
+        guard digits.count == 2 || digits.count == 4, digits.allSatisfy({ (0x30...0x39).contains($0) }) else {
+            return nil
+        }
+        let numbers = digits.map { Int($0 - 0x30) }
+        let hours = numbers[0] * 10 + numbers[1]
+        let minutes = numbers.count == 4 ? numbers[2] * 10 + numbers[3] : 0
+        guard hours < 24, minutes < 60 else { return nil }
+        let seconds = hours * 3600 + minutes * 60
+        return TimeZone(secondsFromGMT: sign == UInt8(ascii: "-") ? -seconds : seconds)
+    }
+
+    private static let hourSymbols: [String: Character] = ["h11": "K", "h12": "h", "h23": "H", "h24": "k"]
+
+    /// Rewrites the hour of a `timeStyle` pattern as `Intl` does. Going between 12 and 24 hours takes the locale's
+    /// pattern for the same fields, put where the old one was, so the words around it stay.
+    private static func applyHourCycle(to formatter: DateFormatter, hour12: Bool, cycle: Character?) {
+        let pattern: String = formatter.dateFormat
+        let timeOnly = DateFormatter()
+        timeOnly.locale = formatter.locale
+        timeOnly.dateStyle = .none
+        timeOnly.timeStyle = formatter.timeStyle
+        let time: String = timeOnly.dateFormat
+
+        var result = pattern
+        let fields = patternFields(time)
+        if fields.contains(where: { $0 == "h" || $0 == "K" }) != hour12 {
+            let template = String(
+                fields.compactMap { field -> Character? in
+                    switch field {
+                    case "h", "H", "k", "K": hour12 ? "h" : "H"
+                    case "a", "b", "B": nil
+                    default: field
+                    }
+                }
+            )
+            var replacement = DateFormatter.dateFormat(fromTemplate: template, options: 0, locale: formatter.locale)
+            // Foundation gives the hour the locale's width, where `Intl` keeps the one the pattern had.
+            if fields.filter({ "hHkK".contains($0) }).count == 2 { replacement = replacement.map(paddingHour) }
+            if let replacement, let range = pattern.range(of: time, options: .literal) {
+                result = pattern.replacingCharacters(in: range, with: replacement)
+            }
+        }
+        if let cycle { result = replacingHour(in: result, with: cycle) }
+        formatter.dateFormat = result
+    }
+
+    /// The letters of a date pattern that are fields, quoted text left out.
+    private static func patternFields(_ pattern: String) -> [Character] {
+        var quoted = false
+        return pattern.filter { character in
+            if character == "'" { quoted.toggle() }
+            return !quoted && character.isASCII && character.isLetter
+        }.map { $0 }
+    }
+
+    private static func replacingHour(in pattern: String, with symbol: Character) -> String {
+        var quoted = false
+        return String(
+            pattern.map { character in
+                if character == "'" { quoted.toggle() }
+                return !quoted && "hHkK".contains(character) ? symbol : character
+            }
+        )
     }
 
     /// Foundation turns `hh` in a template into the locale's own hour width; `Intl` keeps the two digits.
@@ -98,7 +186,12 @@ enum DateFormats {
     }
 
     /// The ICU skeleton for `weekday`, `year`, `month`, `hour`, … , or "" when none is given.
-    private static func componentTemplate(_ options: FormatOptions) throws -> String {
+    private static func componentTemplate(
+        _ options: FormatOptions,
+        hour12: Bool?,
+        cycle: Character?,
+        locale: Locale
+    ) throws -> String {
         var template = ""
 
         if let weekday = try options.choice("weekday", ["long", "short", "narrow"]) {
@@ -118,14 +211,20 @@ enum DateFormats {
             template += day == "2-digit" ? "dd" : "d"
         }
 
-        let hourCycle = try options.choice("hourCycle", ["h11", "h12", "h23", "h24"])
-        let hour12 = options.bool("hour12")
+        if let period = try options.choice("dayPeriod", ["narrow", "short", "long"]) {
+            template += ["narrow": "BBBBB", "short": "B", "long": "BBBB"][period] ?? ""
+        }
         if let hour = try options.choice("hour", ["numeric", "2-digit"]) {
             var symbol = "j"
             if let hour12 {
                 symbol = hour12 ? "h" : "H"
-            } else if let hourCycle {
-                symbol = ["h11": "K", "h12": "h", "h23": "H", "h24": "k"][hourCycle] ?? "j"
+            } else if let cycle {
+                // The pattern for 12 or 24 hours; the letter itself is put in afterwards.
+                symbol = cycle == "h" || cycle == "K" ? "h" : "H"
+            } else if options.string("dayPeriod") != nil {
+                // `j` would bring AM and PM; only a 12-hour pattern has room for "in the morning".
+                let usual = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: locale) ?? ""
+                if patternFields(usual).contains(where: { $0 == "h" || $0 == "K" }) { symbol = "h" }
             }
             template += hour == "2-digit" ? symbol + symbol : symbol
         }

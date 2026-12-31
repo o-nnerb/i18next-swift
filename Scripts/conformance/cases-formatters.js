@@ -254,3 +254,85 @@ formatSuite('format/chain', ['en-US'], [
     '{{v, number, nosuchformat}}', '{{v, NUMBER}}', '{{ v , Number }}', '{{v, number(minimumFractionDigits: 1, maximumFractionDigits: 1)}}',
     '{{v, number(minimumFractionDigits: 1.9)}}'
 ], [{ v: 1234.5678 }]);
+
+// MARK: notation on every style
+
+var __notations = [];
+['scientific', 'engineering', 'compact'].forEach(function (notation) {
+    __notations.push('{{v, number(notation: ' + notation + ')}}');
+    __notations.push('{{v, number(notation: ' + notation + '; style: currency; currency: USD)}}');
+    __notations.push('{{v, number(notation: ' + notation + '; style: percent)}}');
+});
+formatSuiteChunked('format/number[notation]', ['en-US', 'de-DE', 'pt-BR', 'ja-JP', 'hi-IN', 'ar-EG'], __notations,
+    [{ v: 1234567.891 }, { v: -45000 }, { v: 0.000123 }, { v: 0 }, { v: 999999 }]);
+
+formatSuite('format/number[notation digits]', ['en-US', 'de-DE', 'fr-FR'], [
+    '{{v, number(notation: engineering; maximumFractionDigits: 1)}}',
+    '{{v, number(notation: engineering; minimumFractionDigits: 2)}}',
+    '{{v, number(notation: engineering; maximumSignificantDigits: 2)}}',
+    '{{v, number(notation: scientific; minimumFractionDigits: 2)}}',
+    '{{v, number(notation: engineering; signDisplay: always)}}',
+    '{{v, number(notation: compact; signDisplay: always)}}',
+    '{{v, number(notation: compact; maximumFractionDigits: 2)}}',
+    '{{v, number(notation: compact; style: currency; currency: EUR; currencyDisplay: code)}}'
+], [{ v: 45678 }, { v: -999999 }, { v: 0.00045 }, { v: 1 }]);
+
+// MARK: currency digits and malformed codes
+
+var __currencies = [];
+['HUF', 'COP', 'IDR', 'ALL', 'TWD', 'PKR', 'RSD', 'IRR', 'AFN', 'LBP', 'MMK', 'MGA', 'MRU', 'SOS', 'SYP', 'YER', 'KPW', 'SLE',
+    'CLF', 'UYW', 'UGX', 'ISK', 'JPY', 'BHD', 'XAU', 'ZZZ'].forEach(function (code) {
+    __currencies.push('{{v, currency(' + code + ')}}');
+});
+formatSuiteChunked('format/currency[digits]', ['en-US', 'hu-HU', 'es-CO', 'id-ID'], __currencies, [{ v: 1234.5 }, { v: -0.7 }]);
+
+formatSuite('format/currency[digits given]', ['en-US', 'hu-HU'], [
+    '{{v, currency(currency: HUF; maximumFractionDigits: 0)}}',
+    '{{v, currency(currency: HUF; minimumFractionDigits: 1)}}',
+    '{{v, currency(currency: HUF; maximumSignificantDigits: 3)}}',
+    '{{v, currency(currency: COP; currencyDisplay: code)}}',
+    '{{v, currency(currency: IDR; currencyDisplay: name)}}',
+    '{{v, currency(currency: usd)}}',
+    '{{v, currency(EURO)}}',
+    '{{v, currency(E1)}}',
+    '{{v, currency(currency: U5D)}}'
+], [{ v: 1234.5 }]);
+
+// MARK: hours with timeStyle, zones given as offsets, day periods, dates Intl refuses
+
+var __cycles = [];
+['hour12: true', 'hour12: false', 'hourCycle: h11', 'hourCycle: h12', 'hourCycle: h23', 'hourCycle: h24', 'hour12: true; hourCycle: h23'].forEach(function (cycle) {
+    __cycles.push('{{d, datetime(timeStyle: short; ' + cycle + '; ' + __zone + ')}}');
+    __cycles.push('{{d, datetime(timeStyle: medium; ' + cycle + '; ' + __zone + ')}}');
+    __cycles.push('{{d, datetime(dateStyle: medium; timeStyle: long; ' + cycle + '; ' + __zone + ')}}');
+    __cycles.push('{{d, datetime(hour: numeric; minute: numeric; ' + cycle + '; ' + __zone + ')}}');
+});
+formatSuiteChunked('format/datetime[hourCycle]', ['en-US', 'pt-BR', 'de-DE', 'ja-JP', 'ko-KR'], __cycles,
+    [{ d: Date.UTC(2023, 10, 14, 0, 5, 9) }, { d: Date.UTC(2023, 10, 14, 12, 0, 0) }]);
+
+var __offsets = [];
+['+03:00', '-0330', '+05', '+00:00', '-00:00', '+14:00', '+5:00', '+24:00', '+03:00:00'].forEach(function (zone) {
+    __offsets.push('{{d, datetime(hour: numeric; minute: numeric; timeZoneName: short; timeZone: "' + zone + '")}}');
+});
+formatSuiteChunked('format/datetime[offset zones]', ['en-US', 'de-DE'], __offsets.map(function (t) { return t.replace(/"/g, ''); }), [{ d: __when }]);
+
+var __periods = [];
+['narrow', 'short', 'long'].forEach(function (width) {
+    __periods.push('{{d, datetime(dayPeriod: ' + width + '; ' + __zone + ')}}');
+    __periods.push('{{d, datetime(dayPeriod: ' + width + '; hour: numeric; ' + __zone + ')}}');
+    __periods.push('{{d, datetime(dayPeriod: ' + width + '; hour: numeric; minute: numeric; ' + __zone + ')}}');
+    __periods.push('{{d, datetime(dayPeriod: ' + width + '; hour: numeric; hour12: false; ' + __zone + ')}}');
+});
+formatSuiteChunked('format/datetime[dayPeriod]', ['en-US', 'pt-BR', 'de-DE', 'ja-JP', 'es-ES', 'zh-CN'], __periods,
+    [{ d: Date.UTC(2023, 10, 14, 0, 5) }, { d: Date.UTC(2023, 10, 14, 9, 0) }, { d: Date.UTC(2023, 10, 14, 12, 0) }, { d: Date.UTC(2023, 10, 14, 19, 30) }]);
+
+formatSuite('format/datetime[out of range]', ['en-US'], [
+    '{{d, datetime(' + __zone + ')}}'
+], [{ d: 8.64e15 }, { d: 8640000000000001 }, { d: -8640000000000001 }, { d: 1e300 }, { d: 'abc' }, { d: {} }]);
+
+// MARK: relativetime with a code in another case
+
+formatSuite('format/relativetime[case]', ['PL', 'RU', 'AR', 'en-us', 'pt-br'], [
+    '{{n, relativetime(day)}}',
+    '{{n, relativetime(range: year; style: short)}}'
+], [{ n: 2 }, { n: 5 }, { n: 21 }]);

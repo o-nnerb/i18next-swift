@@ -6,6 +6,12 @@ import Testing
 
 @testable import I18nextFormatters
 
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
+
 private func makeI18n(
     lng: String = "en-US",
     _ templates: [String: String]
@@ -53,6 +59,24 @@ struct BuiltInFormatsTests {
         let i18n = makeI18n(["d": "{{when, datetime(dateStyle: long; timeZone: UTC)}}"])
         #expect(i18n.t("d", .init(variables: ["when": 1_700_000_000_000])) == "November 14, 2023")
         #expect(i18n.t("d", .init(variables: ["when": "2023-11-14T22:13:20Z"])) == "November 14, 2023")  // ISO text
+    }
+
+    @Test(arguments: ["Asia/Tokyo", "America/Los_Angeles", "Pacific/Kiritimati", "UTC"])
+    func aDateWithoutAZoneIsReadInTheZoneItIsShownIn(zone: String) {
+        let i18n = makeI18n([
+            "d": "{{v, datetime(timeZone: \(zone))}}",
+            "t": "{{v, datetime(hour: numeric; minute: numeric; timeZone: \(zone))}}",
+        ])
+        #expect(i18n.t("d", .init(variables: ["v": "2023-11-14"])) == "11/14/2023")
+        let time = i18n.t("t", .init(variables: ["v": "2023-11-14T23:30:00"]))
+        #expect(time.replacingOccurrences(of: "\u{202F}", with: " ") == "11:30 PM")
+    }
+
+    @Test func largeAmountsKeepTheCurrencysDecimals() {
+        let i18n = makeI18n(["v": "{{v, currency(HUF)}}", "bad": "{{v, currency(EURO)}}"])
+        let text = i18n.t("v", .init(variables: ["v": 1234.5]))
+        #expect(text.replacingOccurrences(of: "\u{00A0}", with: " ") == "HUF 1,234.50")
+        #expect(i18n.t("bad", .init(variables: ["v": 1])) == "1")
     }
 
     @Test func twoDigitHoursStayPadded() {
