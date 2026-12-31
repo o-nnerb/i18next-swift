@@ -218,7 +218,8 @@ struct BackendLoadingTests {
 
         #expect(await backend.readCount(of: "pt-BR/translation") == 1)
         #expect(await backend.readCount(of: "pt/translation") == 1)
-        #expect(second.loaded.isEmpty && second.failures.isEmpty)
+        #expect(second.loaded.isEmpty)
+        #expect(second.failures.map(\.key.description) == ["pt-BR/translation"])
     }
 
     @Test func concurrentLoadsShareOneRead() async {

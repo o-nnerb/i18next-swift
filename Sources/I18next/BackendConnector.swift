@@ -8,18 +8,30 @@ internal import SwiftAsyncStream
 /// - Concurrent requests for the same bundle share one read.
 /// - Bundles already in the store are not read again.
 /// - A bundle whose read failed is not retried by later loads (so `pt-BR` isn't requested on every language
-///   switch when only `pt` exists). `force` clears that.
+///   switch when only `pt` exists), which still report the failure. `force` reads it again.
+/// - A forced load never takes what a read that had already started brings: it reads again once that one is done.
 /// - A missing key is created once. It is only sent again if creating it failed.
 final class BackendConnector: Sendable {
     enum Outcome: Sendable {
         case available
         case loaded(ResourceKey)
         case failed(LoadFailure)
+        /// An earlier read failed and nothing was read now.
+        case stillFailed(LoadFailure)
+    }
+
+    private struct Read {
+        let id: Int
+        let force: Bool
+        var hasStarted = false
+        let task: Task<Outcome, Never>
     }
 
     private struct State {
-        var inflight: [ResourceKey: Task<Outcome, Never>] = [:]
-        var failed: Set<ResourceKey> = []
+        /// The latest read asked for each bundle.
+        var inflight: [ResourceKey: Read] = [:]
+        var reads = 0
+        var failed: [ResourceKey: LoadFailure] = [:]
         /// The creations that are running, waiting or done.
         var created: Set<Creation> = []
     }
@@ -76,15 +88,19 @@ final class BackendConnector: Sendable {
         }
 
         var report = LoadReport()
+        var newFailures: [LoadFailure] = []
         for outcome in outcomes {
             switch outcome {
             case .available: break
             case .loaded(let key): report.loaded.append(key)
-            case .failed(let failure): report.failures.append(failure)
+            case .failed(let failure):
+                report.failures.append(failure)
+                newFailures.append(failure)
+            case .stillFailed(let failure): report.failures.append(failure)
             }
         }
         for key in report.loaded { onEvent(.loaded(key)) }
-        for failure in report.failures { onEvent(.failedLoading(failure)) }
+        for failure in newFailures { onEvent(.failedLoading(failure)) }
         report.loaded.sort { $0.description < $1.description }
         report.failures.sort { $0.key.description < $1.key.description }
         return report
@@ -92,7 +108,7 @@ final class BackendConnector: Sendable {
 
     /// A load for `key` has finished, successfully or not, and none is running.
     func isSettled(_ key: ResourceKey) -> Bool {
-        let (running, failed) = state.withLock { ($0.inflight[key] != nil, $0.failed.contains(key)) }
+        let (running, failed) = state.withLock { ($0.inflight[key] != nil, $0.failed[key] != nil) }
         return !running && (failed || store.hasResourceBundle(lng: key.language, ns: key.namespace))
     }
 
@@ -135,24 +151,35 @@ final class BackendConnector: Sendable {
     private func ensureLoaded(_ key: ResourceKey, force: Bool) async -> Outcome {
         if !force {
             if store.hasResourceBundle(lng: key.language, ns: key.namespace) { return .available }
-            if state.withLock({ $0.failed.contains(key) }) { return .available }
+            if let failure = state.withLock({ $0.failed[key] }) { return .stillFailed(failure) }
         }
 
         let task = state.withLock { state -> Task<Outcome, Never> in
-            if let running = state.inflight[key] { return running }
-            let task = Task { await self.readAndStore(key, force: force) }
-            state.inflight[key] = task
+            let previous = state.inflight[key]
+            // A forced load may only share a forced read that hasn't asked the backend yet.
+            if let previous, !force || (previous.force && !previous.hasStarted) { return previous.task }
+            state.reads += 1
+            let id = state.reads
+            let task = Task { await self.readAndStore(key, id: id, force: force, after: previous?.task) }
+            state.inflight[key] = Read(id: id, force: force, task: task)
             return task
         }
         return await task.value
     }
 
     /// Runs as its own task, so cancelling one waiter never cancels a read other callers share.
-    private func readAndStore(_ key: ResourceKey, force: Bool) async -> Outcome {
-        let outcome = await readWithRetry(key, force: force)
+    private func readAndStore(
+        _ key: ResourceKey,
+        id: Int,
+        force: Bool,
+        after previous: Task<Outcome, Never>?
+    ) async -> Outcome {
+        // One at a time for each bundle, so that the older answer can't be stored over the newer.
+        _ = await previous?.value
+        let outcome = await readWithRetry(key, id: id, force: force)
         state.withLock { state in
-            state.inflight[key] = nil
-            if case .failed = outcome { state.failed.insert(key) } else { state.failed.remove(key) }
+            if state.inflight[key]?.id == id { state.inflight[key] = nil }
+            if case .failed(let failure) = outcome { state.failed[key] = failure } else { state.failed[key] = nil }
         }
         return outcome
     }
@@ -204,14 +231,17 @@ final class BackendConnector: Sendable {
         }
     }
 
-    private func readWithRetry(_ key: ResourceKey, force: Bool) async -> Outcome {
+    private func readWithRetry(_ key: ResourceKey, id: Int, force: Bool) async -> Outcome {
         var delay = UInt64(max(0, options.retryDelayMilliseconds))
         var attempt = 0
 
         while true {
             do {
                 let bundle = try await readSlots.withPermit {
-                    try await self.read(key)
+                    state.withLock { state in
+                        if state.inflight[key]?.id == id { state.inflight[key]?.hasStarted = true }
+                    }
+                    return try await self.read(key)
                 }
                 if force {
                     store.setResourceBundle(lng: key.language, ns: key.namespace, resources: bundle)

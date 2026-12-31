@@ -97,11 +97,17 @@ public struct LoadFailure: Sendable {
 public struct LoadReport: Sendable {
     /// Bundles read from the backend by this call (or by a read it joined), sorted.
     public internal(set) var loaded: [ResourceKey] = []
+    /// Bundles this call asked for that couldn't be read, also when the attempt was an earlier call's. Sorted.
     public internal(set) var failures: [LoadFailure] = []
 
     public var isComplete: Bool { failures.isEmpty }
 
     public init() {}
+
+    mutating func merge(_ other: LoadReport) {
+        loaded = (loaded + other.loaded).sorted { $0.description < $1.description }
+        failures = (failures + other.failures).sorted { $0.key.description < $1.key.description }
+    }
 }
 
 // MARK: - In-memory

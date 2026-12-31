@@ -27,7 +27,9 @@ For HTTP, add the `I18nextHTTP` product and use `HTTPBackend`.
   language chain. A missing `pt-BR` file is normal when only `pt` exists.
 - **One read per bundle.** Concurrent requests for the same language and namespace share a single read, and bundles
   already in the ``ResourceStore`` are not read again.
-- **Failed bundles aren't requested again** until ``I18next/reloadResources(languages:namespaces:)``.
+- **Failed bundles aren't requested again** until ``I18next/reloadResources(languages:namespaces:)``. Every load
+  that asks for one still lists it in ``LoadReport/failures``.
+- **A reload reads again.** It doesn't settle for a read that had already started; it waits for it and asks anew.
 - **Transient errors are retried.** An error that conforms to ``RetryableBackendError`` is retried with exponential
   back-off, up to ``BackendOptions/maxRetries``.
 - **Reads are capped** by ``BackendOptions/maxParallelReads``.
@@ -44,7 +46,7 @@ The languages `dev` and `cimode` are never requested from a backend.
 
 ``I18next/changeLanguage(_:)`` loads the new language, then makes it active. If another change starts first, or the
 task is cancelled, the language is left alone: the most recently *requested* change wins, whatever order the loads
-finish in.
+finish in. A `t` call that is already running finishes in the language it started in.
 
 ```swift
 await i18n.changeLanguage("en")

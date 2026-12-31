@@ -50,7 +50,7 @@ Implement `Backend.read(language:namespace:)`. Failures never throw out of `init
 they come back in the `LoadReport`, and translation keeps falling through the language chain.
 
 - Concurrent requests for one bundle share a single read; bundles already in the store aren't re-read.
-- Failed bundles (`pt-BR` when only `pt` exists) aren't requested again until `reloadResources()`.
+- Failed bundles (`pt-BR` when only `pt` exists) aren't requested again until `reloadResources()`, though loads keep reporting them.
 - Errors conforming to `RetryableBackendError` are retried with exponential back-off (`maxRetries`, `retryDelayMilliseconds`).
 - `maxParallelReads` caps simultaneous reads, and `maxParallelCreates` the missing keys being saved. A key is created once.
 - A read that takes longer than `readTimeoutMilliseconds` (60 s) is given up with `BackendTimeoutError`.
