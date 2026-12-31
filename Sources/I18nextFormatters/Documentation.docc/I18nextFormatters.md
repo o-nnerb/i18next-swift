@@ -56,12 +56,12 @@ i18n.t("price", .init(variables: [
 
 The options are `Intl`'s: `minimumFractionDigits`, `maximumFractionDigits`, `minimumIntegerDigits`,
 `maximumSignificantDigits`, `useGrouping`, `signDisplay`, `notation`, `style`, `currency`, `currencyDisplay`, `unit`
-and `unitDisplay` for numbers; `dateStyle`, `timeStyle`, `timeZone`, `timeZoneName`, `hour12` and the component options
-for dates; `numeric`, `style` and `range` for relative times; `type` and `style` for lists.
+and `unitDisplay` for numbers; `dateStyle`, `timeStyle`, `timeZone`, `timeZoneName`, `hour12`, `hourCycle` and the component
+options (`dayPeriod` included) for dates; `numeric`, `style` and `range` for relative times; `type` and `style` for lists.
 
 ### What differs from `Intl`
 
-The behavior was checked against i18next 27.2.2 on thousands of values (6,421 scenarios, on Apple platforms), and these
+The behavior was checked against i18next 27.2.2 on thousands of values (7,635 scenarios, on Apple platforms), and these
 are the known gaps:
 
 - Numbers: `compact` notation uses the short names only. `style: unit` goes through Foundation's `Measurement`, which has
@@ -73,6 +73,8 @@ are the known gaps:
 - Dates: a JavaScript number is milliseconds since the epoch, as in i18next. Text is also read as an ISO 8601 date,
   which JSON has no type for. `UTC`, `GMT` and `Etc/UTC` are one zone named "UTC", as in `Intl`; other zone names
   (`timeZoneName`, `timeStyle: full`) are Foundation's, and matched `Intl` in every fixture on this macOS.
+- A 24-hour `timeStyle: medium` asked for in Korean (`hour12: false` or `hourCycle: h23`) pads a one-digit hour, which
+  `Intl` doesn't.
 - Relative times are phrased from a table (`CLDRRelativeTimeData`) of what `Intl.RelativeTimeFormat` prints, so
   fractions ("in 2.5 days"), quarters and `numeric: auto` work on every platform. It covers 48 locales: Arabic,
   Bengali, Bulgarian, Catalan, Chinese (Simplified, Traditional, Hong Kong), Croatian, Czech, Danish, Dutch, English

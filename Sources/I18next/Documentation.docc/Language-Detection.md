@@ -25,7 +25,7 @@ await i18n.initialize()
 also when it comes from ``I18next/Options/lng``. As in i18next, that includes `cimode`, so skip it if you persist
 the value.
 
-``I18next/changeLanguage(_:)`` with `nil` detects again.
+``I18next/changeLanguage(_:)`` with `nil` detects again. Without a detector it changes nothing, as in i18next.
 
 With ``I18next/Options/nonExplicitSupportedLngs``, a regional variant such as `de-AT` is accepted when `de` is
 supported.

@@ -89,7 +89,7 @@ options.formats = BuiltInFormats.all   // or: i18n.addBuiltInFormats()
 // "Total: {{amount, currency(EUR)}}"  →  "Total: €1,234.50"
 ```
 
-They are checked against i18next on 6,421 values on Apple platforms. `unit` lists, time zone names and relative times
+They are checked against i18next on 7,635 values on Apple platforms. `unit` lists, time zone names and relative times
 (quarters and fractions included, on every platform) match, the last for 48 locales that have generated data
 (Arabic, Bengali, Bulgarian, Catalan, Chinese, Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Greek,
 Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Persian, Polish, Portuguese,
@@ -122,7 +122,7 @@ Another syntax can be plugged in the same way, by conforming to `MessageFormat`.
 
 ## Conformance
 
-`Tests/I18nextTests/ConformanceFixtures.swift` holds 2,044 scenarios, most taken from the i18next test suite (lookup, plurals,
+`Tests/I18nextTests/ConformanceFixtures.swift` holds 2,226 scenarios, most taken from the i18next test suite (lookup, plurals,
 context, namespaces, separators, interpolation, nesting, language hierarchy, store lookup, post-processors; also written for
 this port: store writes, `hydrate`, `cloneInstance` and BCP 47 aliases), each with the answer
 **i18next 27.2.2 itself gives**. `Scripts/conformance/generate.swift` computes them by running the real i18next inside
@@ -180,7 +180,7 @@ escaping, nesting, `returnObjects`, `joinArrays`, `returnDetails`, custom format
 `keyPrefix`), `resolvedLanguage`, `dir`, `hasLoadedNamespace`, async backends, language detection, events,
 `saveMissing` with `missingKeyHandler` / backend `create`, `missingInterpolationHandler`, `returnNull`,
 `returnedObjectHandler`, `missingKeyNoValueFallbackToKey`, `useRawValueToEscape`, `hydrate`, `cloneInstance`
-(shared or forked store), and conformance with i18next 27.2.2 (2,044 scenarios, 4 known differences).
+(shared or forked store), and conformance with i18next 27.2.2 (2,226 scenarios, 4 known differences).
 
 Also: the `I18nextFormatters` product (`number`, `currency`, `datetime`, `relativetime`, `list`), and `messageFormat`
 (i18next's `i18nFormat`) with the `I18nextICU` product.

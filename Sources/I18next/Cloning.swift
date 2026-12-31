@@ -52,7 +52,9 @@ extension I18next {
     /// - **Backend.** A clone sharing the store also shares the original's loading: bundles are fetched once, a
     ///   failed one isn't retried by the other, and the backend options of the original apply (`backend`,
     ///   `backendOptions`, `resources` and `partialBundledLanguages` set in `configure` are ignored). A forked store
-    ///   is loaded from `configure`'s `backend`, through a connector of its own.
+    ///   is loaded from `configure`'s `backend`, through a connector of its own. If the original had none, that
+    ///   follows ``I18next/init(_:)``: bundled ``Options/resources`` replace the backend unless
+    ///   ``Options/partialBundledLanguages`` is true.
     /// - **Language.** Independent from then on: ``changeLanguage(_:)`` or ``setLanguage(_:)`` on either instance
     ///   doesn't move the other. Everything derived from the options (fallbacks, `load`, `supportedLngs`, plural
     ///   separator, interpolation...) follows the clone's options, where i18next reuses the original's language
@@ -85,7 +87,11 @@ extension I18next {
                 ignoreJSONStructure: true,
                 onChange: { hub.emit($0) }
             )
-            connector = Self.connector(for: cloned, store: store)
+            // An original without a loader leaves the choice to the rule of `init`.
+            connector =
+                self.connector == nil
+                ? Self.connector(for: cloned, store: store)
+                : cloned.backend.map { BackendConnector(backend: $0, store: store, options: cloned.backendOptions) }
         } else {
             store = self.store
             store.share(with: hub)
@@ -95,11 +101,13 @@ extension I18next {
         let languageUtils = Self.makeLanguageUtils(cloned)
         var namespaces = state.withLock { $0.namespaces }
         for ns in (cloned.ns ?? []) + cloned.defaultNS where !namespaces.contains(ns) { namespaces.append(ns) }
+        // A loader the original didn't have hasn't loaded anything yet.
+        let isNewConnector = self.connector == nil && connector != nil
         var state = State(
             language: cloned.lng.map(languageUtils.format),
             namespaces: namespaces,
             defaultNS: cloned.defaultNS,
-            isInitialized: self.state.withLock { $0.isInitialized }
+            isInitialized: !isNewConnector && self.state.withLock { $0.isInitialized }
         )
         for (name, format) in cloned.formats { state.formats[Self.formatName(name)] = format }
         state.postProcessors = cloned.postProcessors

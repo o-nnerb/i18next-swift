@@ -168,8 +168,10 @@ struct LanguageRaceTests {
             $0.backend = GatedBackend(["en/translation": "a"])
         }
 
+        #expect(!clone.hasLoadedNamespace("translation"))
         await clone.initialize()
 
+        #expect(clone.hasLoadedNamespace("translation"))
         #expect(clone.t("word") == "a")
         #expect(original.t("word") == "word")
     }

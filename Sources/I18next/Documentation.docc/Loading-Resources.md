@@ -44,9 +44,12 @@ The languages `dev` and `cimode` are never requested from a backend.
 
 ## Changing language
 
-``I18next/changeLanguage(_:)`` loads the new language, then makes it active. If another change starts first, or the
-task is cancelled, the language is left alone: the most recently *requested* change wins, whatever order the loads
-finish in. A `t` call that is already running finishes in the language it started in.
+``I18next/changeLanguage(_:)`` loads the new language, then makes it active. The most recently *requested* change
+wins, whatever order the loads finish in. A `t` call that is already running finishes in the language it started in.
+
+Cancelling the task gives the change up: the call returns at once, and the latest change that wasn't cancelled is the
+one made. A cancelled ``I18next/initialize()`` returns at once too, and leaves the instance uninitialized. Reads
+already under way go on, since other calls may be waiting for them, and are still reported in ``I18next/events``.
 
 ```swift
 await i18n.changeLanguage("en")
