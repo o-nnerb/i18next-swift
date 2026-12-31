@@ -19,6 +19,10 @@ on:
       - '.github/workflows/swift-ci.yaml'
   workflow_dispatch: {}
 
+# The jobs only read the repository. Set here too, since the shared workflow is taken from its `main`.
+permissions:
+  contents: read
+
 # Cancel stale runs of the same ref. Pushes to main use run_id so each gets its own group
 # (sharing one by ref can deadlock cancel-in-progress inside the reusable workflow).
 concurrency:
@@ -81,6 +85,6 @@ jobs:
       enable-release-builds: true
       enable-static-sdk: true
 
-      # Step 5 – Needs a Codecov token for this repository.
+      # Step 5 – Needs a Codecov token for this repository, passed as
+      # `secrets: { CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }} }` next to `with`.
       enable-coverage-upload: false
-    secrets: inherit
