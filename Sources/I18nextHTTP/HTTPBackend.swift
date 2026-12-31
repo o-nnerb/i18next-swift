@@ -41,6 +41,9 @@ public struct HTTPBackend: Backend {
     public let timeoutSeconds: Int
     /// The longest one request may take from start to end, however steadily the answer arrives.
     public let resourceTimeoutSeconds: Int
+    /// The largest bundle a response may hold, after any decompression. A larger one is
+    /// ``HTTPResponseTooLargeError``, and the rest of it is not read.
+    public let maximumResponseBytes: Int
 
     private let scheme: URLScheme
     private let host: String
@@ -52,11 +55,15 @@ public struct HTTPBackend: Backend {
         addPath: String? = "locales/add/{{lng}}/{{ns}}",
         headers: [String: String] = [:],
         timeoutSeconds: Int = 10,
-        resourceTimeoutSeconds: Int = 30
+        resourceTimeoutSeconds: Int = 30,
+        maximumResponseBytes: Int = 10 * 1024 * 1024
     ) throws(HTTPBackendError) {
         guard timeoutSeconds > 0 else { throw .invalidConfiguration("timeoutSeconds must be positive") }
         guard resourceTimeoutSeconds > 0 else {
             throw .invalidConfiguration("resourceTimeoutSeconds must be positive")
+        }
+        guard maximumResponseBytes > 0 else {
+            throw .invalidConfiguration("maximumResponseBytes must be positive")
         }
 
         let rest: Substring
@@ -81,6 +88,7 @@ public struct HTTPBackend: Backend {
         self.headers = headers
         self.timeoutSeconds = timeoutSeconds
         self.resourceTimeoutSeconds = resourceTimeoutSeconds
+        self.maximumResponseBytes = maximumResponseBytes
         self.host = authority
         self.pathPrefix = String(rest[authorityEnd...]).trimmingSlashes()
     }
@@ -92,11 +100,11 @@ public struct HTTPBackend: Backend {
 
         let result = try await send(template: loadPath, language: language, namespace: namespace, payload: nil)
 
-        let status = Int(result.head.status.code)
+        let status = result.status
         switch status {
         case 200..<300:
             do {
-                return try JSONValue(data: result.payload)
+                return try JSONValue(data: result.body)
             } catch {
                 throw HTTPBackendError.invalidResponse(language: language, namespace: namespace, underlying: error)
             }
@@ -139,8 +147,7 @@ public struct HTTPBackend: Backend {
                             namespace: namespace,
                             payload: payload
                         )
-                        let status = Int(result.head.status.code)
-                        return (index, Self.failure(forCreateStatus: status))
+                        return (index, Self.failure(forCreateStatus: result.status))
                     } catch {
                         return (index, error)
                     }
@@ -166,12 +173,13 @@ public struct HTTPBackend: Backend {
     // MARK: Internals
 
     /// Sends `payload` as a JSON `POST`, or a `GET` without one, to `template` expanded for the language and namespace.
+    /// The body of the answer is only read for a `GET` that succeeded: nothing else looks at it.
     private func send(
         template: String,
         language: String,
         namespace: String,
         payload: JSONValue?
-    ) async throws -> TaskResult<Data> {
+    ) async throws -> (status: Int, body: Data) {
         let (path, query) = Self.expand(template, language: language, namespace: namespace)
         let fullPath = [pathPrefix, path].filter { !$0.isEmpty }.joined(separator: "/")
         let queryItems = query.enumerated().map { RequestItem(id: $0.offset, name: $0.element.0, value: $0.element.1) }
@@ -183,7 +191,7 @@ public struct HTTPBackend: Backend {
         let resourceTimeout = Int64(resourceTimeoutSeconds)
 
         do {
-            return try await DataTask {
+            let response = try await DownloadTask {
                 BaseURL(scheme, host: host)
                 Path(fullPath)
                 PropertyForEach(queryItems, id: \.id) { Query(name: $0.name, value: $0.value) }
@@ -199,8 +207,24 @@ public struct HTTPBackend: Backend {
                 Session().requiredExecutor(Self.executor)
             }
             .result()
+
+            let status = Int(response.head.status.code)
+            var body = Data()
+            if payload == nil, 200..<300 ~= status {
+                let tooLarge = HTTPResponseTooLargeError(maximumBytes: maximumResponseBytes)
+                guard response.payload.totalSize <= maximumResponseBytes else { throw tooLarge }
+                for try await chunk in response.payload {
+                    guard chunk.count <= maximumResponseBytes - body.count else { throw tooLarge }
+                    body.append(chunk)
+                }
+                // A cancelled read ends the sequence without an error, with only part of the body.
+                try Task.checkCancellation()
+            }
+            return (status, body)
         } catch is CancellationError {
             throw CancellationError()
+        } catch let error as HTTPResponseTooLargeError {
+            throw error
         } catch let error as BaseURLError {
             throw HTTPBackendError.invalidBaseURL("\(error)")
         } catch let error as ExecutorRequirementError {
@@ -270,6 +294,15 @@ public struct HTTPTransientError: RetryableBackendError, CustomStringConvertible
     public var description: String {
         if let statusCode { return "HTTP \(statusCode)" }
         return "network error: \(underlying.map { "\($0)" } ?? "unknown")"
+    }
+}
+
+/// A response larger than ``HTTPBackend/maximumResponseBytes``. It is not retried.
+public struct HTTPResponseTooLargeError: Error, Sendable, Equatable {
+    public let maximumBytes: Int
+
+    public init(maximumBytes: Int) {
+        self.maximumBytes = maximumBytes
     }
 }
 

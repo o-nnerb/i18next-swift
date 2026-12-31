@@ -124,6 +124,33 @@ struct HTTPBackendTests {
         )
     }
 
+    @Test(arguments: [false, true])
+    func aBundleLargerThanTheLimitIsRefused(omitsLength: Bool) async throws {
+        let body = #"{"k":"0123456789"}"#
+        let server = try TestServer { _, _ in .init(body: body, omitsLength: omitsLength) }
+        defer { server.stop() }
+
+        func read(limit: Int) async throws -> JSONValue {
+            let backend = try HTTPBackend(baseURL: server.baseURL, timeoutSeconds: 5, maximumResponseBytes: limit)
+            return try await backend.read(language: "pt", namespace: "translation")
+        }
+
+        #expect(try await read(limit: body.utf8.count) == ["k": "0123456789"])
+        await #expect(throws: HTTPResponseTooLargeError(maximumBytes: body.utf8.count - 1), "\(server.summary)") {
+            try await read(limit: body.utf8.count - 1)
+        }
+    }
+
+    @Test func theBodyOfAFailureIsNotHeldToTheLimit() async throws {
+        let server = try TestServer { _, _ in .init(status: 404, body: String(repeating: "x", count: 1000)) }
+        defer { server.stop() }
+
+        let backend = try HTTPBackend(baseURL: server.baseURL, timeoutSeconds: 5, maximumResponseBytes: 10)
+        await #expect(throws: BackendError.notFound(language: "pt", namespace: "translation")) {
+            try await backend.read(language: "pt", namespace: "translation")
+        }
+    }
+
     @Test func notFoundIsFinalAndNotRetried() async throws {
         let server = try TestServer { _, _ in .init(status: 404, body: "nope") }
         defer { server.stop() }

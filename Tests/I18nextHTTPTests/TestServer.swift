@@ -26,6 +26,8 @@ final class TestServer: Sendable {
         var body = "{}"
         /// The `Location` header of a redirect.
         var location: String?
+        /// Leaves `Content-Length` out, so the length only shows as the body arrives.
+        var omitsLength = false
         /// Sends the head, then one byte of the body every 100 ms, never reaching the length it announced.
         var trickles = false
     }
@@ -145,7 +147,7 @@ final class TestServer: Sendable {
             headers.add(name: "Content-Type", value: "application/json")
             // A 204 or 304 has no body and, by RFC 9110, no Content-Length: the HTTP parser behind the Linux client
             // rejects the response otherwise, where URLSession tolerates it.
-            if response.status != 204 && response.status != 304 && response.status >= 200 {
+            if !response.omitsLength && response.status != 204 && response.status != 304 && response.status >= 200 {
                 headers.add(name: "Content-Length", value: "\(payload.readableBytes)")
             }
             headers.add(name: "Connection", value: "close")

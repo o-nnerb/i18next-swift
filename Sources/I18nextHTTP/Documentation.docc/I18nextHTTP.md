@@ -55,13 +55,19 @@ Content-Type: application/json
 
 The body holds the key and its default value (an empty string when there is none). There is one request per language;
 all of them are attempted, and ``HTTPTransientError`` or ``HTTPBackendError/unexpectedStatus(_:)`` reports the first
-failure. The connector sends each key once, without retrying.
+failure. The connector sends each key once, up to
+`BackendOptions/maxParallelCreates` at a time. One that failed is sent again the next time `t` misses it.
 
 ### Timeouts
 
 `timeoutSeconds` (10) is the longest the server may stay silent, and `resourceTimeoutSeconds` (30) the longest one
 request may take from start to end. Either is an ``HTTPTransientError``. The connector also gives up on a read after
 `BackendOptions/readTimeoutMilliseconds`.
+
+### Response size
+
+A bundle larger than ``HTTPBackend/maximumResponseBytes`` (10 MiB) is ``HTTPResponseTooLargeError``, which is not
+retried. The rest of the response is not read.
 
 ### Status codes
 
@@ -84,3 +90,4 @@ A 2xx body that isn't JSON is ``HTTPBackendError/invalidResponse(language:namesp
 
 - ``HTTPTransientError``
 - ``HTTPBackendError``
+- ``HTTPResponseTooLargeError``
