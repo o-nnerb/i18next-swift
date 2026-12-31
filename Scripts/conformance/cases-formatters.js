@@ -376,3 +376,56 @@ formatSuite('format/number[signDisplay negative]', ['en-US', 'de-DE'], [
     '{{v, number(signDisplay: negative; notation: scientific)}}', '{{v, number(signDisplay: negative; style: unit; unit: meter)}}',
     '{{v, number(signDisplay: negative; style: currency; currency: USD)}}'
 ], [{ v: -1234.5 }, { v: -0.001 }, { v: 0 }, { v: 12 }]);
+
+// MARK: number: long compact names
+
+var __compactLocales = ['en-US', 'de-DE', 'pt-BR', 'fr-FR', 'it-IT', 'es-ES', 'ru-RU', 'pl-PL', 'ar-EG', 'he-IL', 'hi-IN', 'ja-JP'];
+var __compactValues = [{ v: 0 }, { v: 12 }, { v: 999 }, { v: 999.6 }, { v: 1000 }, { v: -1000 }, { v: 1500 }, { v: 2000 },
+    { v: 5000 }, { v: 21000 }, { v: 123456 }, { v: 999999 }, { v: 1000000 }, { v: -1234567.8 }, { v: 2000000 },
+    { v: 3e9 }, { v: 1e12 }, { v: 1.5e15 }, { v: 2.5e16 }, { v: 0.000123 }];
+
+formatSuite('format/number[compact long]', __compactLocales, [
+    '{{v, number(notation: compact; compactDisplay: long)}}'
+], __compactValues);
+
+formatSuite('format/number[compact long options]', ['en-US', 'de-DE', 'fr-FR', 'it-IT', 'ar-EG', 'he-IL'], [
+    '{{v, number(notation: compact; compactDisplay: long; signDisplay: always)}}',
+    '{{v, number(notation: compact; compactDisplay: long; maximumFractionDigits: 2)}}',
+    '{{v, number(notation: compact; compactDisplay: long; minimumFractionDigits: 2)}}',
+    '{{v, number(notation: compact; compactDisplay: long; maximumSignificantDigits: 3)}}',
+    '{{v, number(notation: compact; compactDisplay: long; useGrouping: false)}}',
+    '{{v, number(notation: compact; compactDisplay: long; roundingMode: floor)}}'
+], [{ v: 1000 }, { v: -1000 }, { v: 1250 }, { v: 1999999 }, { v: 25000000000000000 }]);
+
+formatSuiteChunked('format/number[compact long styles]', ['en-US', 'de-DE', 'fr-FR', 'ja-JP', 'ar-EG', 'he-IL'], [
+    '{{v, number(notation: compact; compactDisplay: long; style: percent)}}',
+    '{{v, number(notation: compact; compactDisplay: long; style: currency; currency: EUR)}}',
+    '{{v, number(notation: compact; compactDisplay: long; style: currency; currency: EUR; currencyDisplay: code)}}',
+    '{{v, number(notation: compact; compactDisplay: long; style: currency; currency: EUR; currencyDisplay: name)}}',
+    '{{v, number(notation: compact; compactDisplay: long; style: unit; unit: kilometer)}}',
+    '{{v, number(notation: compact; compactDisplay: long; style: unit; unit: kilometer; unitDisplay: long)}}',
+    '{{v, number(notation: compact; compactDisplay: long; style: unit; unit: day; unitDisplay: long)}}',
+    '{{v, number(notation: compact; compactDisplay: short; style: unit; unit: day; unitDisplay: long)}}',
+    '{{v, number(notation: standard; compactDisplay: long)}}',
+    '{{v, number(notation: compact; compactDisplay: huge)}}'
+], [{ v: 1 }, { v: 12.5 }, { v: 1000 }, { v: 1500000 }, { v: -21000 }]);
+
+// MARK: number: units Foundation has no `Unit` for
+
+var __patternUnits = [];
+['day', 'week', 'month', 'year', 'percent'].forEach(function (unit) {
+    ['long', 'short', 'narrow'].forEach(function (width) {
+        __patternUnits.push('{{v, number(style: unit; unit: ' + unit + '; unitDisplay: ' + width + ')}}');
+    });
+});
+formatSuiteChunked('format/number[unit patterns]', __someLocales.concat(['pl-PL', 'he-IL', 'it-IT']), __patternUnits,
+    [{ v: 0 }, { v: 1 }, { v: -1 }, { v: 2 }, { v: 3 }, { v: 11 }, { v: 21 }, { v: 1.5 }, { v: 1234567 }]);
+
+var __patternOptions = [];
+['signDisplay: always', 'minimumFractionDigits: 1', 'maximumSignificantDigits: 2', 'useGrouping: false',
+    'notation: compact', 'notation: scientific', 'notation: engineering', 'roundingMode: ceil'].forEach(function (option) {
+    __patternOptions.push('{{v, number(style: unit; unit: day; unitDisplay: long; ' + option + ')}}');
+    __patternOptions.push('{{v, number(style: unit; unit: percent; ' + option + ')}}');
+});
+formatSuiteChunked('format/number[unit pattern options]', ['en-US', 'de-DE', 'ru-RU', 'ar-EG', 'he-IL'], __patternOptions,
+    [{ v: 1 }, { v: 0.96 }, { v: 2 }, { v: -1234.5 }, { v: 1000000 }]);

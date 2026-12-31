@@ -136,9 +136,15 @@ struct ICUMessageFormatTests {
         #expect(format("{d, date, ::yMMMM}", ["d": 1_700_000_000_000]) == "November 2023")
     }
 
+    @Test func readsLongCompactAndDurationSkeletons() {
+        #expect(format("{n, number, ::compact-long}", ["n": 1_500_000]) == "1.5 million")
+        #expect(format("{n, number, ::KK}", ["n": 2000]) == "2 thousand")
+        #expect(format("{n, number, ::measure-unit/duration-day unit-width-full-name}", ["n": 3]) == "3 days")
+    }
+
     @Test(arguments: [
         "{", "{}", "{a", "{a, plural}", "{a, plural, one {x}}", "{a, select, other {x}", "{a, unknown}",
-        "{a, number, }", "{first-name}", "{a, number, ::compact-long}", "{a, number, ::E}",
+        "{a, number, }", "{first-name}", "{a, number, ::E}",
         "{a, plural, other {x} other {y}}",
     ])
     func keepsABrokenMessageAsWritten(message: String) {

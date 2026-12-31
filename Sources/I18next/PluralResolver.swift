@@ -125,6 +125,13 @@ public struct PluralResolver: Sendable {
         category(for: PluralOperands(count), lng: lng, ordinal: ordinal)
     }
 
+    /// The category of a number as it is written (`1.0` is `other` in English, though `1` is `one`), for
+    /// `I18nextFormatters`.
+    package func category(forDecimal text: String, lng: String) -> PluralCategory {
+        guard let operands = PluralOperands(decimal: text) else { return .other }
+        return category(for: operands, lng: lng)
+    }
+
     func category(for operands: PluralOperands, lng: String, ordinal: Bool = false) -> PluralCategory {
         Self.rule(for: lng, ordinal: ordinal)?(operands) ?? .other
     }

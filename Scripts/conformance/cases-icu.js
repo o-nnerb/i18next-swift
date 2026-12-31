@@ -283,3 +283,21 @@ var __widths = [];
 ['en-US', 'pt-BR', 'de-DE', 'ja-JP'].forEach(function (lng) {
     icuSuite('number/skeleton[currency width]', lng, __widths, each('v', [1, -1234.5]));
 });
+
+// MARK: long compact names and the units without a Foundation `Unit`
+
+var __longSkeletons = [
+    '{v, number, ::compact-long}', '{v, number, ::KK}', '{v, number, ::compact-long sign-always}',
+    '{v, number, ::compact-long .00}', '{v, number, ::compact-long currency/EUR}',
+    '{v, number, ::compact-long currency/EUR unit-width-full-name}', '{v, number, ::compact-long percent}',
+    '{v, number, ::compact-long measure-unit/duration-day unit-width-full-name}',
+];
+['day', 'week', 'month', 'year'].forEach(function (unit) {
+    ['', ' unit-width-narrow', ' unit-width-full-name'].forEach(function (width) {
+        __longSkeletons.push('{v, number, ::measure-unit/duration-' + unit + width + '}');
+    });
+});
+__longSkeletons.push('{v, number, ::measure-unit/concentr-percent}', '{v, number, ::measure-unit/concentr-percent unit-width-full-name}');
+['en-US', 'de-DE', 'pt-BR', 'fr-FR', 'ru-RU'].forEach(function (lng) {
+    icuSuite('number/skeleton[long]', lng, __longSkeletons, each('v', [1, 2.5, -1000, 1500000]));
+});

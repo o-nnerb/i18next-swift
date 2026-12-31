@@ -55,13 +55,14 @@ An apostrophe before `{`, `}`, `<`, `>` (or `#` in a plural) starts literal text
 apostrophe. Rich-text tags are not supported and stay as text.
 
 A number skeleton takes `percent`, `%x100`, `currency/XXX`, `measure-unit/TYPE-UNIT`, `unit-width-*`,
-`compact-short`, `scientific`, `engineering`, `notation-simple`, `E0` and `EE0`, `group-off`, `scale/N`, the `sign-*`
+`compact-short`, `compact-long`, `scientific`, `engineering`, `notation-simple`, `E0` and `EE0`, `group-off`, `scale/N`, the `sign-*`
 words (accounting ones included), `rounding-mode-*`, `integer-width/*000`, `precision-integer`, `.00##`, `.00*`,
 `@@#`, `@@+` and their short forms. They are read as `intl-messageformat` reads them, so `unit-width-short` shows a
 currency's code and `unit-width-iso-code` its symbol.
 
-`compact-long` is an error. So is a unit Foundation has no `Unit` for, and any unit outside Apple platforms: see the
-`number` formatter in `I18nextFormatters`. Other words are ignored, as `intl-messageformat` does.
+A unit the `number` formatter of `I18nextFormatters` can't write is an error: it covers `duration-day`, `-week`,
+`-month`, `-year` and `concentr-percent` everywhere, and the units Foundation has on Apple platforms. Other words are
+ignored, as `intl-messageformat` does.
 
 ### Errors
 

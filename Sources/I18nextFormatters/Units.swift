@@ -6,8 +6,8 @@ import Foundation
 /// The `unit` of `{{v, number(style: unit; unit: kilometer)}}`: the units `Intl.NumberFormat` accepts, formatted by
 /// Foundation's `Measurement` (the same ICU data), for the ones that have a `Unit` there.
 enum Units {
-    /// What Foundation can't do: `day`, `week`, `month` and `year` (`UnitDuration` stops at hours), `percent`,
-    /// `mile-scandinavian`, compound units such as `kilometer-per-day` that `Unit` has no case for, and the sub-second
+    /// `day`, `week`, `month`, `year` and `percent` have no `Unit` and come from CLDR's patterns (``UnitNames``).
+    /// What neither covers: `mile-scandinavian`, compound units such as `kilometer-per-day` that `Unit` has no case for, and the sub-second
     /// units, whose names Foundation doesn't translate for every locale (`ms` where Intl has "ملي ث").
     static func format(
         _ value: Double,

@@ -164,13 +164,12 @@ struct BuiltInFormatsTests {
         let i18n = makeI18n([
             "s": "{{v, number(style: unit; unit: kilometer-per-hour)}}",
             "l": "{{v, number(style: unit; unit: liter; unitDisplay: long)}}",
-            "d": "{{v, number(style: unit; unit: day)}}", "p": "{{v, number(style: unit; unit: parsec)}}",
+            "p": "{{v, number(style: unit; unit: parsec)}}",
             "m": "{{v, number(style: unit)}}",
         ])
         #expect(i18n.t("s", .init(variables: ["v": 88.5])) == "88.5 km/h")
         #expect(i18n.t("l", .init(variables: ["v": 2])) == "2 liters")
         #expect(i18n.t("l", .init(variables: ["v": 1])) == "1 liter")
-        #expect(i18n.t("d", .init(variables: ["v": 3])) == "3")  // no Foundation unit for days: left as written
         #expect(i18n.t("p", .init(variables: ["v": 3])) == "3")  // not a sanctioned unit
         #expect(i18n.t("m", .init(variables: ["v": 3])) == "3")  // no unit given
     }
@@ -185,6 +184,48 @@ struct BuiltInFormatsTests {
         #expect(i18n.t("l", .init(variables: ["d": 1_700_000_000_000])) == "11/14/2023, Central European Standard Time")
     }
     #endif
+
+    @Test func unitsWithoutAFoundationUnitFollowThePluralRules() {
+        let en = makeI18n([
+            "d": "{{v, number(style: unit; unit: day; unitDisplay: long)}}",
+            "w": "{{v, number(style: unit; unit: week; unitDisplay: narrow)}}",
+            "p": "{{v, number(style: unit; unit: percent)}}",
+        ])
+        #expect(en.t("d", .init(variables: ["v": 1])) == "1 day")
+        #expect(en.t("d", .init(variables: ["v": 1234.5])) == "1,234.5 days")
+        #expect(en.t("w", .init(variables: ["v": 3])) == "3w")
+        #expect(en.t("p", .init(variables: ["v": 50])) == "50%")  // not multiplied by 100
+
+        // Arabic has a word for two days, with no number in it.
+        let ar = makeI18n(lng: "ar", ["d": "{{v, number(style: unit; unit: day; unitDisplay: long)}}"])
+        #expect(ar.t("d", .init(variables: ["v": 2])) == "يومان")
+
+        // A scientific number takes the plural form of the number in full: 1235 is "many" in Russian.
+        let ru = makeI18n(
+            lng: "ru",
+            ["d": "{{v, number(style: unit; unit: day; unitDisplay: long; notation: scientific)}}"]
+        )
+        #expect(ru.t("d", .init(variables: ["v": 1234.5])).hasSuffix(" дней"))
+    }
+
+    @Test func longCompactNamesAgreeWithTheNumber() {
+        let en = makeI18n([
+            "n": "{{v, number(notation: compact; compactDisplay: long)}}",
+            "u": "{{v, number(notation: compact; compactDisplay: long; style: unit; unit: day; unitDisplay: long)}}",
+        ])
+        #expect(en.t("n", .init(variables: ["v": 999])) == "999")
+        #expect(en.t("n", .init(variables: ["v": 999.6])) == "1 thousand")
+        #expect(en.t("n", .init(variables: ["v": 999_999])) == "1 million")
+        #expect(en.t("n", .init(variables: ["v": -1_234_567])) == "-1.2 million")
+        #expect(en.t("u", .init(variables: ["v": 1000])) == "1 thousand days")
+
+        // French writes exactly one thousand without its number, and German declines the million.
+        let fr = makeI18n(lng: "fr", ["n": "{{v, number(notation: compact; compactDisplay: long)}}"])
+        #expect(fr.t("n", .init(variables: ["v": 1000])) == "mille")
+        let de = makeI18n(lng: "de", ["n": "{{v, number(notation: compact; compactDisplay: long)}}"])
+        #expect(de.t("n", .init(variables: ["v": 1_000_000])) == "1 Million")
+        #expect(de.t("n", .init(variables: ["v": 2_000_000])) == "2 Millionen")
+    }
 
     @Test func valuesAFormatterRefusesAreLeftAsTheyAre() {
         let i18n = makeI18n([

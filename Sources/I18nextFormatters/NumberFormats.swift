@@ -30,6 +30,7 @@ enum NumberFormats {
 
         let notation =
             try options.choice("notation", ["standard", "scientific", "engineering", "compact"]) ?? "standard"
+        let compactDisplay = try options.choice("compactDisplay", ["short", "long"]) ?? "short"
         var code: String?
         if style == "currency" {
             guard let given = options.string("currency") else { throw FormatFailure("currency code is required") }
@@ -53,6 +54,17 @@ enum NumberFormats {
             digits.fraction = limits.min...limits.max
         }
 
+        let long =
+            notation == "compact" && compactDisplay == "long"
+            ? CompactNames(
+                digits: digits,
+                rounding: rounding,
+                grouping: grouping,
+                alwaysGroups: options.bool("useGrouping") == true,
+                language: context.language,
+                locale: locale
+            ) : nil
+
         switch style {
         case "unit":
             guard let unit = options.string("unit") else { throw FormatFailure("unit is required") }
@@ -67,9 +79,10 @@ enum NumberFormats {
             }
             format = apply(digits, to: format).rounded(rule: rounding.rule)
             let shown = rounding.adjusted(number)
-            var text = try Units.format(shown, unit: unit, display: display, locale: locale, number: format)
+            // The number that takes the place of the one `format` writes, without its sign.
+            var replacement: String?
             if notation == "engineering", number.isFinite {
-                let body = body(
+                replacement = body(
                     number,
                     notation: notation,
                     digits: digits,
@@ -77,21 +90,47 @@ enum NumberFormats {
                     grouping: grouping,
                     locale: locale
                 )
-                text = replacingFirst(format.sign(strategy: .never).format(shown), in: text, with: body)
+            } else if let long, number.isFinite {
+                replacement = long.body(number)
+            }
+
+            if UnitNames.units.contains(unit) {
+                var text = format.format(shown)
+                if let replacement {
+                    text = replacingFirst(format.sign(strategy: .never).format(shown), in: text, with: replacement)
+                }
+                return .string(
+                    UnitNames.format(
+                        text,
+                        of: number,
+                        unit: unit,
+                        display: display,
+                        notation: notation,
+                        digits: digits,
+                        rounding: rounding,
+                        language: context.language
+                    )
+                )
+            }
+            var text = try Units.format(shown, unit: unit, display: display, locale: locale, number: format)
+            if let replacement {
+                text = replacingFirst(format.sign(strategy: .never).format(shown), in: text, with: replacement)
             }
             return .string(text)
         case "percent":
             var format = FloatingPointFormatStyle<Double>.Percent(locale: locale)
             format = format.grouping(grouping ? .automatic : .never).sign(strategy: signStrategy(sign))
             if notation != "standard", number.isFinite {
-                let body = body(
-                    hundredfold(number),
-                    notation: notation,
-                    digits: digits,
-                    rounding: rounding,
-                    grouping: grouping,
-                    locale: locale
-                )
+                let body =
+                    long?.body(hundredfold(number))
+                    ?? body(
+                        hundredfold(number),
+                        notation: notation,
+                        digits: digits,
+                        rounding: rounding,
+                        grouping: grouping,
+                        locale: locale
+                    )
                 let shell = format.precision(.fractionLength(0))
                 var text = replacingNumber(in: number, body: body, locale: locale) { shell.format($0 / 100) }
                 // Arabic's percent pattern ends in a direction mark, which `Intl` leaves off a compact number.
@@ -113,14 +152,17 @@ enum NumberFormats {
             format = format.presentation(presentation).grouping(grouping ? .automatic : .never)
                 .sign(strategy: currencySignStrategy(sign, accounting: currencySign == "accounting"))
             if notation != "standard", number.isFinite {
-                let body = body(
-                    number,
-                    notation: notation,
-                    digits: digits,
-                    rounding: rounding,
-                    grouping: grouping,
-                    locale: locale
-                )
+                // `compactDisplay` reaches an amount only when the currency is written out.
+                let body =
+                    (display == "name" ? long?.body(number) : nil)
+                    ?? body(
+                        number,
+                        notation: notation,
+                        digits: digits,
+                        rounding: rounding,
+                        grouping: grouping,
+                        locale: locale
+                    )
                 var shell = format.precision(.fractionLength(0))
                 // `Intl` writes no accounting parentheses around an abbreviated amount, only around a whole one.
                 if notation == "compact", body.contains(where: \.isLetter) {
@@ -133,6 +175,10 @@ enum NumberFormats {
         default:
             var format = FloatingPointFormatStyle<Double>(locale: locale)
             format = format.grouping(grouping ? .automatic : .never).sign(strategy: signStrategy(sign))
+            if let long, number.isFinite, let body = long.body(number) {
+                let shell = format.precision(.fractionLength(0))
+                return .string(replacingNumber(in: number, body: body, locale: locale) { shell.format($0) })
+            }
             switch notation {
             case "compact": format = format.notation(.compactName)
             case "scientific": format = format.notation(.scientific)
@@ -182,12 +228,17 @@ enum NumberFormats {
         )
     }
 
-    /// `value * 100` with the decimal point of its digits moved. A binary multiplication turns `0.07` into
-    /// `7.000000000000001`, which `ceil` would round up.
+    /// `value * 100`, exactly: a binary multiplication turns `0.07` into `7.000000000000001`, which `ceil` would round
+    /// up.
     private static func hundredfold(_ value: Double) -> Double {
+        shifted(value, by: 2)
+    }
+
+    /// `value * 10^places`, with the decimal point of its digits moved.
+    static func shifted(_ value: Double, by places: Int) -> Double {
         let parts = "\(value)".split(separator: "e")
         let exponent = parts.count > 1 ? Int(parts[1]) ?? 0 : 0
-        return Double("\(parts[0])e\(exponent + 2)") ?? value * 100
+        return Double("\(parts[0])e\(exponent + places)") ?? value * pow(10, Double(places))
     }
 
     /// `FormatStyle` has no scientific or compact percentage or amount (amounts got them in macOS 15), so the number
@@ -248,7 +299,7 @@ enum NumberFormats {
 
     /// `Intl`'s `roundingMode`. `FormatStyle` sends an exact half away from zero or to even; for the other modes the
     /// number is first moved off the half by the smallest step there is.
-    private struct Rounding {
+    struct Rounding {
         var rule = FloatingPointRoundingRule.toNearestOrAwayFromZero
         /// Where an exact half goes, when `rule` can't say it.
         private var halves: FloatingPointRoundingRule?
@@ -286,7 +337,7 @@ enum NumberFormats {
 
     // MARK: digits
 
-    private struct Digits {
+    struct Digits {
         var integerMinimum: Int?
         var fraction: ClosedRange<Int>?
         var significant: ClosedRange<Int>?
@@ -352,7 +403,7 @@ enum NumberFormats {
         return three.contains(code) ? 3 : 2
     }
 
-    private static func apply(
+    static func apply(
         _ digits: Digits,
         to format: FloatingPointFormatStyle<Double>
     ) -> FloatingPointFormatStyle<Double> {

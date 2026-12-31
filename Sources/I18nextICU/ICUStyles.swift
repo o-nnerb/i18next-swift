@@ -88,7 +88,9 @@ enum Styles {
                 "sign-accounting-always", "()!", "sign-accounting-except-zero", "()?":
                 options.merge(sign(stem) ?? [:]) { _, new in new }
             case "precision-integer": options["maximumFractionDigits"] = 0
-            case "compact-long", "KK": throw unsupported()
+            case "compact-long", "KK":
+                options["notation"] = "compact"
+                options["compactDisplay"] = "long"
             default:
                 if let concise = concise(stem) {
                     guard let concise else { throw unsupported() }

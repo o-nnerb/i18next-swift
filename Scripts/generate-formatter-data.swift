@@ -5,7 +5,8 @@
 
 // Generates the locale tables behind I18nextFormatters by asking the ICU that ships with this Mac (through
 // JavaScriptCore's `Intl`) for the patterns Foundation can't hand out: what `Intl.ListFormat` joins `unit` lists with,
-// and the phrases of `Intl.RelativeTimeFormat` for a fixed set of locales (`relativeTimeTags`).
+// the phrases of `Intl.RelativeTimeFormat` for a fixed set of locales (`relativeTimeTags`), the names of long compact
+// numbers, and the units Foundation has no `Unit` for.
 //
 //   swift Scripts/generate-formatter-data.swift [output directory]
 //
@@ -230,3 +231,150 @@ try! relativeSource.write(
     encoding: .utf8
 )
 print("CLDRRelativeTimeData.swift: \(relativeTimes.count) of \(relativeTimeTables.count) locales")
+
+// MARK: - Long compact numbers
+
+/// Rows of `magnitude|divisor|key|pattern`: the number of `notation: compact, compactDisplay: long` for `10^magnitude`
+/// is divided by `10^divisor` and put in the place of `{0}`. The key is a plural category (`other` stands for the ones
+/// without a row) or `=1`, for the languages that write exactly one thousand without its number (`mille`).
+let compactProbe = """
+(function () {
+    var result = {};
+    var numeric = { integer: true, group: true, decimal: true, fraction: true };
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 11, 12, 14, 15, 21, 22, 25, 31, 101, 102, 103, 111, 121, 122];
+    tags.forEach(function (tag) {
+        if (Intl.NumberFormat.supportedLocalesOf([tag]).length === 0) return;
+        var options = { notation: 'compact', compactDisplay: 'long' };
+        var format = new Intl.NumberFormat(tag, options);
+        var latin = new Intl.NumberFormat(tag, { notation: 'compact', compactDisplay: 'long', numberingSystem: 'latn' });
+        var plurals = new Intl.PluralRules(tag);
+        var rows = [];
+        var read = function (value) {
+            var text = '', compacted = false, numbered = false;
+            format.formatToParts(value).forEach(function (part) {
+                if (part.type === 'compact') compacted = true;
+                if (!numeric[part.type]) { text += part.value; return; }
+                if (!numbered) text += '{0}';
+                numbered = true;
+            });
+            return { text: text, compacted: compacted, numbered: numbered };
+        };
+        var shown = function (value) {
+            return Number(latin.formatToParts(value).filter(function (part) {
+                return part.type === 'integer' || part.type === 'fraction' || part.type === 'decimal';
+            }).map(function (part) { return part.type === 'decimal' ? '.' : part.value; }).join(''));
+        };
+        var largest = 0;
+        // CLDR names end at 10^14; a few languages have one more word above it (Japanese 京, for 10^16).
+        for (var magnitude = 3; magnitude <= 20; magnitude++) {
+            var probe = Math.pow(10, magnitude), factor = 1;
+            if (!read(probe).numbered) { factor = 2; probe *= 2; }
+            if (!read(probe).compacted) continue;
+            var divisor = magnitude - Math.round(Math.log10(shown(probe) / factor));
+            if (magnitude > 14 && divisor <= largest) continue;
+            if (magnitude <= 14) largest = divisor;
+            var low = Math.pow(10, magnitude - divisor);
+            var samples = steps.map(function (s) { return s < 10 ? s * low : s; })
+                .filter(function (m) { return m > 1 && m >= low && m < low * 10; });
+            var forms = {};
+            samples.forEach(function (m) {
+                var category = plurals.select(m);
+                if (!(category in forms)) forms[category] = read(m * Math.pow(10, divisor)).text;
+            });
+            var one = null;
+            if (low === 1) {
+                var exact = read(Math.pow(10, divisor)).text, category = plurals.select(1);
+                if (!(category in forms)) forms[category] = exact;
+                else if (forms[category] !== exact) one = exact;
+            }
+            var other = 'other' in forms ? forms.other : forms[Object.keys(forms)[0]];
+            rows.push([magnitude, divisor, 'other', other].join('|'));
+            Object.keys(forms).sort().forEach(function (category) {
+                if (category !== 'other' && forms[category] !== other) rows.push([magnitude, divisor, category, forms[category]].join('|'));
+            });
+            if (one !== null) rows.push([magnitude, divisor, '=1', one].join('|'));
+        }
+        result[tag] = rows.join('\\n');
+    });
+    return JSON.stringify(result);
+})()
+"""
+
+// MARK: - Units
+
+/// Rows of `unit|width|category|pattern` for the units Foundation has no `Unit` for, `{0}` standing for the number.
+/// `other` stands for the categories without a row, and some forms have no number (Arabic for two days).
+let unitProbe = """
+(function () {
+    var result = {};
+    var numeric = { integer: true, group: true, decimal: true, fraction: true };
+    var samples = [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 21, 22, 100, 101, 102, 103, 111, 1000, 1000000, 0.1, 0.5, 1.5, 2.5];
+    tags.forEach(function (tag) {
+        if (Intl.NumberFormat.supportedLocalesOf([tag]).length === 0) return;
+        var plurals = new Intl.PluralRules(tag), rows = [];
+        ['day', 'week', 'month', 'year', 'percent'].forEach(function (unit) {
+            ['long', 'short', 'narrow'].forEach(function (width) {
+                var format = new Intl.NumberFormat(tag, { style: 'unit', unit: unit, unitDisplay: width });
+                var forms = {};
+                samples.forEach(function (n) {
+                    var category = plurals.select(n);
+                    if (category in forms) return;
+                    var text = '', numbered = false;
+                    format.formatToParts(n).forEach(function (part) {
+                        if (!numeric[part.type]) { text += part.value; return; }
+                        if (!numbered) text += '{0}';
+                        numbered = true;
+                    });
+                    if (text.indexOf('|') >= 0) throw new Error('separator in ' + text);
+                    forms[category] = text;
+                });
+                var other = forms.other;
+                rows.push([unit, width, 'other', other].join('|'));
+                Object.keys(forms).sort().forEach(function (category) {
+                    if (category !== 'other' && forms[category] !== other) rows.push([unit, width, category, forms[category]].join('|'));
+                });
+            });
+        });
+        result[tag] = rows.join('\\n');
+    });
+    return JSON.stringify(result);
+})()
+"""
+
+/// Writes one of the tables of rows, a multi-line string per locale.
+func writeRows(_ probe: String, name: String, documentation: [String]) {
+    let tables = try! JSONDecoder().decode(
+        [String: String].self,
+        from: Data(context.evaluateScript(probe)!.toString()!.utf8)
+    )
+    let kept = dedupe(tables)
+    var source = header + "enum \(name) {\n"
+    for line in documentation { source += "    /// \(line)\n" }
+    source += "    static let tables: [String: String] = [\n"
+    for tag in kept.keys.sorted() {
+        precondition(!kept[tag]!.contains("\"\"\"#"))
+        source += "        \(literal(tag)): #\"\"\"\n"
+        for line in kept[tag]!.split(separator: "\n") { source += "        \(line)\n" }
+        source += "        \"\"\"#,\n"
+    }
+    source += "    ]\n}\n"
+    try! source.write(to: outputDirectory.appendingPathComponent("\(name).swift"), atomically: true, encoding: .utf8)
+    print("\(name).swift: \(kept.count) of \(tables.count) locales")
+}
+
+writeRows(
+    compactProbe,
+    name: "CLDRCompactData",
+    documentation: [
+        "Long compact numbers by locale, one `magnitude|divisor|key|pattern` line each: the key is a plural category",
+        "or `=1`, and `{0}` stands for the number divided by `10^divisor`.",
+    ]
+)
+writeRows(
+    unitProbe,
+    name: "CLDRUnitData",
+    documentation: [
+        "The units Foundation lacks, by locale, one `unit|width|category|pattern` line each, `{0}` standing for the",
+        "number.",
+    ]
+)

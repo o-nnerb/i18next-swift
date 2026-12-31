@@ -89,14 +89,15 @@ options.formats = BuiltInFormats.all   // or: i18n.addBuiltInFormats()
 // "Total: {{amount, currency(EUR)}}"  →  "Total: €1,234.50"
 ```
 
-They are checked against i18next on 10,303 values on Apple platforms. `unit` lists, time zone names and relative times
+They are checked against i18next on 13,043 values on Apple platforms. `unit` lists, time zone names and relative times
 (quarters and fractions included, on every platform) match, the last for 48 locales that have generated data
 (Arabic, Bengali, Bulgarian, Catalan, Chinese, Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Greek,
 Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Persian, Polish, Portuguese,
 Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Vietnamese, and the regional
 variants listed in the DocC page). Other locales get whole-number relative times from `RelativeDateTimeFormatter` on
-Apple platforms only. The remaining gaps are the number units Foundation has no `Unit` for (`day`, `week`, `month`,
-`year`, `percent`, per-compounds).
+Apple platforms only. Long compact numbers (`1.2 million`) and the units `day`, `week`, `month`, `year` and `percent`
+match on every platform, from generated data. The remaining gaps are `mile-scandinavian`, the sub-second units and most
+per-compounds; the other units need Apple platforms.
 
 ## ICU MessageFormat
 
@@ -113,9 +114,9 @@ options.messageFormat = ICUMessageFormat()
 Keys get no plural or context suffix, `$t()` and `{{}}` are not processed, and a message that can't be formatted is
 shown as written (or passed to `errorHandler`). Rich-text tags stay as text.
 
-It is checked against i18next with i18next-icu on 4,332 scenarios on Apple platforms. The differences: with a boolean
-argument the plugin hands back a list of pieces and the port prints the text; `date` also reads ISO 8601 text; and the
-number skeleton `compact-long` is not supported. `measure-unit` covers the units listed above, on Apple platforms.
+It is checked against i18next with i18next-icu on 4,772 scenarios on Apple platforms. The differences: with a boolean
+argument the plugin hands back a list of pieces and the port prints the text; and `date` also reads ISO 8601 text.
+`measure-unit` covers the same units as the `number` formatter.
 
 Another syntax can be plugged in the same way, by conforming to `MessageFormat`.
 

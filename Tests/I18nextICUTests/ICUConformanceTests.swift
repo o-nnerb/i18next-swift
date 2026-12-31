@@ -152,9 +152,6 @@ private func knownDifference(for scenario: ICUCase) -> String? {
     if scenario.message.contains(", date"), scenario.call["d"] == .string("2023-11-14") {
         return "the built-in date formatter also reads ISO 8601 text"
     }
-    if scenario.message.contains("::compact-long") {
-        return "FloatingPointFormatStyle only has the short compact names"
-    }
     return nil
 }
 

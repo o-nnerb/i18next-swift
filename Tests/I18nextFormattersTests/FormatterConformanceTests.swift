@@ -66,8 +66,7 @@ struct FormatterCase: Sendable, CustomTestStringConvertible {
 }
 
 private let unsupportedUnits: Set<String> = [
-    "day", "week", "month", "year", "percent", "mile-per-gallon", "mile-scandinavian", "kilometer-per-day",
-    "microsecond", "millisecond", "nanosecond",
+    "mile-per-gallon", "mile-scandinavian", "kilometer-per-day", "microsecond", "millisecond", "nanosecond",
 ]
 
 extension FormatterCase {
@@ -84,6 +83,11 @@ private func knownDifference(for scenario: FormatterCase) -> String? {
     let template = scenario.template
     if template.contains("style: unit"), let unit = scenario.unit, unsupportedUnits.contains(unit) {
         return "Foundation has no `Unit` that formats like Intl's \(unit)"
+    }
+    if scenario.language == "he-IL", template.contains("notation: compact"), template.contains("style: currency"),
+        !template.contains("currencyDisplay: name"), case .number(let number)? = scenario.variables["v"], number < 0
+    {
+        return "Foundation puts the invisible direction marks of a negative Hebrew amount in another order"
     }
     // Only shows with an hour of one digit; `hour12`, when given, decides over `hourCycle`.
     if scenario.language == "ko-KR", template.contains("timeStyle: medium"), !template.contains("hour12: true"),
