@@ -31,7 +31,7 @@ extension Backend {
 /// Marks a backend error as transient, so the connector retries the read with exponential back-off.
 public protocol RetryableBackendError: Error {}
 
-/// A read that didn't finish within ``BackendOptions/readTimeoutMilliseconds``. It is not retried.
+/// A read or a creation that didn't finish within ``BackendOptions/readTimeoutMilliseconds``. It is not retried.
 public struct BackendTimeoutError: Error, Sendable, Equatable {
     public let language: String
     public let namespace: String
@@ -62,12 +62,15 @@ extension BackendError {
 public struct BackendOptions: Sendable {
     /// Reads running at the same time.
     public var maxParallelReads = 10
+    /// Missing keys being created at the same time.
+    public var maxParallelCreates = 10
     /// Extra attempts after the first for ``RetryableBackendError``s.
     public var maxRetries = 5
     /// First back-off; doubles after every retry.
     public var retryDelayMilliseconds = 350
-    /// How long one read may take before it is given up with ``BackendTimeoutError``, so that a backend which never
-    /// answers can't hold its bundle and one of the ``maxParallelReads`` for good. Zero or less waits forever.
+    /// How long one read or creation may take before it is given up with ``BackendTimeoutError``, so that a backend
+    /// which never answers can't hold its bundle, or one of the ``maxParallelReads`` or ``maxParallelCreates``, for
+    /// good. Zero or less waits forever.
     public var readTimeoutMilliseconds = 60_000
 
     public init() {}

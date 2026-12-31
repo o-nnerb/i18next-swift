@@ -9,6 +9,7 @@ internal import SwiftAsyncStream
 /// - Bundles already in the store are not read again.
 /// - A bundle whose read failed is not retried by later loads (so `pt-BR` isn't requested on every language
 ///   switch when only `pt` exists). `force` clears that.
+/// - A missing key is created once. It is only sent again if creating it failed.
 final class BackendConnector: Sendable {
     enum Outcome: Sendable {
         case available
@@ -19,12 +20,26 @@ final class BackendConnector: Sendable {
     private struct State {
         var inflight: [ResourceKey: Task<Outcome, Never>] = [:]
         var failed: Set<ResourceKey> = []
+        /// The creations that are running, waiting or done.
+        var created: Set<Creation> = []
     }
+
+    private struct Creation: Hashable {
+        let languages: [String]
+        let namespace: String
+        let key: String
+        let fallbackValue: String?
+        let isUpdate: Bool
+    }
+
+    /// How many creations are remembered before starting over, so that generated keys can't pile up.
+    private static let maximumRemembered = 10_000
 
     private let backend: any Backend
     private let store: ResourceStore
     private let options: BackendOptions
     private let readSlots: AsyncSemaphore
+    private let createSlots: AsyncSemaphore
     private let state = Protected(State())
 
     init(backend: any Backend, store: ResourceStore, options: BackendOptions) {
@@ -32,6 +47,7 @@ final class BackendConnector: Sendable {
         self.store = store
         self.options = options
         self.readSlots = AsyncSemaphore(permits: max(1, options.maxParallelReads))
+        self.createSlots = AsyncSemaphore(permits: max(1, options.maxParallelCreates))
     }
 
     /// Every caller that asked for a bundle is told how it went (`onEvent`), also when another caller's read served it.
@@ -82,15 +98,37 @@ final class BackendConnector: Sendable {
 
     /// Asks the backend to create a key `t` could not find. Fire and forget, as in i18next.
     func create(_ missing: MissingKey) {
+        let creation = Creation(
+            languages: missing.languages,
+            namespace: missing.namespace,
+            key: missing.key,
+            fallbackValue: missing.fallbackValue,
+            isUpdate: missing.isUpdate
+        )
+        let isNew = state.withLock { state in
+            if state.created.count >= Self.maximumRemembered { state.created.removeAll() }
+            return state.created.insert(creation).inserted
+        }
+        guard isNew else { return }
+
         let backend = backend
         Task {
-            try? await backend.create(
-                languages: missing.languages,
-                namespace: missing.namespace,
-                key: missing.key,
-                fallbackValue: missing.fallbackValue,
-                isUpdate: missing.isUpdate
-            )
+            do {
+                try await createSlots.withPermit {
+                    let language = creation.languages.first ?? ""
+                    try await self.withDeadline(language: language, namespace: creation.namespace) {
+                        try await backend.create(
+                            languages: creation.languages,
+                            namespace: creation.namespace,
+                            key: creation.key,
+                            fallbackValue: creation.fallbackValue,
+                            isUpdate: creation.isUpdate
+                        )
+                    }
+                }
+            } catch {
+                state.withLock { _ = $0.created.remove(creation) }
+            }
         }
     }
 
@@ -119,21 +157,31 @@ final class BackendConnector: Sendable {
         return outcome
     }
 
-    /// `backend.read` within ``BackendOptions/readTimeoutMilliseconds``. A task group would wait for a backend that
-    /// ignores cancellation, so the read is left behind instead, and what it returns later is dropped.
     private func read(_ key: ResourceKey) async throws -> JSONValue {
         let backend = backend
+        return try await withDeadline(language: key.language, namespace: key.namespace) {
+            try await backend.read(language: key.language, namespace: key.namespace)
+        }
+    }
+
+    /// `operation` within ``BackendOptions/readTimeoutMilliseconds``. A task group would wait for a backend that
+    /// ignores cancellation, so the call is left behind instead, and what it returns later is dropped.
+    private func withDeadline<Value: Sendable>(
+        language: String,
+        namespace: String,
+        _ operation: @escaping @Sendable () async throws -> Value
+    ) async throws -> Value {
         let limit = options.readTimeoutMilliseconds
-        guard limit > 0 else { return try await backend.read(language: key.language, namespace: key.namespace) }
+        guard limit > 0 else { return try await operation() }
 
         let (nanoseconds, overflow) = UInt64(limit).multipliedReportingOverflow(by: 1_000_000)
-        let waiting = Protected<CheckedContinuation<JSONValue, any Error>?>(nil)
+        let waiting = Protected<CheckedContinuation<Value, any Error>?>(nil)
 
         return try await withCheckedThrowingContinuation { continuation in
             waiting.withLock { $0 = continuation }
 
             // True for the one that answers first.
-            @Sendable func finish(_ result: Result<JSONValue, any Error>) -> Bool {
+            @Sendable func finish(_ result: Result<Value, any Error>) -> Bool {
                 let continuation = waiting.withLock { waiting in
                     defer { waiting = nil }
                     return waiting
@@ -142,15 +190,15 @@ final class BackendConnector: Sendable {
                 return continuation != nil
             }
 
-            let reading = Task { try await backend.read(language: key.language, namespace: key.namespace) }
+            let running = Task { try await operation() }
             let deadline = Task {
                 try await Task.sleep(nanoseconds: overflow ? .max : nanoseconds)
-                if finish(.failure(BackendTimeoutError(language: key.language, namespace: key.namespace))) {
-                    reading.cancel()
+                if finish(.failure(BackendTimeoutError(language: language, namespace: namespace))) {
+                    running.cancel()
                 }
             }
             Task {
-                _ = finish(await reading.result)
+                _ = finish(await running.result)
                 deadline.cancel()
             }
         }

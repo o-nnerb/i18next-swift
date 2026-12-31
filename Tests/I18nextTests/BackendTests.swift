@@ -76,6 +76,93 @@ private func makeI18n(
     }
 }
 
+/// Backend that records the keys it is asked to create.
+private actor CreatingBackend: Backend {
+    struct Refused: Error {}
+
+    private var refusals: Int
+    private(set) var keys: [String] = []
+    private(set) var running = 0
+    private(set) var peakConcurrency = 0
+
+    init(refusals: Int = 0) { self.refusals = refusals }
+
+    func read(language: String, namespace: String) async throws -> JSONValue { .object([:]) }
+
+    func create(
+        languages: [String],
+        namespace: String,
+        key: String,
+        fallbackValue: String?,
+        isUpdate: Bool
+    ) async throws {
+        keys.append(key)
+        running += 1
+        peakConcurrency = max(peakConcurrency, running)
+        try? await Task.sleep(nanoseconds: 5_000_000)
+        running -= 1
+        if refusals > 0 {
+            refusals -= 1
+            throw Refused()
+        }
+    }
+
+    /// Once `count` keys arrived and were answered.
+    func settled(_ count: Int) async {
+        for _ in 0..<1000 where keys.count < count || running > 0 {
+            try? await Task.sleep(nanoseconds: 5_000_000)
+        }
+        // Room for one more to show up, were it sent.
+        try? await Task.sleep(nanoseconds: 100_000_000)
+    }
+}
+
+@Suite("Saving missing keys")
+struct BackendSavingTests {
+    /// Without a value to store, every `t` misses the key again.
+    private func makeSaving(_ backend: CreatingBackend, parallel: Int = 10) async -> I18next {
+        let i18n = makeI18n(backend: backend) { options in
+            options.saveMissing = true
+            options.missingKeyNoValueFallbackToKey = true
+            options.backendOptions.maxParallelCreates = parallel
+        }
+        await i18n.initialize()
+        return i18n
+    }
+
+    @Test func aMissingKeyIsSentOnce() async {
+        let backend = CreatingBackend()
+        let i18n = await makeSaving(backend)
+        for _ in 0..<50 { _ = i18n.t("new") }
+        await backend.settled(1)
+        _ = i18n.t("new")
+        _ = i18n.t("other")
+        await backend.settled(2)
+        #expect(await backend.keys == ["new", "other"])
+    }
+
+    @Test func aKeyThatCouldNotBeCreatedIsSentAgain() async {
+        let backend = CreatingBackend(refusals: 1)
+        let i18n = await makeSaving(backend)
+        _ = i18n.t("new")
+        await backend.settled(1)
+        _ = i18n.t("new")
+        await backend.settled(2)
+        _ = i18n.t("new")
+        await backend.settled(2)
+        #expect(await backend.keys == ["new", "new"])
+    }
+
+    @Test func creationsAreCapped() async {
+        let backend = CreatingBackend()
+        let i18n = await makeSaving(backend, parallel: 3)
+        for number in 0..<40 { _ = i18n.t("key\(number)") }
+        await backend.settled(40)
+        #expect(await backend.keys.count == 40)
+        #expect(await backend.peakConcurrency <= 3)
+    }
+}
+
 @Suite("Backend loading")
 struct BackendLoadingTests {
     /// Answers long after the deadline, and takes no notice of being cancelled.

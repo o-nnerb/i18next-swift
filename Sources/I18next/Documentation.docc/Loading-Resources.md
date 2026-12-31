@@ -33,6 +33,8 @@ For HTTP, add the `I18nextHTTP` product and use `HTTPBackend`.
 - **Reads are capped** by ``BackendOptions/maxParallelReads``.
 - **Reads have a deadline.** One that takes longer than ``BackendOptions/readTimeoutMilliseconds`` fails with
   ``BackendTimeoutError``, and is not retried.
+- **Missing keys are created once.** With `saveMissing`, up to ``BackendOptions/maxParallelCreates`` creations run at
+  a time, under the same deadline. A key is only sent again if creating it failed.
 - **Bundled resources win.** If you pass ``I18next/Options/resources``, the backend is ignored unless
   ``I18next/Options/partialBundledLanguages`` is true.
 

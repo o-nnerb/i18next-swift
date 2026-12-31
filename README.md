@@ -52,7 +52,7 @@ they come back in the `LoadReport`, and translation keeps falling through the la
 - Concurrent requests for one bundle share a single read; bundles already in the store aren't re-read.
 - Failed bundles (`pt-BR` when only `pt` exists) aren't requested again until `reloadResources()`.
 - Errors conforming to `RetryableBackendError` are retried with exponential back-off (`maxRetries`, `retryDelayMilliseconds`).
-- `maxParallelReads` caps simultaneous reads.
+- `maxParallelReads` caps simultaneous reads, and `maxParallelCreates` the missing keys being saved. A key is created once.
 - A read that takes longer than `readTimeoutMilliseconds` (60 s) is given up with `BackendTimeoutError`.
 - `resources` passed in the options disable the backend unless `partialBundledLanguages` is true, as in i18next.
 
