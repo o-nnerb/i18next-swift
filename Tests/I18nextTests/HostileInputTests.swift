@@ -98,6 +98,19 @@ struct HostileInputTests {
         await Task.detached { #expect(i18n.object("obj").isContainer) }.value
     }
 
+    // Quadratic in the number of prefixes, these would take minutes.
+    @Test(arguments: [
+        String(repeating: "{{\n", count: 100_000), String(repeating: "{{", count: 100_000) + "\n}}",
+    ])
+    func placeholdersThatNeverCloseOnTheirLineAreReadOnce(text: String) {
+        #expect(makeI18n(["k": .string(text)]).t("k") == text)
+    }
+
+    @Test func aPlaceholderAfterABrokenOneIsStillFound() {
+        let i18n = makeI18n(["k": "{{a\n}} {{a}}\r\n{{ {{\u{2028}{{a}}"])
+        #expect(i18n.t("k", .init(variables: ["a": "1"])) == "{{a\n}} 1\r\n{{ {{\u{2028}1")
+    }
+
     @Test func aFarIndexDoesNotGrowAList() {
         let i18n = makeI18n(["list": ["a"]])
         i18n.store.addResource(lng: "en", ns: "translation", key: "list.1000000000", value: "z")

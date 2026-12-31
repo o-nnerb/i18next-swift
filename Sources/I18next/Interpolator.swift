@@ -80,26 +80,46 @@ struct Interpolator: Sendable {
         var output = ""
         var rest = source[...]
         var replacements = 0
+        // Where the line being read ends. Kept, so that a long line is only walked once.
+        var lineEnd = source.startIndex
 
         while replacements < options.maxReplaces, let open = rest.indexRange(of: options.prefix) {
             output += rest[..<open.lowerBound]
             let afterOpen = rest[open.upperBound...]
 
             // `(.+?)` needs at least one character, which may itself start the suffix.
-            guard !afterOpen.isEmpty,
-                let close = Substring(afterOpen.unicodeScalars.dropFirst()).indexRange(of: options.suffix)
-            else {
+            guard !afterOpen.isEmpty else {
                 output += rest[open.lowerBound...]
                 return output
             }
 
-            let expression = afterOpen[..<close.lowerBound]
-            if expression.contains(where: \.isNewline) {
-                // `.` doesn't match a line break, so the search resumes one character further on.
-                output.unicodeScalars.append(rest.unicodeScalars[open.lowerBound])
-                rest = rest[rest.unicodeScalars.index(after: open.lowerBound)...]
+            // `.` doesn't match a line break, so the suffix has to start on the line the expression starts on.
+            if lineEnd < afterOpen.startIndex {
+                lineEnd = afterOpen.unicodeScalars.firstIndex(where: Self.isLineBreak) ?? afterOpen.endIndex
+            }
+            let reach =
+                source.unicodeScalars.index(
+                    lineEnd,
+                    offsetBy: options.suffix.unicodeScalars.count,
+                    limitedBy: source.endIndex
+                ) ?? source.endIndex
+            let searched = afterOpen.startIndex..<max(afterOpen.startIndex, reach)
+            let candidates = Substring(source.unicodeScalars[searched].dropFirst())
+            guard let close = candidates.indexRange(of: options.suffix), close.lowerBound <= lineEnd else {
+                // No suffix for this prefix, nor for any other before the line ends: resume near the line break.
+                // A delimiter may hold one itself, so step back by as much as the prefix is long.
+                let back =
+                    rest.unicodeScalars.index(
+                        lineEnd,
+                        offsetBy: 1 - options.prefix.unicodeScalars.count,
+                        limitedBy: open.lowerBound
+                    ) ?? open.lowerBound
+                let next = max(back, rest.unicodeScalars.index(after: open.lowerBound))
+                output.unicodeScalars.append(contentsOf: rest.unicodeScalars[open.lowerBound..<next])
+                rest = rest[next...]
                 continue
             }
+            let expression = afterOpen[..<close.lowerBound]
 
             let whole = rest[open.lowerBound..<close.upperBound]
             let snapshot = onMissing == nil ? "" : output + rest[open.lowerBound...]
@@ -121,6 +141,10 @@ struct Interpolator: Sendable {
         }
         output += rest
         return output
+    }
+
+    private static func isLineBreak(_ scalar: Unicode.Scalar) -> Bool {
+        Character(scalar).isNewline
     }
 
     /// nil leaves the `{{…}}` text as it is.
