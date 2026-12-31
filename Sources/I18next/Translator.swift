@@ -40,7 +40,98 @@ extension I18next {
     }
 
     func translateCore(_ keys: [String], _ callOptions: TranslationOptions) -> (value: JSONValue, resolved: Resolved) {
-        guard let lastKey = keys.last else { return (.string(""), Resolved(value: nil, usedKey: "")) }
+        switch translateStep(keys, callOptions) {
+        case .done(let value, let resolved): (value, resolved)
+        case .object(let object): (translateLeaves(of: object), object.resolved)
+        }
+    }
+
+    private enum Step {
+        case done(JSONValue, Resolved)
+        case object(OpenObject)
+    }
+
+    /// An object or array to be returned with every leaf translated.
+    private final class OpenObject {
+        let holder: JSONValue
+        let resolved: Resolved
+        /// What every leaf is looked up with.
+        let options: TranslationOptions
+        let prefixKey: String
+        let separator: String
+        /// How deep in detours the object already is.
+        let depth: Int
+        let detours: NestingBudget
+
+        var leaves: [(name: String, value: JSONValue)]
+        /// The leaf being translated, and the key it was looked up with.
+        var position = 0
+        var key = ""
+
+        init(
+            holder: JSONValue,
+            resolved: Resolved,
+            options: TranslationOptions,
+            prefixKey: String,
+            separator: String,
+            depth: Int,
+            detours: NestingBudget
+        ) {
+            self.holder = holder
+            self.resolved = resolved
+            self.options = options
+            self.prefixKey = prefixKey
+            self.separator = separator
+            self.depth = depth
+            self.detours = detours
+            self.leaves = holder.containerEntries
+        }
+
+        /// The translation of the current leaf. One that only echoes its key keeps its text.
+        func take(_ translated: JSONValue) {
+            if translated != .string(key) { leaves[position].value = translated }
+            position += 1
+        }
+    }
+
+    /// Objects inside objects are kept in a list rather than translated by recursion: a resource can be nested deeper
+    /// than the stack of a thread has room for.
+    private func translateLeaves(of root: OpenObject) -> JSONValue {
+        var open = [root]
+        while true {
+            let object = open[open.count - 1]
+            if object.position == object.leaves.count {
+                let value = object.holder.rebuilt(from: object.leaves)
+                open.removeLast()
+                guard let outer = open.last else { return value }
+                outer.take(value)
+            } else if let key = leafKey(object.leaves[object.position].name, of: object) {
+                object.key = key
+                switch translateStep([key], object.options) {
+                case .done(let value, _): object.take(value)
+                case .object(let inner): open.append(inner)
+                }
+            } else {
+                object.position += 1
+            }
+        }
+    }
+
+    /// The key to look up one leaf of `object` with, or `nil` to leave the leaf as it is.
+    private func leafKey(_ name: String, of object: OpenObject) -> String? {
+        let key = "\(object.prefixKey)\(object.separator)\(name)"
+        // A name with a namespace separator sends the lookup elsewhere, from where it can go on forever without
+        // ever coming back, so those are limited.
+        let target = extractFromKey(key, object.options)
+        if target.key != key || target.namespaces != object.options.ns {
+            guard object.depth < Self.maximumDetourDepth, object.detours.take() else { return nil }
+        }
+        return key
+    }
+
+    @inline(never)
+    private func translateStep(_ keys: [String], _ callOptions: TranslationOptions) -> Step {
+        guard let lastKey = keys.last else { return .done(.string(""), Resolved(value: nil, usedKey: "")) }
         let opt = callOptions
         let (key, namespaces) = extractFromKey(lastKey, opt)
         let namespace = namespaces.last ?? ""
@@ -50,7 +141,7 @@ extension I18next {
             let separator = nsSeparator(for: opt) ?? ":"
             let text = options.appendNamespaceToCIMode ? "\(namespace)\(separator)\(key)" : key
             let resolved = Resolved(value: nil, usedKey: key, exactUsedKey: key, usedLng: lng, usedNS: namespace)
-            return (.string(text), resolved)
+            return .done(.string(text), resolved)
         }
 
         var resolved = resolve(keys, opt)
@@ -73,37 +164,33 @@ extension I18next {
             var handled = opt
             handled.ns = namespaces
             let usedKey = resolved.usedKey.isEmpty ? key : resolved.usedKey
-            return (handler(usedKey, holder, handled), resolved)
+            return .done(handler(usedKey, holder, handled), resolved)
         }
 
         if isObjectHit, returnObjects, let holder {
-            guard let separator else { return (holder, resolved) }
+            guard let separator else { return .done(holder, resolved) }
             let prefixKey = holder.isArray ? (resolved.exactUsedKey ?? key) : (resolved.usedKey)
             // A leaf led back to an object that is being translated: it keeps its text, as a missing one does.
             // i18next overflows its stack here.
             let object = [resolved.usedLng ?? "", resolved.usedNS ?? "", prefixKey].joined(separator: "\u{0}")
-            guard !opt.openObjects.contains(object) else { return (.string(lastKey), resolved) }
-            let detours = opt.detourBudget ?? NestingBudget(Self.maximumDetours)
-            var leaves = holder.containerEntries
-            for index in leaves.indices {
-                let name = leaves[index].name
-                let deepKey = "\(prefixKey)\(separator)\(name)"
-                var next = opt
-                next.joinArraysDisabled = true
-                next.ns = namespaces
-                next.openObjects.insert(object)
-                next.detourBudget = detours
-                if opt.hasDefaultValue, found?.isTruthy != true { next.defaultValue = nil }
-                // A name with a namespace separator sends the lookup elsewhere, from where it can go on forever
-                // without ever coming back, so those are limited.
-                let target = extractFromKey(deepKey, next)
-                if target.key != deepKey || target.namespaces != namespaces {
-                    guard opt.openObjects.count < Self.maximumDetourDepth, detours.take() else { continue }
-                }
-                let translated = translateCore([deepKey], next).value
-                leaves[index].value = translated == .string(deepKey) ? leaves[index].value : translated
-            }
-            return (holder.rebuilt(from: leaves), resolved)
+            guard !opt.openObjects.contains(object) else { return .done(.string(lastKey), resolved) }
+            var next = opt
+            next.joinArraysDisabled = true
+            next.ns = namespaces
+            next.openObjects.insert(object)
+            next.detourBudget = opt.detourBudget ?? NestingBudget(Self.maximumDetours)
+            if opt.hasDefaultValue, found?.isTruthy != true { next.defaultValue = nil }
+            return .object(
+                OpenObject(
+                    holder: holder,
+                    resolved: resolved,
+                    options: next,
+                    prefixKey: prefixKey,
+                    separator: separator,
+                    depth: opt.openObjects.count,
+                    detours: next.detourBudget ?? NestingBudget(0)
+                )
+            )
         }
 
         if handlesObjects, let joinArrays, case .array(let items)? = found {
@@ -111,7 +198,7 @@ extension I18next {
             if !joined.isEmpty {
                 joined = extendTranslation(joined, keys: keys, opt: opt, resolved: resolved)
             }
-            return (.string(joined), resolved)
+            return .done(.string(joined), resolved)
         }
 
         // Objects that are not returned count as missing.
@@ -129,8 +216,8 @@ extension I18next {
             result = .string(key)
         }
 
-        guard let value = result else { return (.string(key), resolved) }
-        guard case .string(let text) = value else { return (value, resolved) }
+        guard let value = result else { return .done(.string(key), resolved) }
+        guard case .string(let text) = value else { return .done(value, resolved) }
         resolved.value = found
 
         // A key that was not found (or whose text differs from the default given) is reported before interpolation.
@@ -158,11 +245,11 @@ extension I18next {
             let reported = options.appendNamespaceToMissingKey ? "\(namespace)\(namespaceSeparator)\(key)" : key
             output = parsedMissingKey(parse, reported, usedDefault ? output : nil, opt)
         }
-        return (.string(output), resolved)
+        return .done(.string(output), resolved)
     }
 
     private static let maximumDetours = 1000
-    /// Each level is a recursion, and a debug build on a secondary thread has room for about forty.
+    /// How many objects may be open, one inside another, for a name to still lead elsewhere.
     private static let maximumDetourDepth = 16
 
     // MARK: missing keys

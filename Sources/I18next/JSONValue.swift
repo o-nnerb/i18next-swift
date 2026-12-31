@@ -170,17 +170,21 @@ extension JSONValue {
 
     /// Walks `path` through objects (by key) and arrays (by index).
     func value(at path: some Collection<String>) -> JSONValue? {
-        guard let head = path.first else { return self }
-        let tail = path.dropFirst()
-        switch self {
-        case .object(let object):
-            return object[head]?.value(at: tail)
-        case .array(let array):
-            guard let index = Int(head), array.indices.contains(index) else { return nil }
-            return array[index].value(at: tail)
-        default:
-            return nil
+        // A loop, since a resource can be nested deeper than the stack of a thread has room for.
+        var current = self
+        for segment in path {
+            switch current {
+            case .object(let object):
+                guard let next = object[segment] else { return nil }
+                current = next
+            case .array(let array):
+                guard let index = Int(segment), array.indices.contains(index) else { return nil }
+                current = array[index]
+            default:
+                return nil
+            }
         }
+        return current
     }
 
     /// The deepest level ``setting(_:to:)`` creates: a longer path ends in one key.

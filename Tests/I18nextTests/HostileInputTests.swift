@@ -83,11 +83,12 @@ struct HostileInputTests {
     }
 
     @Test func aDeeplyNestedObjectIsTranslatedToTheBottom() async {
+        // Far deeper than one call per level would leave room for on a thread of the concurrency pool.
         var tree: JSONValue = "{{v}}"
-        for _ in 0..<30 { tree = ["k": tree] }
+        for _ in 0..<400 { tree = ["k": tree] }
         let i18n = makeObjects(["tree": tree])
         var expected: JSONValue = "1"
-        for _ in 0..<30 { expected = ["k": expected] }
+        for _ in 0..<400 { expected = ["k": expected] }
         await Task.detached { [expected] in
             #expect(i18n.object("tree", .init(variables: ["v": 1])) == expected)
         }.value
