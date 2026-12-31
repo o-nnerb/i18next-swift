@@ -99,10 +99,9 @@ struct HostileInputTests {
     }
 
     // Quadratic in the number of prefixes, these would take minutes.
-    @Test(arguments: [
-        String(repeating: "{{\n", count: 100_000), String(repeating: "{{", count: 100_000) + "\n}}",
-    ])
-    func placeholdersThatNeverCloseOnTheirLineAreReadOnce(text: String) {
+    @Test(arguments: [("{{\n", ""), ("{{", "\n}}")])
+    func placeholdersThatNeverCloseOnTheirLineAreReadOnce(open: String, end: String) {
+        let text = String(repeating: open, count: 100_000) + end
         #expect(makeI18n(["k": .string(text)]).t("k") == text)
     }
 
