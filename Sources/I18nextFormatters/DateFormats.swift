@@ -42,6 +42,8 @@ enum DateFormats {
         )
         if let ready = formatters.withLock({ $0[request] }) { return ready }
         let formatter = try makeFormatter(context)
+        // Outside Apple platforms part of its state is made on first use, which must not happen on two threads at once.
+        _ = formatter.string(from: Date(timeIntervalSince1970: 0))
         formatters.withLock { ready in
             if ready.count >= 100 { ready.removeAll() }
             ready[request] = formatter

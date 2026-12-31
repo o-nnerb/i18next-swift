@@ -72,6 +72,15 @@ struct BuiltInFormatsTests {
         #expect(time.replacingOccurrences(of: "\u{202F}", with: " ") == "11:30 PM")
     }
 
+    @Test func oneFormatterServesManyThreads() async {
+        let i18n = makeI18n(["d": "{{v, datetime(dateStyle: long; timeStyle: medium; timeZone: UTC)}}"])
+        let expected = i18n.t("d", .init(variables: ["v": 0]))
+        await withTaskGroup(of: String.self) { group in
+            for _ in 0..<500 { group.addTask { i18n.t("d", .init(variables: ["v": 0])) } }
+            for await text in group { #expect(text == expected) }
+        }
+    }
+
     @Test func largeAmountsKeepTheCurrencysDecimals() {
         let i18n = makeI18n(["v": "{{v, currency(HUF)}}", "bad": "{{v, currency(EURO)}}"])
         let text = i18n.t("v", .init(variables: ["v": 1234.5]))
