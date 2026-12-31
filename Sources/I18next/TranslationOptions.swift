@@ -132,8 +132,13 @@ public struct TranslationOptions: Sendable {
             switch (key, value) {
             case ("lng", .string(let text)): lng = text
             case ("count", .number(let number)): count = number
+            case ("count", .string):
+                // As in i18next, a count that is text is shown but picks no plural.
+                count = nil
+                variables[key] = value
             case ("context", _): context = value.interpolationString
             case ("ns", .string(let text)): ns = [text]
+            case ("ns", .array(let items)): ns = items.map(\.interpolationString)
             case ("defaultValue", .string(let text)): defaultValue = text
             case ("ordinal", .bool(let flag)): ordinal = flag
             case ("returnObjects", .bool(let flag)): returnObjects = flag

@@ -1417,3 +1417,13 @@ suite('languageUtils/hierarchy/aliases', 'Intl.getCanonicalLocales', { fallbackL
 suite('languageUtils/bestMatch/aliases', 'Intl.getCanonicalLocales',
     { supportedLngs: ['he', 'fil', 'sr-Latn', 'en'], nonExplicitSupportedLngs: true },
     [[['iw-IL']], [['tl-PH']], [['sh-BA']], [['eng-US']], [['iw', 'en']], [['sgn-US']]], { kind: 'bestMatch' });
+
+// Options written inside `$t(...)`: a list of namespaces, and a count that is text.
+suite('nesting/options[ns and count types]', 'behaviour check', {
+    lng: 'en', fallbackLng: false, ns: ['translation', 'other', 'none'],
+    resources: { en: { translation: {
+        a: '$t(k, {"ns": ["other"]})', a2: '$t(k, {"ns": ["none", "other"]})', a3: '$t(k, {"ns": []})',
+        b: '$t(item, {"count": "1"})', b2: '$t(item, {"count": "2"})', c: '$t(item, {"count": "{{count}}"})', e: '$t(item, {"count": "abc"})',
+        k: 'from translation', item: 'plain {{count}}', item_one: '{{count}} item', item_other: '{{count}} items'
+    }, other: { k: 'from other' } } }
+}, [['a'], ['a2'], ['a3'], ['b'], ['b', { count: 3 }], ['b2'], ['b2', { count: 1 }], ['c'], ['c', { count: 3 }], ['c', { count: 1 }], ['e'], ['e', { count: 3 }]]);
