@@ -4,12 +4,14 @@
 /// Backend-driven loading. All of these are no-ops (returning an empty report) when no backend is in use.
 extension I18next {
     /// Loads the active language, its fallbacks and `preload` for every configured namespace.
-    /// Call once after creating the instance, like `i18next.init()`.
+    /// Call once after creating the instance, like `i18next.init()`. If the task is cancelled, the call returns at once
+    /// and the instance isn't marked as initialized.
     @discardableResult
     public func initialize() async -> LoadReport {
         if language == nil { await detectLanguage() }
         if let current = language { await cacheLanguage(current) }
         let report = await load(languages: languagesToLoad(for: language), namespaces: namespacesToLoad())
+        guard !Task.isCancelled else { return report }
         state.withLock { $0.isInitialized = true }
         refreshResolvedLanguage()
         hub.emit(.initialized)
@@ -41,15 +43,21 @@ extension I18next {
         }
     }
 
-    /// Loads `lng` (and its fallbacks), then makes it the active language.
+    /// Loads `lng` (and its fallbacks), then makes it the active language. `nil` asks the detector, and changes
+    /// nothing without one.
     ///
-    /// If another change starts, or the task is cancelled, before loading ends, the language is left as is:
-    /// the most recently *requested* change wins, whatever order the loads finish in.
+    /// The most recently *requested* change wins, whatever order the loads finish in. Cancelling the task gives the
+    /// change up: the call returns at once, and the latest change that wasn't cancelled is the one made.
     @discardableResult
     public func changeLanguage(_ lng: String?) async -> LoadReport {
+        guard lng != nil || options.languageDetector != nil else {
+            hub.emit(.languageChanging(nil))
+            return LoadReport()
+        }
         // Taken before anything is awaited, so that a slow detector can't override a later request.
         let token = state.withLock { state -> Int in
             state.languageChangeToken += 1
+            state.pendingChanges.insert(state.languageChangeToken)
             return state.languageChangeToken
         }
         var requested = lng
@@ -65,34 +73,45 @@ extension I18next {
 
         while !Task.isCancelled {
             let resolved = resolvedLanguage(for: formatted)
-            let change = state.withLock { state -> LanguageChange in
-                guard state.languageChangeToken == token else { return .superseded }
+            let step = state.withLock { state -> ChangeStep in
+                guard token > state.appliedChange, token > state.finishedChange?.token ?? 0 else {
+                    state.pendingChanges.remove(token)
+                    return .done(state.applyFinishedChange())
+                }
                 // `loadNamespaces` loaded these for the previous language, while this one was loading.
                 let added = state.namespaces.filter { !namespaces.contains($0) }
                 guard added.isEmpty else { return .needs(added) }
-                state.language = formatted
-                state.resolvedLanguage = resolved
-                return .applied
+                state.pendingChanges.remove(token)
+                state.finishedChange = LanguageChange(token: token, language: formatted, resolved: resolved)
+                return .done(state.applyFinishedChange())
             }
-            switch change {
-            case .superseded:
-                return report
+            switch step {
             case .needs(let added):
                 namespaces += added
                 report.merge(await load(languages: languages, namespaces: added))
-            case .applied:
-                hub.emit(.languageChanged(formatted))
-                if let formatted { await cacheLanguage(formatted) }
+            case .done(let change):
+                await announce(change)
                 return report
             }
         }
+        // Given up. An earlier change may have been waiting to know whether this one would happen.
+        let change = state.withLock { state in
+            state.pendingChanges.remove(token)
+            return state.applyFinishedChange()
+        }
+        await announce(change)
         return report
     }
 
-    private enum LanguageChange {
-        case applied
-        case superseded
+    private enum ChangeStep {
         case needs([String])
+        case done(LanguageChange?)
+    }
+
+    private func announce(_ change: LanguageChange?) async {
+        guard let change else { return }
+        hub.emit(.languageChanged(change.language))
+        if let language = change.language { await cacheLanguage(language) }
     }
 
     /// Adds namespaces to the ones kept loaded and loads them for the active language.
@@ -148,5 +167,17 @@ extension I18next {
         var namespaces = state.withLock { $0.namespaces }
         for ns in options.fallbackNS where !namespaces.contains(ns) { namespaces.append(ns) }
         return namespaces
+    }
+}
+
+extension I18next.State {
+    /// Makes the change that finished, once no later one is still loading.
+    mutating func applyFinishedChange() -> I18next.LanguageChange? {
+        guard let change = finishedChange, !pendingChanges.contains(where: { $0 > change.token }) else { return nil }
+        finishedChange = nil
+        appliedChange = change.token
+        language = change.language
+        resolvedLanguage = change.resolved
+        return change
     }
 }

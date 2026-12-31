@@ -16,6 +16,8 @@ final class BackendConnector: Sendable {
         case available
         case loaded(ResourceKey)
         case failed(LoadFailure)
+        /// The caller was cancelled before the read ended.
+        case abandoned
         /// An earlier read failed and nothing was read now.
         case stillFailed(LoadFailure)
     }
@@ -67,7 +69,7 @@ final class BackendConnector: Sendable {
         languages: [String],
         namespaces: [String],
         force: Bool = false,
-        onEvent: @Sendable (I18nextEvent) -> Void
+        onEvent: @escaping @Sendable (I18nextEvent) -> Void
     ) async -> LoadReport {
         var seen: Set<ResourceKey> = []
         var keys: [ResourceKey] = []
@@ -80,7 +82,7 @@ final class BackendConnector: Sendable {
 
         let outcomes = await withTaskGroup(of: Outcome.self) { group in
             for key in keys {
-                group.addTask { await self.ensureLoaded(key, force: force) }
+                group.addTask { await self.ensureLoaded(key, force: force, onEvent: onEvent) }
             }
             var all: [Outcome] = []
             for await outcome in group { all.append(outcome) }
@@ -91,7 +93,7 @@ final class BackendConnector: Sendable {
         var newFailures: [LoadFailure] = []
         for outcome in outcomes {
             switch outcome {
-            case .available: break
+            case .available, .abandoned: break
             case .loaded(let key): report.loaded.append(key)
             case .failed(let failure):
                 report.failures.append(failure)
@@ -148,7 +150,11 @@ final class BackendConnector: Sendable {
         }
     }
 
-    private func ensureLoaded(_ key: ResourceKey, force: Bool) async -> Outcome {
+    private func ensureLoaded(
+        _ key: ResourceKey,
+        force: Bool,
+        onEvent: @escaping @Sendable (I18nextEvent) -> Void
+    ) async -> Outcome {
         if !force {
             if store.hasResourceBundle(lng: key.language, ns: key.namespace) { return .available }
             if let failure = state.withLock({ $0.failed[key] }) { return .stillFailed(failure) }
@@ -164,7 +170,47 @@ final class BackendConnector: Sendable {
             state.inflight[key] = Read(id: id, force: force, task: task)
             return task
         }
-        return await task.value
+        if let outcome = await Self.valueUnlessCancelled(of: task) { return outcome }
+        // The caller leaves now, and is still told how the read went when it ends.
+        Task {
+            switch await task.value {
+            case .loaded(let key): onEvent(.loaded(key))
+            case .failed(let failure): onEvent(.failedLoading(failure))
+            case .available, .abandoned, .stillFailed: break
+            }
+        }
+        return .abandoned
+    }
+
+    /// What the read brings, or `nil` as soon as the caller is cancelled. The read goes on: others may share it.
+    private static func valueUnlessCancelled(of task: Task<Outcome, Never>) async -> Outcome? {
+        struct Waiting {
+            var continuation: CheckedContinuation<Outcome?, Never>?
+            var isCancelled = false
+        }
+        let waiting = Protected(Waiting())
+
+        @Sendable func finish(_ outcome: Outcome?, cancelled: Bool) {
+            let continuation = waiting.withLock { waiting in
+                if cancelled { waiting.isCancelled = true }
+                defer { waiting.continuation = nil }
+                return waiting.continuation
+            }
+            continuation?.resume(returning: outcome)
+        }
+
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                let isCancelled = waiting.withLock { waiting in
+                    if !waiting.isCancelled { waiting.continuation = continuation }
+                    return waiting.isCancelled
+                }
+                guard !isCancelled else { return continuation.resume(returning: nil) }
+                Task { finish(await task.value, cancelled: false) }
+            }
+        } onCancel: {
+            finish(nil, cancelled: true)
+        }
     }
 
     /// Runs as its own task, so cancelling one waiter never cancels a read other callers share.

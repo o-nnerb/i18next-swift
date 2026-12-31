@@ -109,6 +109,71 @@ struct LanguageRaceTests {
         #expect(report.loaded.map(\.description) == ["pt/more", "pt/translation"])
     }
 
+    @Test func aCancelledCallReturnsWhileTheReadGoesOn() async {
+        let backend = GatedBackend(["en/translation": "a", "pt/translation": "c"], holding: ["pt/translation"])
+        let i18n = makeI18n(backend: backend)
+        await i18n.initialize()
+        let events = i18n.events
+
+        let change = Task { await i18n.changeLanguage("pt") }
+        await backend.waitForRead(of: "pt/translation")
+        change.cancel()
+        let report = await change.value  // the read is still held
+
+        #expect(report.loaded.isEmpty && report.failures.isEmpty)
+        #expect(i18n.language == "en")
+
+        await backend.release("pt/translation")
+        for await event in events {
+            if case .loaded(let key) = event {
+                #expect(key.description == "pt/translation")
+                break
+            }
+        }
+    }
+
+    @Test func cancellingTheLaterChangeKeepsTheEarlierOne() async {
+        let backend = GatedBackend(
+            ["en/translation": "a", "pt/translation": "c", "fr/translation": "e"],
+            holding: ["pt/translation", "fr/translation"]
+        )
+        let i18n = makeI18n(backend: backend)
+        await i18n.initialize()
+
+        let earlier = Task { await i18n.changeLanguage("pt") }
+        await backend.waitForRead(of: "pt/translation")
+        let later = Task { await i18n.changeLanguage("fr") }
+        await backend.waitForRead(of: "fr/translation")
+        await backend.release("pt/translation")
+        _ = await earlier.value
+        #expect(i18n.language == "en")  // `fr` was asked for after it, and is still loading
+
+        later.cancel()
+        _ = await later.value
+
+        #expect(i18n.language == "pt")
+        #expect(i18n.t("word") == "c")
+        await backend.release("fr/translation")
+    }
+
+    @Test func changingToNoLanguageWithoutADetectorKeepsTheLanguage() async {
+        let i18n = makeI18n()
+        await i18n.changeLanguage(nil)
+        #expect(i18n.language == "en")
+    }
+
+    @Test func aCloneMayBringABackendTheOriginalDidNotHave() async {
+        let original = I18next { $0.lng = "en" }
+        let clone = original.cloneInstance(forkResourceStore: true) {
+            $0.backend = GatedBackend(["en/translation": "a"])
+        }
+
+        await clone.initialize()
+
+        #expect(clone.t("word") == "a")
+        #expect(original.t("word") == "word")
+    }
+
     @Test func aForcedReloadDoesNotTakeAReadThatHadStarted() async {
         let backend = GatedBackend(["en/translation": "old"], holding: ["en/translation"])
         let i18n = makeI18n(backend: backend)

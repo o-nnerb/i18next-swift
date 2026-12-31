@@ -374,6 +374,9 @@ struct BackendLoadingTests {
         _ = await change.value
 
         #expect(i18n.language == "en")
+        for _ in 0..<1000 where !i18n.store.hasResourceBundle(lng: "pt", ns: "translation") {
+            try? await Task.sleep(nanoseconds: 5_000_000)
+        }
         #expect(i18n.store.hasResourceBundle(lng: "pt", ns: "translation"))  // the shared read still completed
     }
 

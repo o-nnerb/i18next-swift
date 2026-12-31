@@ -162,8 +162,14 @@ public final class I18next: Sendable {
         var resolvedLanguage: String?
         /// False for an instance with a backend until `initialize()` has run.
         var isInitialized: Bool
-        /// Bumped by every language change so an older, slower change can't override a newer one.
+        /// Numbers the language changes as they are requested.
         var languageChangeToken = 0
+        /// The changes still being loaded.
+        var pendingChanges: Set<Int> = []
+        /// The latest change that finished loading while a later one hadn't.
+        var finishedChange: LanguageChange?
+        /// The latest change that was made.
+        var appliedChange = 0
         /// ``I18next/hydrate(_:lng:)`` seeds the store and the language once each.
         var hydratedStore = false
         var hydratedLanguage = false
@@ -178,6 +184,12 @@ public final class I18next: Sendable {
     let hub: EventHub
     /// What ``LanguageUtils/hierarchy(for:fallback:)`` answered, as every `t` asks for it.
     private let hierarchies = Protected<[HierarchyRequest: [String]]>([:])
+
+    struct LanguageChange: Sendable {
+        let token: Int
+        let language: String?
+        let resolved: String?
+    }
 
     private struct HierarchyRequest: Hashable {
         let code: String?
@@ -201,12 +213,12 @@ public final class I18next: Sendable {
 
         var namespaces = options.ns ?? options.defaultNS
         for ns in options.defaultNS where !namespaces.contains(ns) { namespaces.append(ns) }
-        let usesBackend = options.backend != nil && (options.resources.isEmpty || options.partialBundledLanguages)
+        let connector = Self.connector(for: options, store: store)
         var state = State(
             language: options.lng.map(languageUtils.format),
             namespaces: namespaces,
             defaultNS: options.defaultNS,
-            isInitialized: !usesBackend
+            isInitialized: connector == nil
         )
         for (name, format) in options.formats { state.formats[Self.formatName(name)] = format }
         state.postProcessors = options.postProcessors
@@ -215,10 +227,7 @@ public final class I18next: Sendable {
             options: options,
             hub: hub,
             store: store,
-            connector: usesBackend
-                ? options.backend.map {
-                    BackendConnector(backend: $0, store: store, options: options.backendOptions)
-                } : nil,
+            connector: connector,
             languageUtils: languageUtils,
             state: state,
             parent: nil
@@ -243,6 +252,12 @@ public final class I18next: Sendable {
         self.state = Protected(state)
         self.parent = parent
         refreshResolvedLanguage()
+    }
+
+    /// The loader of the backend, when it is in use: bundled resources replace it unless they are partial.
+    static func connector(for options: Options, store: ResourceStore) -> BackendConnector? {
+        guard options.resources.isEmpty || options.partialBundledLanguages else { return nil }
+        return options.backend.map { BackendConnector(backend: $0, store: store, options: options.backendOptions) }
     }
 
     static func makeLanguageUtils(_ options: Options) -> LanguageUtils {
@@ -336,6 +351,8 @@ public final class I18next: Sendable {
         let resolved = resolvedLanguage(for: formatted)
         state.withLock { state in
             state.languageChangeToken += 1
+            state.appliedChange = state.languageChangeToken
+            state.finishedChange = nil
             state.language = formatted
             state.resolvedLanguage = resolved
         }

@@ -85,10 +85,7 @@ extension I18next {
                 ignoreJSONStructure: true,
                 onChange: { hub.emit($0) }
             )
-            connector =
-                self.connector == nil
-                ? nil
-                : cloned.backend.map { BackendConnector(backend: $0, store: store, options: cloned.backendOptions) }
+            connector = Self.connector(for: cloned, store: store)
         } else {
             store = self.store
             store.share(with: hub)
