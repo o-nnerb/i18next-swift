@@ -259,7 +259,12 @@ public final class I18next: Sendable {
 
     /// A stream of what happens to this instance: loading, language changes, missing keys, store changes. Every call
     /// returns an independent stream that sees events from the moment it is created.
+    ///
+    /// The stream ends when the instance is released, so a task that reads it should hold the stream, not the
+    /// instance. It keeps the newest 1000 events that weren't read yet.
     public var events: AsyncStream<I18nextEvent> { hub.stream() }
+
+    deinit { hub.finish() }
 
     // MARK: Language
 

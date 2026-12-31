@@ -37,8 +37,11 @@ final class EventHub: Sendable {
 
     private let state = Protected(State())
 
+    /// What a stream holds for a reader that is behind, or that stopped reading. The oldest events give way.
+    private static let bufferedEvents = 1000
+
     func stream() -> AsyncStream<I18nextEvent> {
-        AsyncStream(bufferingPolicy: .unbounded) { continuation in
+        AsyncStream(bufferingPolicy: .bufferingNewest(Self.bufferedEvents)) { continuation in
             let id = state.withLock { state -> Int in
                 state.nextID += 1
                 state.continuations[state.nextID] = continuation
@@ -53,5 +56,12 @@ final class EventHub: Sendable {
     func emit(_ event: I18nextEvent) {
         let targets = state.withLock { Array($0.continuations.values) }
         for continuation in targets { continuation.yield(event) }
+    }
+
+    /// Ends every stream, once its reader has had what was already sent.
+    func finish() {
+        // Outside the lock: finishing a stream calls back into it.
+        let targets = state.withLock { Array($0.continuations.values) }
+        for continuation in targets { continuation.finish() }
     }
 }

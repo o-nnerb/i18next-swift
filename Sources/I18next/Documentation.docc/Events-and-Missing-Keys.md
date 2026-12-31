@@ -5,11 +5,13 @@ React to what happens inside an instance, and capture the keys your translations
 ## Events
 
 ``I18next/events`` is a stream of ``I18nextEvent``. Every access gives an independent stream that sees events from
-the moment it was created:
+the moment it was created, and ends when the instance is released. It keeps the newest 1000 events that weren't read
+yet, so a reader that falls far behind loses the oldest ones.
 
 ```swift
+let events = i18n.events  // not inside the task, which would keep the instance alive
 Task {
-    for await event in i18n.events {
+    for await event in events {
         switch event {
         case .languageChanged(let language): updateUI(language)
         case .failedLoading(let failure): log(failure)

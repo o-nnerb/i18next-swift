@@ -151,6 +151,55 @@ struct EventTests {
         }
     }
 
+    /// Reads to the end, giving up after ten seconds on a stream that never ends.
+    private func readToTheEnd(_ stream: AsyncStream<I18nextEvent>) async -> (events: [I18nextEvent], ended: Bool) {
+        let reader = Task {
+            var events: [I18nextEvent] = []
+            for await event in stream { events.append(event) }
+            return (events, !Task.isCancelled)
+        }
+        let limit = Task {
+            try await Task.sleep(nanoseconds: 10_000_000_000)
+            reader.cancel()
+        }
+        defer { limit.cancel() }
+        return await reader.value
+    }
+
+    @Test func streamsEndWhenTheInstanceIsReleased() async {
+        var parent: I18next? = I18next { $0.lng = "en" }
+        var clone: I18next? = parent?.cloneInstance()
+        let parentStream = parent!.events
+        let cloneStream = clone!.events
+
+        clone?.store.addResource(lng: "en", ns: "t", key: "a", value: "1")
+        clone = nil
+        let fromClone = await readToTheEnd(cloneStream)
+        #expect(fromClone.ended)
+        #expect(fromClone.events.count == 1)
+
+        parent?.store.addResource(lng: "en", ns: "t", key: "b", value: "2")
+        parent = nil
+        let fromParent = await readToTheEnd(parentStream)
+        #expect(fromParent.ended)
+        #expect(fromParent.events.count == 2)
+    }
+
+    @Test func aStreamNobodyReadsKeepsTheNewestEvents() async {
+        var i18n: I18next? = I18next { $0.lng = "en" }
+        let stream = i18n!.events
+        for number in 0..<1500 { i18n?.store.addResource(lng: "en", ns: "n\(number)", key: "k", value: "v") }
+        i18n = nil
+
+        let (events, ended) = await readToTheEnd(stream)
+        #expect(ended)
+        #expect(events.count == 1000)
+        guard case .added("en", "n500")? = events.first, case .added("en", "n1499")? = events.last else {
+            Issue.record("unexpected events: \(events.prefix(1)) … \(events.suffix(1))")
+            return
+        }
+    }
+
     @Test func eachStreamSeesTheEventsAfterItWasCreated() async {
         let i18n = I18next()
         i18n.store.addResource(lng: "en", ns: "t", key: "before", value: "x")
