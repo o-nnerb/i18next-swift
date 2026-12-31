@@ -2,6 +2,14 @@
 // SPDX-License-Identifier: MIT
 
 /// Per-call options for `I18next.t(_:_:)`.
+/// Holds a value by reference. Nested translations copy the options at every level, and in debug builds each copy
+/// takes room on the stack, so a new field should be small.
+final class Boxed<Value: Sendable>: Sendable {
+    let value: Value
+
+    init(_ value: Value) { self.value = value }
+}
+
 public struct TranslationOptions: Sendable {
     /// Overrides the active language for this call.
     public var lng: String?
@@ -55,6 +63,16 @@ public struct TranslationOptions: Sendable {
     var openObjects: Set<String> = []
     /// What is left for leaves that are looked up somewhere else than inside their object.
     var detourBudget: NestingBudget?
+    /// The active language when the call started, so that a change in the middle of it can't mix two. `nil` until
+    /// it is read.
+    var activeLanguage: Boxed<String?>?
+
+    /// These options as handed to the caller's code, which may keep them for a later call.
+    var exposed: TranslationOptions {
+        var copy = self
+        copy.activeLanguage = nil
+        return copy
+    }
 
     public init(
         lng: String? = nil,

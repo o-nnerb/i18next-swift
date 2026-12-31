@@ -14,17 +14,17 @@ extension I18next {
 
     /// The text for `keys`. See ``translateValue(_:_:)`` for objects and arrays.
     func translate(_ keys: [String], _ callOptions: TranslationOptions) -> String {
-        translateCore(keys, callOptions).value.interpolationString
+        translateCore(keys, inActiveLanguage(callOptions)).value.interpolationString
     }
 
     /// Like `translate`, but returns what the resource holds: a string, a number or boolean, and, with
     /// `returnObjects`, an object or array whose leaves are translated.
     func translateValue(_ keys: [String], _ callOptions: TranslationOptions) -> JSONValue {
-        translateCore(keys, callOptions).value
+        translateCore(keys, inActiveLanguage(callOptions)).value
     }
 
     func translateDetails(_ keys: [String], _ callOptions: TranslationOptions) -> TranslationDetails {
-        let (value, resolved) = translateCore(keys, callOptions)
+        let (value, resolved) = translateCore(keys, inActiveLanguage(callOptions))
         var parameters = options.interpolation.defaultVariables
         for (name, variable) in Interpolator.data(for: callOptions, includingContext: false) {
             parameters[name] = variable
@@ -44,7 +44,7 @@ extension I18next {
         let opt = callOptions
         let (key, namespaces) = extractFromKey(lastKey, opt)
         let namespace = namespaces.last ?? ""
-        let lng = opt.lng ?? language
+        let lng = opt.lng ?? activeLanguage(opt)
 
         if lng?.lowercased() == "cimode" {
             let separator = nsSeparator(for: opt) ?? ":"
@@ -100,7 +100,7 @@ extension I18next {
                 if target.key != deepKey || target.namespaces != namespaces {
                     guard opt.openObjects.count < Self.maximumDetourDepth, detours.take() else { continue }
                 }
-                let translated = translateValue([deepKey], next)
+                let translated = translateCore([deepKey], next).value
                 leaves[index].value = translated == .string(deepKey) ? leaves[index].value : translated
             }
             return (holder.rebuilt(from: leaves), resolved)
@@ -156,7 +156,7 @@ extension I18next {
         }
         if usedKey || usedDefault, let parse = options.parseMissingKeyHandler {
             let reported = options.appendNamespaceToMissingKey ? "\(namespace)\(namespaceSeparator)\(key)" : key
-            output = parse(reported, usedDefault ? output : nil, opt)
+            output = parsedMissingKey(parse, reported, usedDefault ? output : nil, opt)
         }
         return (.string(output), resolved)
     }
@@ -181,7 +181,7 @@ extension I18next {
     ) {
         guard options.saveMissing else { return }
 
-        let current = opt.lng ?? language
+        let current = opt.lng ?? activeLanguage(opt)
         let fallbackLngs = languageUtils.fallbackCodes(options.fallbackLng, for: current)
         let languages: [String]
         switch options.saveMissingTo {
@@ -324,10 +324,38 @@ extension I18next {
         return matched
     }
 
+    // MARK: language
+
+    /// The options with the active language read into them, for the whole of a call.
+    private func inActiveLanguage(_ callOptions: TranslationOptions) -> TranslationOptions {
+        guard callOptions.activeLanguage == nil else { return callOptions }
+        var opt = callOptions
+        opt.activeLanguage = Boxed(language)
+        return opt
+    }
+
+    /// Apart, so that `translateCore` holds no room for the copy.
+    @inline(never)
+    private func parsedMissingKey(
+        _ parse: @Sendable (String, String?, TranslationOptions) -> String,
+        _ key: String,
+        _ defaultValue: String?,
+        _ opt: TranslationOptions
+    ) -> String {
+        parse(key, defaultValue, opt.exposed)
+    }
+
+    /// The language the call started in.
+    private func activeLanguage(_ opt: TranslationOptions) -> String? {
+        guard let pinned = opt.activeLanguage else { return language }
+        return pinned.value
+    }
+
     // MARK: resolve
 
     func resolve(_ keys: [String], _ opt: TranslationOptions) -> Resolved {
         var resolved = Resolved(value: nil, usedKey: keys.last ?? "")
+        let active = activeLanguage(opt)
 
         for rawKey in keys {
             if isValidLookup(resolved.value) { break }
@@ -338,7 +366,7 @@ extension I18next {
             var namespaces = extracted.namespaces
             for fallback in options.fallbackNS { namespaces.append(fallback) }
 
-            let codes = opt.lngs ?? languageUtils.hierarchy(for: opt.lng ?? language, fallback: opt.fallbackLng)
+            let codes = opt.lngs ?? languageUtils.hierarchy(for: opt.lng ?? active, fallback: opt.fallbackLng)
 
             for namespace in namespaces {
                 if isValidLookup(resolved.value) { break }
@@ -429,7 +457,7 @@ extension I18next {
                     text: text,
                     placeholder: placeholder,
                     expression: expression,
-                    options: opt
+                    options: opt.exposed
                 )
                 return handler(missing)
             }
@@ -462,9 +490,9 @@ extension I18next {
         return MessageContext(
             key: resolved.usedKey,
             namespace: resolved.usedNS,
-            language: opt.lng ?? language ?? resolved.usedLng,
+            language: opt.lng ?? activeLanguage(opt) ?? resolved.usedLng,
             values: values,
-            options: opt
+            options: opt.exposed
         )
     }
 
@@ -476,8 +504,8 @@ extension I18next {
         let processors = registeredPostProcessors()
         let context = PostProcessContext(
             keys: keys,
-            language: opt.lng ?? language ?? resolved.usedLng,
-            options: opt,
+            language: opt.lng ?? activeLanguage(opt) ?? resolved.usedLng,
+            options: opt.exposed,
             usedKey: resolved.usedKey,
             usedLng: resolved.usedLng,
             usedNS: resolved.usedNS,
@@ -494,7 +522,7 @@ extension I18next {
     private func interpolate(_ text: String, keys: [String], opt: TranslationOptions, usedLng: String?) -> String {
         let interpolator = makeInterpolator(for: opt)
         let escape = opt.escapeValue ?? options.interpolation.escapeValue
-        let lng = opt.lng ?? language ?? usedLng
+        let lng = opt.lng ?? activeLanguage(opt) ?? usedLng
         let formats = registeredFormats()
         let callData = Interpolator.data(for: opt)
         let format: Interpolator.Format = { name, value, arguments, variable in
@@ -530,7 +558,7 @@ extension I18next {
 
         var inherited = opt
         inherited.applyPostProcessor = false
-        if inherited.lng == nil { inherited.lng = language ?? usedLng }
+        if inherited.lng == nil { inherited.lng = activeLanguage(opt) ?? usedLng }
         let currentKey = keys.last
         let maxExpansions = interpolator.options.maxReplaces
         var budget = opt.nestingBudget
@@ -550,7 +578,7 @@ extension I18next {
                 next.nestingBudget = shared
                 next.nestingDepth = opt.nestingDepth + 1
                 next.lastKey = currentKey
-                return self.translate([key], next)
+                return self.translateCore([key], next).value.interpolationString
             },
             format: format
         )

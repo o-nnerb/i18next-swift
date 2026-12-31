@@ -59,14 +59,14 @@ struct LanguageDetectorTests {
         #expect(i18n.language == "en")  // `en` is supported as is; `pt-BR` would need narrowing to `pt`
     }
 
-    @Test func aConfiguredLanguageIsNotDetected() async {
+    @Test func aConfiguredLanguageIsNotDetectedButIsRemembered() async {
         let detector = FixedDetector(codes: ["pt"])
         let i18n = makeI18n(detector: detector, lng: "en")
 
         await i18n.initialize()
 
         #expect(i18n.language == "en")
-        #expect(await detector.remembered.languages.isEmpty)
+        #expect(await detector.remembered.languages == ["en"])
     }
 
     @Test func noSupportedCandidateFallsBackToFallbackLng() async {

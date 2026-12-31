@@ -8,6 +8,7 @@ extension I18next {
     @discardableResult
     public func initialize() async -> LoadReport {
         if language == nil { await detectLanguage() }
+        if let current = language { await cacheLanguage(current) }
         let report = await load(languages: languagesToLoad(for: language), namespaces: namespacesToLoad())
         state.withLock { $0.isInitialized = true }
         refreshResolvedLanguage()
@@ -26,7 +27,18 @@ extension I18next {
             state.language = chosen
         }
         refreshResolvedLanguage()
-        await detector.cacheUserLanguage(chosen)
+    }
+
+    /// Hands the active language to the detector to remember. Writes can finish out of order, so it repeats until
+    /// what was written last is still the language.
+    func cacheLanguage(_ lng: String) async {
+        guard let detector = options.languageDetector else { return }
+        var written = lng
+        while true {
+            await detector.cacheUserLanguage(written)
+            guard let current = language, current != written else { return }
+            written = current
+        }
     }
 
     /// Loads `lng` (and its fallbacks), then makes it the active language.
@@ -35,39 +47,62 @@ extension I18next {
     /// the most recently *requested* change wins, whatever order the loads finish in.
     @discardableResult
     public func changeLanguage(_ lng: String?) async -> LoadReport {
+        // Taken before anything is awaited, so that a slow detector can't override a later request.
+        let token = state.withLock { state -> Int in
+            state.languageChangeToken += 1
+            return state.languageChangeToken
+        }
         var requested = lng
         if requested == nil, let detector = options.languageDetector {
             requested = languageUtils.bestMatch(from: await detector.detect())
         }
         let formatted = requested.map(languageUtils.format)
         hub.emit(.languageChanging(formatted))
-        let token = state.withLock { state -> Int in
-            state.languageChangeToken += 1
-            return state.languageChangeToken
-        }
 
-        let report = await load(languages: languagesToLoad(for: formatted), namespaces: namespacesToLoad())
+        let languages = languagesToLoad(for: formatted)
+        var namespaces = namespacesToLoad()
+        var report = await load(languages: languages, namespaces: namespaces)
 
-        guard !Task.isCancelled else { return report }
-        let applied = state.withLock { state -> Bool in
-            guard state.languageChangeToken == token else { return false }
-            state.language = formatted
-            return true
-        }
-        if applied {
-            refreshResolvedLanguage()
-            hub.emit(.languageChanged(formatted))
+        while !Task.isCancelled {
+            let resolved = resolvedLanguage(for: formatted)
+            let change = state.withLock { state -> LanguageChange in
+                guard state.languageChangeToken == token else { return .superseded }
+                // `loadNamespaces` loaded these for the previous language, while this one was loading.
+                let added = state.namespaces.filter { !namespaces.contains($0) }
+                guard added.isEmpty else { return .needs(added) }
+                state.language = formatted
+                state.resolvedLanguage = resolved
+                return .applied
+            }
+            switch change {
+            case .superseded:
+                return report
+            case .needs(let added):
+                namespaces += added
+                report.merge(await load(languages: languages, namespaces: added))
+            case .applied:
+                hub.emit(.languageChanged(formatted))
+                if let formatted { await cacheLanguage(formatted) }
+                return report
+            }
         }
         return report
+    }
+
+    private enum LanguageChange {
+        case applied
+        case superseded
+        case needs([String])
     }
 
     /// Adds namespaces to the ones kept loaded and loads them for the active language.
     @discardableResult
     public func loadNamespaces(_ namespaces: [String]) async -> LoadReport {
-        state.withLock { state in
+        let current = state.withLock { state in
             for ns in namespaces where !state.namespaces.contains(ns) { state.namespaces.append(ns) }
+            return state.language
         }
-        return await load(languages: languagesToLoad(for: language), namespaces: namespaces)
+        return await load(languages: languagesToLoad(for: current), namespaces: namespaces)
     }
 
     /// Loads other languages without activating them.

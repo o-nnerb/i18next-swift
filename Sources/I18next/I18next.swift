@@ -286,30 +286,43 @@ public final class I18next: Sendable {
         state.withLock { $0.resolvedLanguage }
     }
 
-    func refreshResolvedLanguage() {
-        var resolved: String?
-        if let current = language, current != "cimode", current != "dev" {
-            let hierarchy = languageUtils.hierarchy(for: current)
-            resolved = hierarchy.first {
-                $0 != "cimode" && $0 != "dev" && store.hasLanguageSomeTranslations(lng: $0)
-            }
-            if resolved == nil, !hierarchy.contains(current), store.hasLanguageSomeTranslations(lng: current) {
-                resolved = current
-            }
+    /// What ``resolvedLanguage`` is while `current` is the active language.
+    func resolvedLanguage(for current: String?) -> String? {
+        guard let current, current != "cimode", current != "dev" else { return nil }
+        let hierarchy = languageUtils.hierarchy(for: current)
+        let resolved = hierarchy.first {
+            $0 != "cimode" && $0 != "dev" && store.hasLanguageSomeTranslations(lng: $0)
         }
-        state.withLock { $0.resolvedLanguage = resolved }
+        if resolved == nil, !hierarchy.contains(current), store.hasLanguageSomeTranslations(lng: current) {
+            return current
+        }
+        return resolved
+    }
+
+    func refreshResolvedLanguage() {
+        let current = language
+        let resolved = resolvedLanguage(for: current)
+        state.withLock { state in
+            // A change that got in between has written its own.
+            guard state.language == current else { return }
+            state.resolvedLanguage = resolved
+        }
     }
 
     /// Switches the language immediately, without touching the backend. Use ``changeLanguage(_:)``
     /// to load the new language's resources first.
     public func setLanguage(_ lng: String?) {
         let formatted = lng.map(languageUtils.format)
+        let resolved = resolvedLanguage(for: formatted)
         state.withLock { state in
             state.languageChangeToken += 1
             state.language = formatted
+            state.resolvedLanguage = resolved
         }
-        refreshResolvedLanguage()
         hub.emit(.languageChanged(formatted))
+        if let formatted, options.languageDetector != nil {
+            Task { await cacheLanguage(formatted) }
+        }
     }
 
     // MARK: Namespaces

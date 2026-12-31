@@ -20,7 +20,10 @@ await i18n.initialize()
 
 ``SystemLanguageDetector`` reads the user's preferred languages on Apple platforms, and `LANGUAGE`, `LC_ALL`,
 `LC_MESSAGES` and `LANG` elsewhere. Write your own by conforming to ``LanguageDetector``; its
-``LanguageDetector/cacheUserLanguage(_:)`` is called with the language that was chosen, so you can remember it.
+``LanguageDetector/cacheUserLanguage(_:)`` is called so you can remember the language: by
+``I18next/initialize()``, and every time ``I18next/changeLanguage(_:)`` or ``I18next/setLanguage(_:)`` applies one,
+also when it comes from ``I18next/Options/lng``. As in i18next, that includes `cimode`, so skip it if you persist
+the value.
 
 ``I18next/changeLanguage(_:)`` with `nil` detects again.
 

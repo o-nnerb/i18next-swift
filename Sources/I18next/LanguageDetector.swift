@@ -14,7 +14,8 @@ import Foundation
 public protocol LanguageDetector: Sendable {
     func detect() async -> [String]
 
-    /// Called with the language that was chosen, so a detector can remember it (i18next's `cacheUserLanguage`).
+    /// Called with every language that becomes active, so a detector can remember it (i18next's
+    /// `cacheUserLanguage`).
     func cacheUserLanguage(_ language: String) async
 }
 
