@@ -176,6 +176,13 @@ public final class I18next: Sendable {
     let state: Protected<State>
     let connector: BackendConnector?
     let hub: EventHub
+    /// What ``LanguageUtils/hierarchy(for:fallback:)`` answered, as every `t` asks for it.
+    private let hierarchies = Protected<[HierarchyRequest: [String]]>([:])
+
+    private struct HierarchyRequest: Hashable {
+        let code: String?
+        let fallback: FallbackLanguages?
+    }
     /// The instance this one was cloned from. Formats and post-processors it registers stay visible here.
     let parent: I18next?
 
@@ -274,7 +281,20 @@ public final class I18next: Sendable {
 
     /// Languages searched for the active language, in priority order.
     public var languages: [String] {
-        languageUtils.hierarchy(for: language)
+        hierarchy(for: language)
+    }
+
+    /// ``LanguageUtils/hierarchy(for:fallback:)``, remembered. Cleared when it grows large, so that codes that come
+    /// from outside can't pile up.
+    func hierarchy(for code: String?, fallback: FallbackLanguages? = nil) -> [String] {
+        let request = HierarchyRequest(code: code, fallback: fallback)
+        if let known = hierarchies.withLock({ $0[request] }) { return known }
+        let codes = languageUtils.hierarchy(for: code, fallback: fallback)
+        hierarchies.withLock { known in
+            if known.count >= 200 { known.removeAll() }
+            known[request] = codes
+        }
+        return codes
     }
 
     /// The first language of the active language's hierarchy that has translations: `pt` while `pt-BR` is active

@@ -10,6 +10,46 @@ enum DateFormats {
     // MARK: datetime
 
     static func datetime(_ value: JSONValue, _ context: I18next.FormatContext) throws -> JSONValue {
+        let formatter = try preparedFormatter(context)
+        let date = try self.date(from: value, in: formatter.timeZone)
+        return .string(formatter.string(from: date))
+    }
+
+    /// Setting one up costs some twenty times what formatting with it does, so they are kept. None is changed after
+    /// that, and `DateFormatter` can then be used from any thread.
+    private static let formatters = Protected<[FormatterRequest: DateFormatter]>([:])
+
+    private static let options = [
+        "timeZone", "dateStyle", "timeStyle", "weekday", "era", "year", "month", "day", "dayPeriod", "hour", "minute",
+        "second", "fractionalSecondDigits", "timeZoneName", "hourCycle", "hour12",
+    ]
+
+    /// Everything a formatter is set up from.
+    private struct FormatterRequest: Hashable {
+        let language: String?
+        /// Stand in where the call names none, and can change while the app runs.
+        let deviceLocale: String
+        let deviceZone: String
+        let values: [JSONValue?]
+    }
+
+    private static func preparedFormatter(_ context: I18next.FormatContext) throws -> DateFormatter {
+        let request = FormatterRequest(
+            language: context.language,
+            deviceLocale: context.language?.isEmpty == false ? "" : Locale.current.identifier,
+            deviceZone: TimeZone.current.identifier,
+            values: options.map { context.options[$0] }
+        )
+        if let ready = formatters.withLock({ $0[request] }) { return ready }
+        let formatter = try makeFormatter(context)
+        formatters.withLock { ready in
+            if ready.count >= 100 { ready.removeAll() }
+            ready[request] = formatter
+        }
+        return formatter
+    }
+
+    private static func makeFormatter(_ context: I18next.FormatContext) throws -> DateFormatter {
         let options = FormatOptions(values: context.options)
 
         let formatter = DateFormatter()
@@ -24,7 +64,6 @@ enum DateFormats {
             }
             formatter.timeZone = timeZone
         }
-        let date = try self.date(from: value, in: formatter.timeZone)
 
         let styles = ["full", "long", "medium", "short"]
         let dateStyle = try options.choice("dateStyle", styles)
@@ -54,7 +93,7 @@ enum DateFormats {
             if options.string("hour") == "2-digit" { formatter.dateFormat = paddingHour(formatter.dateFormat) }
             if let cycle { formatter.dateFormat = replacingHour(in: formatter.dateFormat, with: cycle) }
         }
-        return .string(formatter.string(from: date))
+        return formatter
     }
 
     /// JavaScript reads a number (or numeric text, or a boolean) as milliseconds since the epoch. Beyond what `Intl`

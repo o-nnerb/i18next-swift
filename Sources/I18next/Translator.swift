@@ -366,7 +366,7 @@ extension I18next {
             var namespaces = extracted.namespaces
             for fallback in options.fallbackNS { namespaces.append(fallback) }
 
-            let codes = opt.lngs ?? languageUtils.hierarchy(for: opt.lng ?? active, fallback: opt.fallbackLng)
+            let codes = opt.lngs ?? hierarchy(for: opt.lng ?? active, fallback: opt.fallbackLng)
 
             for namespace in namespaces {
                 if isValidLookup(resolved.value) { break }
