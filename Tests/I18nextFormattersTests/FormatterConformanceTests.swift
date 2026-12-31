@@ -66,7 +66,7 @@ struct FormatterCase: Sendable, CustomTestStringConvertible {
 }
 
 private let unsupportedUnits: Set<String> = [
-    "mile-per-gallon", "mile-scandinavian", "kilometer-per-day", "microsecond", "millisecond", "nanosecond",
+    "mile-per-gallon", "kilometer-per-day",
 ]
 
 extension FormatterCase {

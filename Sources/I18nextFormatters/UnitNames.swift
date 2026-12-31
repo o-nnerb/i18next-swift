@@ -5,9 +5,11 @@ import Foundation
 import I18next
 
 extension NumberFormats {
-    /// The units Foundation has no `Unit` for, written with CLDR's patterns (`CLDRUnitData`) on every platform.
+    /// The units Foundation has no `Unit` for, or no translated name, written with CLDR's patterns (`CLDRUnitData`) on every platform.
     enum UnitNames {
-        static let units: Set<String> = ["day", "week", "month", "year", "percent"]
+        static let units: Set<String> = [
+            "day", "week", "month", "year", "percent", "mile-scandinavian", "millisecond", "microsecond", "nanosecond",
+        ]
 
         /// `number`, already written, in the pattern that the plural category of `value` calls for.
         static func format(
