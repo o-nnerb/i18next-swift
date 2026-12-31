@@ -155,9 +155,6 @@ private func knownDifference(for scenario: ICUCase) -> String? {
     if scenario.message.contains("::compact-long") {
         return "FloatingPointFormatStyle only has the short compact names"
     }
-    if scenario.message.contains("::engineering") {
-        return "FloatingPointFormatStyle has no engineering notation"
-    }
     return nil
 }
 

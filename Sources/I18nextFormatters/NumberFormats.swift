@@ -40,7 +40,11 @@ enum NumberFormats {
         }
 
         var digits = try digitOptions(options, style: style, currency: code, notation: notation)
-        let sign = try options.choice("signDisplay", ["auto", "never", "always", "exceptZero", "negative"]) ?? "auto"
+        let rounding = try Rounding(options)
+        let currencySign = try options.choice("currencySign", ["standard", "accounting"]) ?? "standard"
+        var sign = try options.choice("signDisplay", ["auto", "never", "always", "exceptZero", "negative"]) ?? "auto"
+        // `negative` is `exceptZero` without the plus: a number that rounds to zero shows no minus.
+        if sign == "negative" { sign = number.sign == .minus ? "exceptZero" : "never" }
         let grouping = options.bool("useGrouping") ?? true
 
         // `Intl` caps decimals at 3, percents at 0 and currencies at their own; `FormatStyle` has other defaults.
@@ -55,16 +59,36 @@ enum NumberFormats {
             let display = try options.choice("unitDisplay", ["short", "narrow", "long"]) ?? "short"
             var format = FloatingPointFormatStyle<Double>(locale: locale)
             format = format.grouping(grouping ? .automatic : .never).sign(strategy: signStrategy(sign))
-            format = apply(digits, to: format).rounded(rule: .toNearestOrAwayFromZero)
-            return .string(try Units.format(number, unit: unit, display: display, locale: locale, number: format))
+            // `FormatStyle` has no engineering notation: the number is written as scientific, and then swapped.
+            switch notation {
+            case "compact": format = format.notation(.compactName)
+            case "scientific", "engineering": format = format.notation(.scientific)
+            default: break
+            }
+            format = apply(digits, to: format).rounded(rule: rounding.rule)
+            let shown = rounding.adjusted(number)
+            var text = try Units.format(shown, unit: unit, display: display, locale: locale, number: format)
+            if notation == "engineering", number.isFinite {
+                let body = body(
+                    number,
+                    notation: notation,
+                    digits: digits,
+                    rounding: rounding,
+                    grouping: grouping,
+                    locale: locale
+                )
+                text = replacingFirst(format.sign(strategy: .never).format(shown), in: text, with: body)
+            }
+            return .string(text)
         case "percent":
             var format = FloatingPointFormatStyle<Double>.Percent(locale: locale)
             format = format.grouping(grouping ? .automatic : .never).sign(strategy: signStrategy(sign))
             if notation != "standard", number.isFinite {
                 let body = body(
-                    abs(number) * 100,
+                    hundredfold(number),
                     notation: notation,
                     digits: digits,
+                    rounding: rounding,
                     grouping: grouping,
                     locale: locale
                 )
@@ -74,8 +98,8 @@ enum NumberFormats {
                 if notation == "compact", text.unicodeScalars.last == "\u{61C}" { text.unicodeScalars.removeLast() }
                 return .string(text)
             }
-            format = apply(digits, to: format).rounded(rule: .toNearestOrAwayFromZero)
-            return .string(format.format(number))
+            format = apply(digits, to: format).rounded(rule: rounding.rule)
+            return .string(format.format(rounding.adjusted(number)))
         case "currency":
             var format = FloatingPointFormatStyle<Double>.Currency(code: code ?? "", locale: locale)
             let display = try options.choice("currencyDisplay", ["symbol", "narrowSymbol", "code", "name"]) ?? "symbol"
@@ -87,14 +111,25 @@ enum NumberFormats {
                 default: .standard
                 }
             format = format.presentation(presentation).grouping(grouping ? .automatic : .never)
-                .sign(strategy: currencySignStrategy(sign))
+                .sign(strategy: currencySignStrategy(sign, accounting: currencySign == "accounting"))
             if notation != "standard", number.isFinite {
-                let body = body(abs(number), notation: notation, digits: digits, grouping: grouping, locale: locale)
-                let shell = format.precision(.fractionLength(0))
+                let body = body(
+                    number,
+                    notation: notation,
+                    digits: digits,
+                    rounding: rounding,
+                    grouping: grouping,
+                    locale: locale
+                )
+                var shell = format.precision(.fractionLength(0))
+                // `Intl` writes no accounting parentheses around an abbreviated amount, only around a whole one.
+                if notation == "compact", body.contains(where: \.isLetter) {
+                    shell = shell.sign(strategy: currencySignStrategy(sign, accounting: false))
+                }
                 return .string(replacingNumber(in: number, body: body, locale: locale) { shell.format($0) })
             }
-            format = apply(digits, to: format).rounded(rule: .toNearestOrAwayFromZero)
-            return .string(format.format(number))
+            format = apply(digits, to: format).rounded(rule: rounding.rule)
+            return .string(format.format(rounding.adjusted(number)))
         default:
             var format = FloatingPointFormatStyle<Double>(locale: locale)
             format = format.grouping(grouping ? .automatic : .never).sign(strategy: signStrategy(sign))
@@ -103,32 +138,56 @@ enum NumberFormats {
             case "scientific": format = format.notation(.scientific)
             case "engineering" where number.isFinite:
                 return .string(
-                    exponential(number, step: 3, digits: digits, sign: signStrategy(sign), locale: locale)
+                    exponential(
+                        number,
+                        step: 3,
+                        digits: digits,
+                        rounding: rounding,
+                        sign: signStrategy(sign),
+                        locale: locale
+                    )
                 )
             default: break
             }
-            format = apply(digits, to: format).rounded(rule: .toNearestOrAwayFromZero)
-            return .string(format.format(number))
+            format = apply(digits, to: format).rounded(rule: rounding.rule)
+            return .string(format.format(rounding.adjusted(number)))
         }
     }
 
     // MARK: notation
 
-    /// The number of a percentage or an amount in scientific, engineering or compact notation, without its sign.
+    /// The number of a percentage or an amount in scientific, engineering or compact notation, without its sign, which
+    /// still decides where `ceil` and `floor` round to.
     private static func body(
-        _ magnitude: Double,
+        _ value: Double,
         notation: String,
         digits: Digits,
+        rounding: Rounding,
         grouping: Bool,
         locale: Locale
     ) -> String {
         if notation == "compact" {
-            var format = FloatingPointFormatStyle<Double>(locale: locale)
+            var format = FloatingPointFormatStyle<Double>(locale: locale).sign(strategy: .never)
             format = format.grouping(grouping ? .automatic : .never).notation(.compactName)
-            return apply(digits, to: format).rounded(rule: .toNearestOrAwayFromZero).format(magnitude)
+            return apply(digits, to: format).rounded(rule: rounding.rule).format(rounding.adjusted(value))
         }
         let step = notation == "engineering" ? 3 : 1
-        return exponential(magnitude, step: step, digits: digits, sign: .automatic, locale: locale)
+        return exponential(
+            value,
+            step: step,
+            digits: digits,
+            rounding: rounding,
+            sign: nil,
+            locale: locale
+        )
+    }
+
+    /// `value * 100` with the decimal point of its digits moved. A binary multiplication turns `0.07` into
+    /// `7.000000000000001`, which `ceil` would round up.
+    private static func hundredfold(_ value: Double) -> Double {
+        let parts = "\(value)".split(separator: "e")
+        let exponent = parts.count > 1 ? Int(parts[1]) ?? 0 : 0
+        return Double("\(parts[0])e\(exponent + 2)") ?? value * 100
     }
 
     /// `FormatStyle` has no scientific or compact percentage or amount (amounts got them in macOS 15), so the number
@@ -146,13 +205,21 @@ enum NumberFormats {
     }
 
     /// Scientific notation with the exponent a multiple of `step` (3 for engineering, which `FormatStyle` lacks).
+    /// Without a `sign` strategy only the number is written.
     private static func exponential(
         _ value: Double,
         step: Int,
         digits: Digits,
-        sign: NumberFormatStyleConfiguration.SignDisplayStrategy,
+        rounding: Rounding,
+        sign: NumberFormatStyleConfiguration.SignDisplayStrategy?,
         locale: Locale
     ) -> String {
+        let plain = FloatingPointFormatStyle<Double>(locale: locale)
+        let shown = apply(digits, to: plain.sign(strategy: .never)).rounded(rule: rounding.rule)
+        func written(_ mantissa: Double) -> String {
+            shown.format(rounding.adjusted(value.sign == .minus ? -mantissa : mantissa))
+        }
+
         var exponent = 0
         var mantissa = abs(value)
         if mantissa > 0 {
@@ -160,35 +227,61 @@ enum NumberFormats {
             exponent -= (exponent % step + step) % step
             mantissa = abs(value) / pow(10, Double(exponent))
             // Rounding can carry into the next power: 999999 to two digits is 1E6.
-            if rounded(mantissa, digits) >= pow(10, Double(step)) {
+            if written(mantissa) == written(pow(10, Double(step))) {
                 exponent += step
                 mantissa = abs(value) / pow(10, Double(exponent))
             }
         }
         // The locale's own way of writing this power of ten, with the mantissa put in the place of its 1.
         let power = mantissa == 0 ? 0 : pow(10, Double(exponent))
-        let template = FloatingPointFormatStyle<Double>(locale: locale).notation(.scientific)
-            .precision(.fractionLength(0)).sign(strategy: sign)
+        let template = plain.notation(.scientific).precision(.fractionLength(0)).sign(strategy: sign ?? .never)
             .format(value.sign == .minus ? -power : power)
-        let plain = FloatingPointFormatStyle<Double>(locale: locale)
-        let text = apply(digits, to: plain).rounded(rule: .toNearestOrAwayFromZero).format(mantissa)
-        return replacingFirst(plain.format(mantissa == 0 ? 0 : 1), in: template, with: text)
-    }
-
-    private static func rounded(_ mantissa: Double, _ digits: Digits) -> Double {
-        let places =
-            if let significant = digits.significant {
-                significant.upperBound - 1 - Int(log10(mantissa).rounded(.down))
-            } else {
-                digits.fraction?.upperBound ?? 3
-            }
-        let factor = pow(10, Double(places))
-        return (mantissa * factor).rounded(.toNearestOrAwayFromZero) / factor
+        return replacingFirst(plain.format(mantissa == 0 ? 0 : 1), in: template, with: written(mantissa))
     }
 
     private static func replacingFirst(_ target: String, in text: String, with replacement: String) -> String {
         guard let range = text.range(of: target, options: .literal) else { return text }
         return text.replacingCharacters(in: range, with: replacement)
+    }
+
+    // MARK: rounding
+
+    /// `Intl`'s `roundingMode`. `FormatStyle` sends an exact half away from zero or to even; for the other modes the
+    /// number is first moved off the half by the smallest step there is.
+    private struct Rounding {
+        var rule = FloatingPointRoundingRule.toNearestOrAwayFromZero
+        /// Where an exact half goes, when `rule` can't say it.
+        private var halves: FloatingPointRoundingRule?
+
+        init(_ options: FormatOptions) throws {
+            let mode = try options.choice(
+                "roundingMode",
+                ["ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor", "halfExpand", "halfTrunc", "halfEven"]
+            )
+            switch mode {
+            case "ceil": rule = .up
+            case "floor": rule = .down
+            case "expand": rule = .awayFromZero
+            case "trunc": rule = .towardZero
+            case "halfEven": rule = .toNearestOrEven
+            case "halfCeil": halves = .up
+            case "halfFloor": halves = .down
+            case "halfTrunc": halves = .towardZero
+            default: break
+            }
+        }
+
+        func adjusted(_ value: Double) -> Double {
+            // Only a number whose last digit is 5 can be exactly halfway: the others are left as they are.
+            guard let halves, value.isFinite, value != 0,
+                "\(value)".prefix(while: { $0 != "e" }).last(where: { $0 != "0" && $0 != "." }) == "5"
+            else { return value }
+            switch halves {
+            case .up: return value.nextUp
+            case .down: return value.nextDown
+            default: return value > 0 ? value.nextDown : value.nextUp
+            }
+        }
     }
 
     // MARK: digits
@@ -315,13 +408,15 @@ enum NumberFormats {
         }
     }
 
-    private static func currencySignStrategy(_ display: String) -> CurrencyFormatStyleConfiguration.SignDisplayStrategy
-    {
+    private static func currencySignStrategy(
+        _ display: String,
+        accounting: Bool
+    ) -> CurrencyFormatStyleConfiguration.SignDisplayStrategy {
         switch display {
         case "never": .never
-        case "always": .always(showZero: true)
-        case "exceptZero": .always(showZero: false)
-        default: .automatic
+        case "always": accounting ? .accountingAlways(showZero: true) : .always(showZero: true)
+        case "exceptZero": accounting ? .accountingAlways(showZero: false) : .always(showZero: false)
+        default: accounting ? .accounting : .automatic
         }
     }
 }

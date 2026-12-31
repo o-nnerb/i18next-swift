@@ -54,10 +54,14 @@ is built on, and is checked against both on Apple platforms.
 An apostrophe before `{`, `}`, `<`, `>` (or `#` in a plural) starts literal text, ended by the next one; `''` is an
 apostrophe. Rich-text tags are not supported and stay as text.
 
-A number skeleton takes `percent`, `currency/XXX`, `compact-short`, `scientific`, `group-off`, `scale/N`,
-`sign-auto`, `sign-always`, `sign-never`, `sign-except-zero`, `integer-width/*000`, `precision-integer`, `.00##`,
-`.00*`, `@@#`, `@@+` and their short forms. `compact-long`, `engineering`, units, rounding modes and accounting signs
-are errors. Other words are ignored, as `intl-messageformat` does.
+A number skeleton takes `percent`, `%x100`, `currency/XXX`, `measure-unit/TYPE-UNIT`, `unit-width-*`,
+`compact-short`, `scientific`, `engineering`, `notation-simple`, `E0` and `EE0`, `group-off`, `scale/N`, the `sign-*`
+words (accounting ones included), `rounding-mode-*`, `integer-width/*000`, `precision-integer`, `.00##`, `.00*`,
+`@@#`, `@@+` and their short forms. They are read as `intl-messageformat` reads them, so `unit-width-short` shows a
+currency's code and `unit-width-iso-code` its symbol.
+
+`compact-long` is an error. So is a unit Foundation has no `Unit` for, and any unit outside Apple platforms: see the
+`number` formatter in `I18nextFormatters`. Other words are ignored, as `intl-messageformat` does.
 
 ### Errors
 

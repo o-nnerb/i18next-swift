@@ -53,21 +53,46 @@ enum Styles {
             case "percent", "%": options["style"] = "percent"
             case "group-off", ",_": options["useGrouping"] = false
             case "compact-short", "K": options["notation"] = "compact"
-            case "scientific", "E0":
-                guard argument == nil else { throw unsupported() }
-                options["notation"] = "scientific"
-            case "sign-auto": options["signDisplay"] = "auto"
-            case "sign-always", "+!": options["signDisplay"] = "always"
-            case "sign-never", "+_": options["signDisplay"] = "never"
-            case "sign-except-zero", "+?": options["signDisplay"] = "exceptZero"
+            case "scientific", "engineering":
+                options["notation"] = .string(String(stem))
+                if let added = argument.flatMap({ sign($0) }) { options.merge(added) { _, new in new } }
+            case "notation-simple": options["notation"] = "standard"
+            case "%x100":
+                options["style"] = "percent"
+                scale = 100
+            case "measure-unit", "unit":
+                guard let argument, let dash = argument.firstIndex(of: "-") else { throw unsupported() }
+                options["style"] = "unit"
+                // `length-meter` is `meter` to `Intl`.
+                options["unit"] = .string(String(argument[argument.index(after: dash)...]))
+            // As `intl-messageformat` reads them: `short` shows the code of a currency, and `iso-code` its symbol.
+            case "unit-width-narrow":
+                options["currencyDisplay"] = "narrowSymbol"
+                options["unitDisplay"] = "narrow"
+            case "unit-width-short":
+                options["currencyDisplay"] = "code"
+                options["unitDisplay"] = "short"
+            case "unit-width-full-name":
+                options["currencyDisplay"] = "name"
+                options["unitDisplay"] = "long"
+            case "unit-width-iso-code": options["currencyDisplay"] = "symbol"
+            case "rounding-mode-floor": options["roundingMode"] = "floor"
+            case "rounding-mode-ceiling": options["roundingMode"] = "ceil"
+            case "rounding-mode-down": options["roundingMode"] = "trunc"
+            case "rounding-mode-up": options["roundingMode"] = "expand"
+            case "rounding-mode-half-even": options["roundingMode"] = "halfEven"
+            case "rounding-mode-half-down": options["roundingMode"] = "halfTrunc"
+            case "rounding-mode-half-up": options["roundingMode"] = "halfExpand"
+            case "sign-auto", "sign-never", "+_", "sign-always", "+!", "sign-except-zero", "+?", "sign-accounting",
+                "()",
+                "sign-accounting-always", "()!", "sign-accounting-except-zero", "()?":
+                options.merge(sign(stem) ?? [:]) { _, new in new }
             case "precision-integer": options["maximumFractionDigits"] = 0
-            case "compact-long", "KK", "engineering", "measure-unit", "unit", "precision-increment", "()", "()!", "()?":
-                throw unsupported()
+            case "compact-long", "KK": throw unsupported()
             default:
-                if ["unit-width-", "rounding-mode-", "precision-currency-", "sign-accounting", "EE", "E+", "E0"]
-                    .contains(where: { stem.hasPrefix($0) })
-                {
-                    throw unsupported()
+                if let concise = concise(stem) {
+                    guard let concise else { throw unsupported() }
+                    options.merge(concise) { _, new in new }
                 } else if stem.hasPrefix("."), stem.count > 1 {
                     // `.00##`: at least two decimals, at most four. `.00*`: at least two.
                     var digits = stem.dropFirst()
@@ -94,6 +119,38 @@ enum Styles {
             }
         }
         return (options, scale)
+    }
+
+    private static func sign(_ stem: Substring) -> Options? {
+        switch stem {
+        case "sign-auto": ["signDisplay": "auto"]
+        case "sign-always", "+!": ["signDisplay": "always"]
+        case "sign-never", "+_": ["signDisplay": "never"]
+        case "sign-except-zero", "+?": ["signDisplay": "exceptZero"]
+        case "sign-accounting", "()": ["currencySign": "accounting"]
+        case "sign-accounting-always", "()!": ["signDisplay": "always", "currencySign": "accounting"]
+        case "sign-accounting-except-zero", "()?": ["signDisplay": "exceptZero", "currencySign": "accounting"]
+        default: nil
+        }
+    }
+
+    /// `E0`, `EE+!00`: scientific or engineering notation written short. `nil` for another kind of token, and
+    /// `.some(nil)` for one that starts like it and is malformed.
+    private static func concise(_ stem: Substring) -> Options?? {
+        guard stem.first == "E" else { return nil }
+        var rest = stem.dropFirst()
+        var options: Options = ["notation": "scientific"]
+        if rest.first == "E" {
+            options["notation"] = "engineering"
+            rest = rest.dropFirst()
+        }
+        for (mark, display) in [("+!", "always"), ("+?", "exceptZero")] where rest.hasPrefix(mark) {
+            options["signDisplay"] = .string(display)
+            rest = rest.dropFirst(2)
+        }
+        guard !rest.isEmpty, rest.allSatisfy({ $0 == "0" }) else { return .some(nil) }
+        options["minimumIntegerDigits"] = .number(Double(rest.count))
+        return options
     }
 
     /// A date skeleton (`yMMMd`, `Hm`) as `Intl.DateTimeFormat` options.

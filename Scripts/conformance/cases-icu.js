@@ -214,3 +214,72 @@ icuSuite('date/custom', 'pt-BR', [
     short: { month: 'long', timeZone: 'UTC' },
     weekdayOnly: { weekday: 'long' },
 } } });
+
+// MARK: number skeletons for notation, accounting signs, rounding and units
+
+var __signed = [0, 1, -1, 0.256, 2.5, -2.5, 1234.5678, -9876543.2];
+
+icuSuite('number/skeleton[accounting]', 'en-US', [
+    '{v, number, ::currency/USD sign-accounting}', '{v, number, ::currency/USD ()}',
+    '{v, number, ::currency/EUR sign-accounting-always}', '{v, number, ::currency/EUR ()!}',
+    '{v, number, ::currency/USD sign-accounting-except-zero}', '{v, number, ::currency/USD ()?}',
+    '{v, number, ::currency/JPY sign-accounting unit-width-iso-code}',
+    '{v, number, ::currency/USD sign-accounting unit-width-full-name}',
+    '{v, number, ::currency/USD sign-accounting compact-short}', '{v, number, ::currency/USD sign-accounting scientific}',
+    '{v, number, ::sign-accounting}', '{v, number, ::percent sign-accounting}',
+], each('v', __signed));
+
+['de-DE', 'pt-BR', 'ja-JP', 'ar-EG', 'fr-FR'].forEach(function (lng) {
+    icuSuite('number/skeleton[accounting]', lng, [
+        '{v, number, ::currency/USD sign-accounting}', '{v, number, ::currency/EUR ()!}',
+    ], each('v', [-1234.5, 0, 7]));
+});
+
+var __modes = ['floor', 'ceiling', 'down', 'up', 'half-even', 'half-down', 'half-up', 'half-ceiling', 'unnecessary'];
+// Exact halves, their neighbours, carries, and a number too large to be moved by a step.
+var __halves = [0, 2.5, -2.5, 1.005, -1.005, 1.0050000000000001, 1250, -1250, 0.125, 999.995, 999999.5,
+    100000000000000000, -1234.5678];
+
+__modes.forEach(function (mode) {
+    var m = ' rounding-mode-' + mode;
+    icuSuite('number/skeleton[rounding-mode-' + mode + ']', 'en-US', [
+        '{v, number, ::precision-integer' + m + '}', '{v, number, ::.00' + m + '}', '{v, number, ::@@' + m + '}',
+        '{v, number, ::percent' + m + '}', '{v, number, ::currency/USD' + m + '}', '{v, number, ::compact-short' + m + '}',
+        '{v, number, ::scientific .0' + m + '}', '{v, number, ::engineering .00' + m + '}',
+        '{v, number, ::percent compact-short' + m + '}', '{v, number, ::measure-unit/length-meter precision-integer' + m + '}',
+    ], each('v', __halves));
+});
+
+var __notationSkeletons = [
+    '{v, number, ::engineering}', '{v, number, ::engineering/sign-always}', '{v, number, ::engineering sign-except-zero}',
+    '{v, number, ::scientific/sign-always}', '{v, number, ::engineering .00}', '{v, number, ::engineering @@@}',
+    '{v, number, ::E0}', '{v, number, ::EE0}', '{v, number, ::E00}', '{v, number, ::EE+!0}', '{v, number, ::E+?0}',
+    '{v, number, ::currency/USD engineering}', '{v, number, ::percent engineering}', '{v, number, ::notation-simple}',
+    '{v, number, ::precision-currency-cash currency/HUF}', '{v, number, ::precision-increment/0.05}', '{v, number, ::%x100}',
+];
+['en-US', 'de-DE', 'ar-EG'].forEach(function (lng) {
+    icuSuite('number/skeleton[notation]', lng, __notationSkeletons,
+        each('v', [0, 1, -1, 0.000123, 1234.5678, 999999, -9876543.2, 1e21]));
+});
+
+var __unitSkeletons = [];
+['length-meter', 'mass-kilogram', 'speed-kilometer-per-hour', 'temperature-celsius', 'digital-megabyte', 'duration-second',
+    'length-mile', 'volume-liter'].forEach(function (unit) {
+    ['', ' unit-width-narrow', ' unit-width-short', ' unit-width-full-name', ' unit-width-iso-code'].forEach(function (width) {
+        __unitSkeletons.push('{v, number, ::measure-unit/' + unit + width + '}');
+    });
+});
+__unitSkeletons.push('{v, number, ::unit/length-meter}', '{v, number, ::measure-unit/length-meter compact-short}',
+    '{v, number, ::measure-unit/length-meter scientific}', '{v, number, ::measure-unit/length-meter engineering}',
+    '{v, number, ::measure-unit/length-meter sign-always .00}');
+['en-US', 'de-DE', 'pt-BR', 'ja-JP', 'ru-RU'].forEach(function (lng) {
+    icuSuite('number/skeleton[unit]', lng, __unitSkeletons, each('v', [1, 2.5, -1234.5]));
+});
+
+var __widths = [];
+['unit-width-narrow', 'unit-width-short', 'unit-width-full-name', 'unit-width-iso-code'].forEach(function (width) {
+    __widths.push('{v, number, ::currency/USD ' + width + '}', '{v, number, ::currency/EUR ' + width + '}');
+});
+['en-US', 'pt-BR', 'de-DE', 'ja-JP'].forEach(function (lng) {
+    icuSuite('number/skeleton[currency width]', lng, __widths, each('v', [1, -1234.5]));
+});

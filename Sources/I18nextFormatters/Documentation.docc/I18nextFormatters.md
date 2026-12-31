@@ -55,13 +55,14 @@ i18n.t("price", .init(variables: [
 ```
 
 The options are `Intl`'s: `minimumFractionDigits`, `maximumFractionDigits`, `minimumIntegerDigits`,
-`maximumSignificantDigits`, `useGrouping`, `signDisplay`, `notation`, `style`, `currency`, `currencyDisplay`, `unit`
-and `unitDisplay` for numbers; `dateStyle`, `timeStyle`, `timeZone`, `timeZoneName`, `hour12`, `hourCycle` and the component
-options (`dayPeriod` included) for dates; `numeric`, `style` and `range` for relative times; `type` and `style` for lists.
+`maximumSignificantDigits`, `useGrouping`, `signDisplay`, `notation`, `roundingMode`, `style`, `currency`,
+`currencySign`, `currencyDisplay`, `unit` and `unitDisplay` for numbers; `dateStyle`, `timeStyle`, `timeZone`,
+`timeZoneName`, `hour12`, `hourCycle` and the component options (`dayPeriod` included) for dates; `numeric`, `style` and
+`range` for relative times; `type` and `style` for lists.
 
 ### What differs from `Intl`
 
-The behavior was checked against i18next 27.2.2 on thousands of values (7,635 scenarios, on Apple platforms), and these
+The behavior was checked against i18next 27.2.2 on thousands of values (10,303 scenarios, on Apple platforms), and these
 are the known gaps:
 
 - Numbers: `compact` notation uses the short names only. `style: unit` goes through Foundation's `Measurement`, which has

@@ -109,6 +109,20 @@ struct ICUMessageFormatTests {
         #expect(format("{n, number, ::bogus}", ["n": 7]) == "7")
     }
 
+    // These also run where the conformance scenarios don't.
+    @Test func readsNotationSignAndRoundingSkeletons() {
+        #expect(format("{n, number, ::engineering}", ["n": 12345]) == "12.345E3")
+        #expect(format("{n, number, ::EE+!0}", ["n": 12345]) == "+12.345E3")
+        #expect(format("{n, number, ::%x100}", ["n": 0.5]) == "5,000%")
+        #expect(format("{n, number, ::currency/USD sign-accounting}", ["n": -1]) == "($1.00)")
+        #expect(format("{n, number, ::currency/USD ()!}", ["n": 1]) == "+$1.00")
+        #expect(format("{n, number, ::precision-integer rounding-mode-half-down}", ["n": 2.5]) == "2")
+        #expect(format("{n, number, ::precision-integer rounding-mode-half-up}", ["n": 2.5]) == "3")
+        #expect(format("{n, number, ::precision-integer rounding-mode-floor}", ["n": -2.5]) == "-3")
+        #expect(format("{n, number, ::.00 rounding-mode-up}", ["n": 1.001]) == "1.01")
+        #expect(format("{n, number, ::percent compact-short rounding-mode-ceiling}", ["n": 0.07]) == "7%")
+    }
+
     @Test func addsToABuiltInStyle() {
         let icu = ICUMessageFormat(styles: .init(number: ["integer": ["useGrouping": false]]))
         #expect(format("{n, number, integer}", ["n": 1234.5], using: icu) == "1235")
@@ -124,7 +138,8 @@ struct ICUMessageFormatTests {
 
     @Test(arguments: [
         "{", "{}", "{a", "{a, plural}", "{a, plural, one {x}}", "{a, select, other {x}", "{a, unknown}",
-        "{a, number, }", "{first-name}", "{a, number, ::engineering}", "{a, plural, other {x} other {y}}",
+        "{a, number, }", "{first-name}", "{a, number, ::compact-long}", "{a, number, ::E}",
+        "{a, plural, other {x} other {y}}",
     ])
     func keepsABrokenMessageAsWritten(message: String) {
         #expect(format(message, ["a": 1, "first": 1]) == message)

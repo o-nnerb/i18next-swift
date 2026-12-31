@@ -336,3 +336,43 @@ formatSuite('format/relativetime[case]', ['PL', 'RU', 'AR', 'en-us', 'pt-br'], [
     '{{n, relativetime(day)}}',
     '{{n, relativetime(range: year; style: short)}}'
 ], [{ n: 2 }, { n: 5 }, { n: 21 }]);
+
+// MARK: number: currencySign and roundingMode
+
+var __accounting = [];
+['', '; signDisplay: always', '; signDisplay: exceptZero', '; signDisplay: never', '; signDisplay: negative',
+    '; currencyDisplay: code', '; currencyDisplay: name', '; notation: compact', '; maximumFractionDigits: 0'].forEach(function (extra) {
+    __accounting.push('{{v, number(style: currency; currency: USD; currencySign: accounting' + extra + ')}}');
+});
+__accounting.push('{{v, number(currencySign: accounting)}}', '{{v, number(currencySign: other)}}');
+formatSuiteChunked('format/number[currencySign]', __someLocales, __accounting,
+    [{ v: -1234.5 }, { v: 0 }, { v: 7 }, { v: -0.001 }]);
+
+var __rounding = [];
+['ceil', 'floor', 'expand', 'trunc', 'halfCeil', 'halfFloor', 'halfExpand', 'halfTrunc', 'halfEven', 'other'].forEach(function (mode) {
+    var m = 'roundingMode: ' + mode;
+    __rounding.push('{{v, number(maximumFractionDigits: 0; ' + m + ')}}', '{{v, number(maximumFractionDigits: 2; ' + m + ')}}',
+        '{{v, number(maximumSignificantDigits: 2; ' + m + ')}}', '{{v, currency(USD; ' + m + ')}}',
+        '{{v, number(style: percent; notation: scientific; maximumFractionDigits: 1; ' + m + ')}}',
+        '{{v, number(notation: engineering; ' + m + ')}}', '{{v, number(notation: compact; ' + m + ')}}');
+});
+formatSuiteChunked('format/number[roundingMode]', ['en-US', 'de-DE'], __rounding.map(function (t) { return t.replace('currency(USD; ', 'currency(currency: USD; '); }),
+    [{ v: 2.5 }, { v: -2.5 }, { v: 1.005 }, { v: -1.005 }, { v: 1250 }, { v: -1250 }, { v: 0.07 }, { v: 999999.5 }, { v: -0.4 }]);
+
+// MARK: number: notation on units, and signDisplay negative
+
+var __unitNotation = [];
+['scientific', 'engineering', 'compact'].forEach(function (notation) {
+    ['meter', 'kilobyte', 'celsius'].forEach(function (unit) {
+        __unitNotation.push('{{v, number(style: unit; unit: ' + unit + '; notation: ' + notation + ')}}');
+        __unitNotation.push('{{v, number(style: unit; unit: ' + unit + '; unitDisplay: long; notation: ' + notation + ')}}');
+    });
+});
+formatSuiteChunked('format/number[unit notation]', __someLocales, __unitNotation,
+    [{ v: 1 }, { v: 2 }, { v: 5 }, { v: 12345 }, { v: -1234567.8 }, { v: 21000000 }]);
+
+formatSuite('format/number[signDisplay negative]', ['en-US', 'de-DE'], [
+    '{{v, number(signDisplay: negative)}}', '{{v, number(signDisplay: negative; style: percent)}}',
+    '{{v, number(signDisplay: negative; notation: scientific)}}', '{{v, number(signDisplay: negative; style: unit; unit: meter)}}',
+    '{{v, number(signDisplay: negative; style: currency; currency: USD)}}'
+], [{ v: -1234.5 }, { v: -0.001 }, { v: 0 }, { v: 12 }]);

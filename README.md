@@ -89,7 +89,7 @@ options.formats = BuiltInFormats.all   // or: i18n.addBuiltInFormats()
 // "Total: {{amount, currency(EUR)}}"  →  "Total: €1,234.50"
 ```
 
-They are checked against i18next on 7,635 values on Apple platforms. `unit` lists, time zone names and relative times
+They are checked against i18next on 10,303 values on Apple platforms. `unit` lists, time zone names and relative times
 (quarters and fractions included, on every platform) match, the last for 48 locales that have generated data
 (Arabic, Bengali, Bulgarian, Catalan, Chinese, Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Greek,
 Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Persian, Polish, Portuguese,
@@ -113,10 +113,9 @@ options.messageFormat = ICUMessageFormat()
 Keys get no plural or context suffix, `$t()` and `{{}}` are not processed, and a message that can't be formatted is
 shown as written (or passed to `errorHandler`). Rich-text tags stay as text.
 
-It is checked against i18next with i18next-icu on 1,889 scenarios on Apple platforms. The differences: with a boolean
+It is checked against i18next with i18next-icu on 4,332 scenarios on Apple platforms. The differences: with a boolean
 argument the plugin hands back a list of pieces and the port prints the text; `date` also reads ISO 8601 text; and the
-number skeletons `compact-long` and `engineering` (like `measure-unit`, `unit-width-*`, `rounding-mode-*` and
-accounting signs) are not supported.
+number skeleton `compact-long` is not supported. `measure-unit` covers the units listed above, on Apple platforms.
 
 Another syntax can be plugged in the same way, by conforming to `MessageFormat`.
 
