@@ -73,14 +73,22 @@ struct PluralOperandsTests {
     }
 
     @Test func exponentNotationIsExpanded() {
-        let tiny = PluralOperands(0.00001)  // prints as 1e-05
-        #expect(tiny.i == 0 && tiny.v == 5 && tiny.f == 1)
+        #expect(PluralOperands.digits(of: "1e-05") == ("0", "00001"))
+        #expect(PluralOperands.digits(of: "1.25e-3") == ("0", "00125"))
+        #expect(PluralOperands.digits(of: "1.5e+16") == ("15000000000000000", ""))
 
         let huge = PluralOperands(1.5e16)
         #expect(huge.i == 15_000_000_000_000_000 && huge.v == 0)
+    }
 
-        let mixed = PluralOperands(1.25e-3)
-        #expect(mixed.i == 0 && mixed.v == 5 && mixed.f == 125)
+    @Test func numbersAreReadWithThreeDecimals() {
+        let nearlyOne = PluralOperands(0.9999)
+        #expect(nearlyOne.n == 1 && nearlyOne.i == 1 && nearlyOne.v == 0)
+
+        let halfUp = PluralOperands(1.0005)
+        #expect(halfUp.i == 1 && halfUp.v == 3 && halfUp.f == 1)
+
+        #expect(PluralOperands(0.00001).n == 0)
     }
 
     @Test func resolverFallbacks() {

@@ -291,9 +291,10 @@ public struct HTTPTransientError: RetryableBackendError, CustomStringConvertible
     public let statusCode: Int?
     public let underlying: (any Error)?
 
+    /// Without the text of ``underlying``, which may quote the URL, and with it a token in the query.
     public var description: String {
         if let statusCode { return "HTTP \(statusCode)" }
-        return "network error: \(underlying.map { "\($0)" } ?? "unknown")"
+        return "network error: \(underlying.map { "\(type(of: $0))" } ?? "unknown")"
     }
 }
 

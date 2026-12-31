@@ -1427,3 +1427,12 @@ suite('nesting/options[ns and count types]', 'behaviour check', {
         k: 'from translation', item: 'plain {{count}}', item_one: '{{count}} item', item_other: '{{count}} items'
     }, other: { k: 'from other' } } }
 }, [['a'], ['a2'], ['a3'], ['b'], ['b', { count: 3 }], ['b2'], ['b2', { count: 1 }], ['c'], ['c', { count: 3 }], ['c', { count: 1 }], ['e'], ['e', { count: 3 }]]);
+
+// Plural categories of numbers with many decimals, and of huge ones.
+['en', 'pt', 'fr', 'es', 'ru', 'pl', 'lt', 'cs', 'lv', 'ar'].forEach(function (lng) {
+    var resources = {};
+    resources[lng] = { translation: { k_zero: 'zero', k_one: 'one', k_two: 'two', k_few: 'few', k_many: 'many', k_other: 'other' } };
+    suite('pluralResolver/rounding[' + lng + ']', 'behaviour check', { lng: lng, fallbackLng: false, resources: resources },
+        [1, 1.0001, 1.0005, 1.00049, 1.001, 0.9999, 2.0001, 21.0004, 0.00001, 999999.9999, 1000000.5, 1e6, 1e15, 1e20, 1e21, 123456789012345680, -1.0001]
+            .map(function (n) { return ['k', { count: n }]; }));
+});

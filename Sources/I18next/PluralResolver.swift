@@ -25,7 +25,8 @@ struct PluralOperands: Sendable, Equatable {
     let c = 0
     let e = 0
 
-    /// From a number. A `Double` carries no trailing zeros, so `1.0` is `1` (as with `Intl.PluralRules`).
+    /// From a number, as `Intl.PluralRules` reads it: three decimals at most (`1.0001` is one), and of a huge one the
+    /// last 18 integer digits. A `Double` carries no trailing zeros, so `1.0` is `1`.
     init(_ value: Double) {
         guard value.isFinite else {
             self.init(n: .infinity, integer: "0", fraction: "")
@@ -33,7 +34,29 @@ struct PluralOperands: Sendable, Equatable {
         }
         let absolute = abs(value)
         let (integer, fraction) = Self.digits(of: "\(absolute)")
-        self.init(n: absolute, integer: integer, fraction: fraction == "0" ? "" : fraction)
+        let shown = Self.rounded(integer: integer, fraction: fraction)
+        let n = shown.fraction.count == fraction.count ? absolute : Double("\(shown.integer).\(shown.fraction)0")
+        self.init(n: n ?? absolute, integer: String(shown.integer.suffix(18)), fraction: shown.fraction)
+    }
+
+    /// Half up on the decimal digits, not on the binary value: `1.0005` is 1.001. Trailing zeros are dropped.
+    private static func rounded(integer: String, fraction: String) -> (integer: String, fraction: String) {
+        var kept = Array(fraction.prefix(3).utf8)
+        var whole = Array(integer.utf8)
+        if fraction.utf8.dropFirst(3).first ?? 0 >= UInt8(ascii: "5") {
+            var carried = true
+            for index in kept.indices.reversed() where carried {
+                carried = kept[index] == UInt8(ascii: "9")
+                kept[index] = carried ? UInt8(ascii: "0") : kept[index] + 1
+            }
+            for index in whole.indices.reversed() where carried {
+                carried = whole[index] == UInt8(ascii: "9")
+                whole[index] = carried ? UInt8(ascii: "0") : whole[index] + 1
+            }
+            if carried { whole.insert(UInt8(ascii: "1"), at: 0) }
+        }
+        while kept.last == UInt8(ascii: "0") { kept.removeLast() }
+        return (String(decoding: whole, as: UTF8.self), String(decoding: kept, as: UTF8.self))
     }
 
     /// From a decimal string such as `"1.50"`, keeping its visible fraction digits.
