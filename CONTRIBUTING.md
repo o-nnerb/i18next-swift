@@ -66,7 +66,7 @@ Compact-notation operands (`c`, `e`) are always 0, as for any plain number.
 ## Automatic updates
 
 `.github/workflows/update-data.yaml` runs monthly and opens a pull request when a new CLDR release changes the plural
-rules' version, or when the ICU of the `xcode-27` runner gives different formatter or alias data. The ICU job does
+rules or their samples, or when the ICU of the `xcode-27` runner gives different formatter or alias data. The ICU job does
 nothing while the runner's macOS is older than the one recorded in the generated files.
 
 ## BCP 47 aliases
