@@ -1,8 +1,8 @@
-# Language detection
+# Languages
 
-Pick the language from the device when you haven't chosen one.
+Detect the device's language, change it, and find out which one is in use.
 
-## Overview
+## Detection
 
 Set ``I18next/Options/languageDetector`` and leave ``I18next/Options/lng`` unset. ``I18next/initialize()`` asks the
 detector for candidates, in priority order, and takes the first that ``I18next/Options/supportedLngs`` allows. If none
@@ -29,3 +29,19 @@ the value.
 
 With ``I18next/Options/nonExplicitSupportedLngs``, a regional variant such as `de-AT` is accepted when `de` is
 supported.
+
+## Resolved language and direction
+
+``I18next/resolvedLanguage`` is the first language in the hierarchy that has translations, which is the one to mark in a
+language picker: with `pt-BR` active and only `pt` loaded it is `pt`. ``I18next/dir(_:)`` tells whether to lay out right
+to left:
+
+```swift
+i18n.dir("ar-EG")   // .rtl
+i18n.dir()          // the resolved language's direction
+```
+
+## Changing the language
+
+``I18next/setLanguage(_:)`` switches immediately. When resources come from a backend, use
+``I18next/changeLanguage(_:)`` instead, which loads first and applies afterwards. See <doc:Loading-Resources>.

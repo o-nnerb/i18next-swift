@@ -41,26 +41,57 @@ i18n.t("item", .init(count: 3))   // "3 items"
 
 Translating is synchronous; only loading resources from a ``Backend`` is asynchronous.
 
+The package has three more modules, each with its own documentation:
+[`I18nextHTTP`](https://swiftpackageindex.com/o-nnerb/i18next-swift/documentation/i18nexthttp) loads bundles from a
+server, [`I18nextFormatters`](https://swiftpackageindex.com/o-nnerb/i18next-swift/documentation/i18nextformatters)
+formats numbers, dates and lists, and
+[`I18nextICU`](https://swiftpackageindex.com/o-nnerb/i18next-swift/documentation/i18nexticu) reads ICU MessageFormat.
+
 ## Topics
 
 ### Essentials
 
 - <doc:Getting-Started>
+- <doc:Coming-from-i18next>
 - ``I18next``
 - ``TranslationOptions``
 - ``JSONValue``
 
-### Languages and fallbacks
+### Translating
 
-- <doc:Language-Detection>
+- <doc:Keys-and-Lookup>
+- <doc:Plurals>
+- <doc:Interpolation>
+- ``TranslationDetails``
+- ``SeparatorSetting``
+- ``PluralResolver``
+- ``PluralCategory``
+
+### Languages
+
+- <doc:Languages>
 - ``FallbackLanguages``
 - ``LoadStrategy``
 - ``LanguageUtils``
 - ``LanguageDetector``
 - ``SystemLanguageDetector``
 - ``LanguageDirection``
-- ``SeparatorSetting``
-- ``TranslationDetails``
+
+### Loading resources
+
+- <doc:Loading-Resources>
+- <doc:Instances>
+- ``Backend``
+- ``BackendOptions``
+- ``InMemoryBackend``
+- ``FileSystemBackend``
+- ``ResourceStore``
+- ``ResourceKey``
+- ``LoadReport``
+- ``LoadFailure``
+- ``BackendError``
+- ``BackendTimeoutError``
+- ``RetryableBackendError``
 
 ### Events and missing keys
 
@@ -68,36 +99,7 @@ Translating is synchronous; only loading resources from a ``Backend`` is asynchr
 - ``I18nextEvent``
 - ``MissingKey``
 
-### Loading resources
-
-- <doc:Loading-Resources>
-- ``Backend``
-- ``BackendOptions``
-- ``BackendError``
-- ``BackendTimeoutError``
-- ``RetryableBackendError``
-- ``LoadReport``
-- ``LoadFailure``
-- ``ResourceKey``
-- ``InMemoryBackend``
-- ``FileSystemBackend``
-- ``ResourceStore``
-
-### Plurals
-
-- <doc:Plurals>
-- ``PluralResolver``
-- ``PluralCategory``
-
-### Interpolation and post-processing
+### Formatting and extensions
 
 - ``InterpolationOptions``
-- ``I18next/Format``
-- ``I18next/FormatContext``
 - ``MessageFormat``
-- ``I18next/MessageContext``
-- ``I18next/MissingInterpolation``
-- ``I18next/MissingInterpolationHandler``
-- ``I18next/ReturnedObjectHandler``
-- ``I18next/PostProcessor``
-- ``I18next/PostProcessContext``

@@ -25,8 +25,8 @@ Task {
 ## Reporting missing keys
 
 With ``I18next/Options/saveMissing`` on, a key `t` can't resolve is reported: to ``I18next/Options/missingKeyHandler``
-if you set one, otherwise to the backend's `create` (see ``Backend``). It is also stored under the first language, so
-it resolves from then on, as in i18next.
+if you set one, otherwise to the backend's `create` (see ``Backend``). Without a handler it is also stored under the first
+language, so it resolves from then on, as in i18next.
 
 - ``I18next/Options/saveMissingTo`` picks the languages: the fallbacks, the current language, or the whole hierarchy.
 - With a count, ``I18next/Options/saveMissingPlurals`` reports every plural form of the language
