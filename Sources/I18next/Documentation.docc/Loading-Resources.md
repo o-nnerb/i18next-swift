@@ -31,7 +31,7 @@ For HTTP, add the `I18nextHTTP` product and use `HTTPBackend`.
   that asks for one still lists it in ``LoadReport/failures``.
 - **A reload reads again.** It doesn't settle for a read that had already started; it waits for it and asks anew.
 - **Transient errors are retried.** An error that conforms to ``RetryableBackendError`` is retried with exponential
-  back-off, up to ``BackendOptions/maxRetries``.
+  back-off, starting at ``BackendOptions/retryDelayMilliseconds``, up to ``BackendOptions/maxRetries`` times.
 - **Reads are capped** by ``BackendOptions/maxParallelReads``.
 - **Reads have a deadline.** One that takes longer than ``BackendOptions/readTimeoutMilliseconds`` fails with
   ``BackendTimeoutError``, and is not retried.
@@ -73,3 +73,5 @@ struct BundleBackend: Backend {
 
 If you build paths from `language` or `namespace`, reject values containing `/` or `..` first, as
 ``FileSystemBackend`` does.
+
+To start from resources produced elsewhere without loading anything, see <doc:Instances>.

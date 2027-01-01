@@ -14,6 +14,9 @@ Unicode CLDR files `common/supplemental/plurals.xml` and `ordinals.xml` (CLDR 49
 (`common/supplemental/supplementalMetadata.xml`) as the ICU of the machine running
 `Scripts/generate-bcp47-aliases.swift` exposes them through `Intl.getCanonicalLocales`.
 
+The `CLDR*Data.swift` files of `Sources/I18nextFormatters` (units, compact names, list patterns and relative times) hold
+CLDR data read from the ICU of macOS by `Scripts/generate-formatter-data.swift`.
+
 COPYRIGHT AND PERMISSION NOTICE
 
 Copyright © 1991-2025 Unicode, Inc.
