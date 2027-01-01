@@ -63,6 +63,12 @@ The script also writes `Tests/I18nextTests/CLDRPluralSamples.swift`, CLDR's own 
 conformance tests run every rule against them. To update, pass a newer tag and run `swift test`.
 Compact-notation operands (`c`, `e`) are always 0, as for any plain number.
 
+## Automatic updates
+
+`.github/workflows/update-data.yaml` runs monthly and opens a pull request when a new CLDR release changes the plural
+rules' version, or when the ICU of the `xcode-27` runner gives different formatter or alias data. The ICU job does
+nothing while the runner's macOS is older than the one recorded in the generated files.
+
 ## BCP 47 aliases
 
 `Sources/I18next/BCP47AliasData.swift` holds the language, region, script and sign-language aliases that
