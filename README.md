@@ -95,9 +95,9 @@ They are checked against i18next on 13,043 values on Apple platforms. `unit` lis
 Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Persian, Polish, Portuguese,
 Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Vietnamese, and the regional
 variants listed in the DocC page). Other locales get whole-number relative times from `RelativeDateTimeFormatter` on
-Apple platforms only. Long compact numbers (`1.2 million`) and the units `day`, `week`, `month`, `year` and `percent`
-match on every platform, from generated data. The remaining gaps are `mile-scandinavian`, the sub-second units and most
-per-compounds; the other units need Apple platforms.
+Apple platforms only. Long compact numbers (`1.2 million`) and the units `day`, `week`, `month`, `year`, `percent`,
+`mile-scandinavian`, `millisecond`, `microsecond` and `nanosecond` match on every platform, from generated data. The
+remaining gap is most per-compounds; the other units need Apple platforms.
 
 ## ICU MessageFormat
 
@@ -185,7 +185,7 @@ escaping, nesting, `returnObjects`, `joinArrays`, `returnDetails`, custom format
 Also: the `I18nextFormatters` product (`number`, `currency`, `datetime`, `relativetime`, `list`), and `messageFormat`
 (i18next's `i18nFormat`) with the `I18nextICU` product.
 
-Not yet: the `-u-` keyword aliases of BCP 47 tags.
+Not ported: the `-u-` keyword aliases of BCP 47 tags.
 
 Not ported, by design: `overloadTranslationOptionHandler` turns `t("key", "default")`-style positional arguments into
 an options object; `t` takes a typed `TranslationOptions`, so there is nothing to interpret (an extension can add the

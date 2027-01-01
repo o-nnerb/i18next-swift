@@ -27,6 +27,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "af": #"""
         day|long|other|{0} dae
@@ -48,6 +60,22 @@ enum CLDRUnitData {
         percent|long|other|{0} persent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Skandinawiese myl
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisekondes
+        millisecond|long|one|{0} millisekonde
+        millisecond|short|other|{0} ms
+        millisecond|short|one|{0} ms.
+        millisecond|narrow|other|{0} ms.
+        microsecond|long|other|{0} mikrosekondes
+        microsecond|long|one|{0} mikrosekonde
+        microsecond|short|other|{0} μs.
+        microsecond|narrow|other|{0}μs.
+        nanosecond|long|other|{0} nanosekondes
+        nanosecond|long|one|{0} nanosekonde
+        nanosecond|short|other|{0} ns.
+        nanosecond|narrow|other|{0}ns.
         """#,
         "agq": #"""
         day|long|other|{0} d
@@ -65,6 +93,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ain": #"""
         day|long|other|{0} d
@@ -82,6 +122,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ak": #"""
         day|long|other|nna {0}
@@ -102,6 +154,21 @@ enum CLDRUnitData {
         percent|long|other|ɔha nkyɛmu {0}
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|miaase-skandinavian {0}
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisɛkɛns
+        millisecond|long|one|{0} millisɛkɛn
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosɛkɛns
+        microsecond|long|one|{0} mikrosɛkɛn
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|long|one|{0} nanosɛkɛn
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "am": #"""
         day|long|other|{0} ቀናት
@@ -125,6 +192,18 @@ enum CLDRUnitData {
         percent|long|other|{0} ፐርሰንት
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ስማይል
+        mile-scandinavian|short|other|{0} ስማይል
+        mile-scandinavian|narrow|other|{0} ስማይል
+        millisecond|long|other|{0} ሚሊሰከንድ
+        millisecond|short|other|{0} ሚሴ
+        millisecond|narrow|other|{0} ሚሴ
+        microsecond|long|other|{0} ማይክሮሰከንድ
+        microsecond|short|other|{0} ማሰ
+        microsecond|narrow|other|{0} ማሰ
+        nanosecond|long|other|{0} ናኖሰከንድ
+        nanosecond|short|other|{0} ናኖሰከንድ
+        nanosecond|narrow|other|{0} ናኖሰከንድ
         """#,
         "apw": #"""
         day|long|other|{0} d
@@ -142,6 +221,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ar": #"""
         day|long|other|{0} يوم
@@ -193,6 +284,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}‎%‎
         percent|narrow|other|{0}‎%‎
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-BH": #"""
         day|long|other|{0} يوم
@@ -244,6 +347,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-DJ": #"""
         day|long|other|{0} يوم
@@ -295,6 +410,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-EG": #"""
         day|long|other|{0} يوم
@@ -346,6 +473,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-ER": #"""
         day|long|other|{0} يوم
@@ -397,6 +536,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-IL": #"""
         day|long|other|{0} يوم
@@ -448,6 +599,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-IQ": #"""
         day|long|other|{0} يوم
@@ -499,6 +662,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-JO": #"""
         day|long|other|{0} يوم
@@ -550,6 +725,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-KM": #"""
         day|long|other|{0} يوم
@@ -601,6 +788,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-KW": #"""
         day|long|other|{0} يوم
@@ -652,6 +851,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-LB": #"""
         day|long|other|{0} يوم
@@ -703,6 +914,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-MR": #"""
         day|long|other|{0} يوم
@@ -754,6 +977,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-OM": #"""
         day|long|other|{0} يوم
@@ -805,6 +1040,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-PS": #"""
         day|long|other|{0} يوم
@@ -856,6 +1103,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-QA": #"""
         day|long|other|{0} يوم
@@ -907,6 +1166,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-SA": #"""
         day|long|other|{0} يوم
@@ -961,6 +1232,27 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|long|few|{0} أميال اسكندنافية
+        mile-scandinavian|long|many|{0} ميلًا اسكندنافيًا
+        mile-scandinavian|long|two|ميلان اسكندنافيان
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|few|{0} أميال اسكندنافية
+        mile-scandinavian|short|many|{0} ميلًا اسكندنافيًا
+        mile-scandinavian|short|two|ميلان اسكندنافيان
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|few|{0} أميال اسكندنافية
+        mile-scandinavian|narrow|many|{0} ميلًا اسكندنافيًا
+        mile-scandinavian|narrow|two|ميلان اسكندنافيان
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-SD": #"""
         day|long|other|{0} يوم
@@ -1012,6 +1304,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-SO": #"""
         day|long|other|{0} يوم
@@ -1063,6 +1367,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-SS": #"""
         day|long|other|{0} يوم
@@ -1114,6 +1430,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-SY": #"""
         day|long|other|{0} يوم
@@ -1165,6 +1493,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-TD": #"""
         day|long|other|{0} يوم
@@ -1216,6 +1556,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "ar-YE": #"""
         day|long|other|{0} يوم
@@ -1267,6 +1619,18 @@ enum CLDRUnitData {
         percent|long|zero|{0}٪
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} ميل اسكندنافي
+        mile-scandinavian|short|other|{0} ميل اسكندنافي
+        mile-scandinavian|narrow|other|{0} ميل اسكندنافي
+        millisecond|long|other|{0} ملي ثانية
+        millisecond|short|other|{0} ملي ث
+        millisecond|narrow|other|{0}مللي ث.
+        microsecond|long|other|{0} ميكروثانية
+        microsecond|short|other|{0} م.ث.
+        microsecond|narrow|other|{0} م.ث.
+        nanosecond|long|other|{0} نانو ثانية
+        nanosecond|short|other|{0} ن.ث.
+        nanosecond|narrow|other|{0} ن.ث.
         """#,
         "arn": #"""
         day|long|other|{0} d
@@ -1284,6 +1648,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "as": #"""
         day|long|other|{0} দিন
@@ -1301,6 +1677,18 @@ enum CLDRUnitData {
         percent|long|other|{0} শতাংশ
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} মাইল-স্কেণ্ডিনেভিয়ান
+        mile-scandinavian|short|other|{0} মাঃ-স্কেঃ
+        mile-scandinavian|narrow|other|{0} মাঃ-স্কেঃ
+        millisecond|long|other|{0} মিলিছেকেণ্ড
+        millisecond|short|other|{0} মিঃ ছেঃ
+        millisecond|narrow|other|{0} মিঃ ছেঃ
+        microsecond|long|other|{0} মাইক্ৰছেকেণ্ড
+        microsecond|short|other|{0} মাঃ ছেঃ
+        microsecond|narrow|other|{0} মাঃ ছেঃ
+        nanosecond|long|other|{0} নেনোছেকেণ্ড
+        nanosecond|short|other|{0} নেঃ ছেঃ
+        nanosecond|narrow|other|{0} নেঃ ছেঃ
         """#,
         "asa": #"""
         day|long|other|{0} d
@@ -1318,6 +1706,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ast": #"""
         day|long|other|{0} díes
@@ -1347,6 +1747,22 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milles escandinaves
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundu
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundu
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundu
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "az": #"""
         day|long|other|{0} gün
@@ -1364,6 +1780,18 @@ enum CLDRUnitData {
         percent|long|other|{0} faiz
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisaniyə
+        millisecond|short|other|{0} msan
+        millisecond|narrow|other|{0} msan
+        microsecond|long|other|{0} mikrosaniyə
+        microsecond|short|other|{0} μsan
+        microsecond|narrow|other|{0} μsan
+        nanosecond|long|other|{0} nanosaniyə
+        nanosecond|short|other|{0} nsan
+        nanosecond|narrow|other|{0} nsan
         """#,
         "az-Cyrl": #"""
         day|long|other|{0} d
@@ -1381,6 +1809,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ba": #"""
         day|long|other|{0} көн
@@ -1398,6 +1838,18 @@ enum CLDRUnitData {
         percent|long|other|{0} процент
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} скандинав миле
+        mile-scandinavian|short|other|{0} ск. ми
+        mile-scandinavian|narrow|other|{0} ск. ми
+        millisecond|long|other|{0} миллисекунд
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} микросекунд
+        microsecond|short|other|{0} мкс
+        microsecond|narrow|other|{0} мкс
+        nanosecond|long|other|{0} наносекунд
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0} нс
         """#,
         "bas": #"""
         day|long|other|{0} d
@@ -1415,6 +1867,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "be": #"""
         day|long|other|{0} сутак
@@ -1444,6 +1908,29 @@ enum CLDRUnitData {
         percent|long|one|{0} працэнт
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} скандынаўскай мілі
+        mile-scandinavian|long|few|{0} скандынаўскія мілі
+        mile-scandinavian|long|many|{0} скандынаўскіх міль
+        mile-scandinavian|long|one|{0} скандынаўская міля
+        mile-scandinavian|short|other|{0} скан. мілі
+        mile-scandinavian|short|many|{0} скан. міль
+        mile-scandinavian|narrow|other|{0} скан. мілі
+        mile-scandinavian|narrow|many|{0} скан. міль
+        millisecond|long|other|{0} мілісекунды
+        millisecond|long|many|{0} мілісекунд
+        millisecond|long|one|{0} мілісекунда
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} мікрасекунды
+        microsecond|long|many|{0} мікрасекунд
+        microsecond|long|one|{0} мікрасекунда
+        microsecond|short|other|{0} мкс
+        microsecond|narrow|other|{0} мкс
+        nanosecond|long|other|{0} нанасекунды
+        nanosecond|long|many|{0} нанасекунд
+        nanosecond|long|one|{0} нанасекунда
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0} нс
         """#,
         "bem": #"""
         day|long|other|{0} d
@@ -1461,6 +1948,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ber": #"""
         day|long|other|{0} d
@@ -1478,6 +1977,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bez": #"""
         day|long|other|{0} d
@@ -1495,6 +2006,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bg": #"""
         day|long|other|{0} дни
@@ -1517,6 +2040,22 @@ enum CLDRUnitData {
         percent|long|one|{0} процент
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} шведски мили
+        mile-scandinavian|long|one|{0} шведска миля
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} милисекунди
+        millisecond|long|one|{0} милисекунда
+        millisecond|short|other|{0} мсек
+        millisecond|narrow|other|{0} мсек
+        microsecond|long|other|{0} микросекунди
+        microsecond|long|one|{0} микросекунда
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} наносекунди
+        nanosecond|long|one|{0} наносекунда
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bgc": #"""
         day|long|other|{0} d
@@ -1534,6 +2073,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bho": #"""
         day|long|other|{0} d
@@ -1551,6 +2102,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bla": #"""
         day|long|other|{0} d
@@ -1568,6 +2131,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "blo": #"""
         day|long|other|{0} d
@@ -1585,6 +2160,20 @@ enum CLDRUnitData {
         percent|long|other|ɩshɩnʊn nɩ {0}
         percent|short|other|% {0}
         percent|narrow|other|% {0}
+        mile-scandinavian|long|other|sǝkanɖɩnaf kɩmayɩl {0}
+        mile-scandinavian|long|one|sǝkanɖɩnaf kamayɩl {0}
+        mile-scandinavian|long|zero|baa sǝkanɖɩnaf kamayɩl {0}
+        mile-scandinavian|short|other|smi {0}
+        mile-scandinavian|narrow|other|smi{0}
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bm": #"""
         day|long|other|{0} d
@@ -1602,6 +2191,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bn": #"""
         day|long|other|{0} দিন
@@ -1619,6 +2220,18 @@ enum CLDRUnitData {
         percent|long|other|{0}শতাংশ
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} মাইল-স্ক্যান্ডিনেভিয়ান
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} মিলিসেকেন্ড
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} মাইক্রোসেকেন্ড
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} ন্যানোসেকেন্ড
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "bo": #"""
         day|long|other|{0} d
@@ -1636,6 +2249,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "br": #"""
         day|long|other|{0} deiz
@@ -1661,6 +2286,24 @@ enum CLDRUnitData {
         percent|long|other|{0} dre gant
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} miltir skandinaviat
+        mile-scandinavian|long|many|{0} a viltirioù skandinaviat
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milieilenn
+        millisecond|long|many|{0} a vilieilennoù
+        millisecond|long|two|{0} vilieilenn
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} mikroeilenn
+        microsecond|long|many|{0} a vikroeilennoù
+        microsecond|long|two|{0} vikroeilenn
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoeilenn
+        nanosecond|long|many|{0} a nanoeilennoù
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "brx": #"""
         day|long|other|{0} सान
@@ -1679,6 +2322,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bs": #"""
         day|long|other|{0} dana
@@ -1704,6 +2359,26 @@ enum CLDRUnitData {
         percent|long|one|{0} procenat
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} skandinavskih milja
+        mile-scandinavian|long|few|{0} skandinavske milje
+        mile-scandinavian|long|one|{0} skandinavska milja
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekundi
+        millisecond|long|few|{0} milisekunde
+        millisecond|long|one|{0} milisekunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundi
+        microsecond|long|few|{0} mikrosekunde
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundi
+        nanosecond|long|few|{0} nanosekunde
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bs-Cyrl": #"""
         day|long|other|{0} дана
@@ -1728,6 +2403,24 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} милисекунди
+        millisecond|long|few|{0} милисекунде
+        millisecond|long|one|{0} милисекунда
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} микросекунди
+        microsecond|long|few|{0} микросекунде
+        microsecond|long|one|{0} микросекунда
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} наносекунди
+        nanosecond|long|few|{0} наносекунде
+        nanosecond|long|one|{0} наносекунда
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "bua": #"""
         day|long|other|{0} d
@@ -1745,6 +2438,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "byn": #"""
         day|long|other|{0} d
@@ -1762,6 +2467,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ca": #"""
         day|long|other|{0} dies
@@ -1787,6 +2504,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} milles escandinaves
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} mil·lisegons
+        millisecond|long|one|{0} mil·lisegon
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegons
+        microsecond|long|one|{0} microsegon
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosegons
+        nanosecond|long|one|{0} nanosegon
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ccp": #"""
         day|long|other|{0} 𑄘𑄨𑄚𑄴
@@ -1804,6 +2537,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} 𑄟𑄬𑄣𑄴-𑄥𑄳𑄇𑄳𑄠𑄚𑄴𑄓𑄨𑄚𑄬𑄞𑄨𑄠𑄚𑄴
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} 𑄟𑄨𑄣𑄨𑄥𑄬𑄇𑄬𑄚𑄳𑄓𑄴
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} 𑄟𑄭𑄇𑄳𑄢𑄮𑄥𑄬𑄇𑄬𑄚𑄳𑄓𑄴
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} 𑄚𑄳𑄠𑄚𑄮𑄥𑄬𑄇𑄬𑄚𑄳𑄓𑄴
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ce": #"""
         day|long|other|{0} де
@@ -1822,6 +2567,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} миллисекунд
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} микросекунд
+        microsecond|short|other|{0} мкс
+        microsecond|narrow|other|{0} мкс
+        nanosecond|long|other|{0} наносекунд
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0} нс
         """#,
         "ceb": #"""
         day|long|other|{0} ka mga adlaw
@@ -1844,6 +2601,21 @@ enum CLDRUnitData {
         percent|long|other|{0} ka porsyento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ka mile-scandinavian
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ka mga millisecond
+        millisecond|long|one|{0} ka millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} ka mga microsecond
+        microsecond|long|one|{0} ka microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ka mga nanosecond
+        nanosecond|long|one|{0} ka nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "cgg": #"""
         day|long|other|{0} d
@@ -1861,6 +2633,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "cho": #"""
         day|long|other|{0} d
@@ -1878,6 +2662,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "chr": #"""
         day|long|other|{0} ᎯᎸᏍᎩ ᏧᏒᎯᏓ
@@ -1903,6 +2699,22 @@ enum CLDRUnitData {
         percent|long|other|{0} ᏓᎬᏩᎶᏛ
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ᎢᏳᏟᎶᏓ-ᏍᎦᎾᏗᎾᏫᎠᏂ
+        mile-scandinavian|long|one|{0} ᏑᏟᎶᏓ-ᏍᎦᎾᏗᎾᏫᎠᏂ
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᏗᏎᏢ
+        millisecond|long|one|{0} ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᎠᏎᏢ
+        millisecond|short|other|{0} ᏌᎠ
+        millisecond|narrow|other|{0}ᏌᎠ
+        microsecond|long|other|{0} ᏌᏉ ᎢᏳᏆᏗᏅᏛ ᏗᏎᏢ
+        microsecond|long|one|{0} ᏌᏉ ᎢᏳᏆᏗᏅᏛ ᎠᏎᏢ
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} ᎾᏃᏗᏎᏢ
+        nanosecond|long|one|{0} ᎾᏃᎠᏎᏢ
+        nanosecond|short|other|{0} ᎾᏃ
+        nanosecond|narrow|other|{0}ᎾᏃ
         """#,
         "cic": #"""
         day|long|other|{0} Nittak
@@ -1920,6 +2732,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ckb": #"""
         day|long|other|{0} d
@@ -1937,6 +2761,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} ٪
         percent|narrow|other|{0} ٪
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "co": #"""
         day|long|other|{0} d
@@ -1954,6 +2790,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "com": #"""
         day|long|other|{0} d
@@ -1971,6 +2819,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "cr": #"""
         day|long|other|{0} d
@@ -1988,6 +2848,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "crj": #"""
         day|long|other|{0} d
@@ -2005,6 +2877,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "crk": #"""
         day|long|other|{0} d
@@ -2022,6 +2906,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "crl": #"""
         day|long|other|{0} d
@@ -2039,6 +2935,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "crm": #"""
         day|long|other|{0} d
@@ -2056,6 +2964,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "cs": #"""
         day|long|other|{0} dnů
@@ -2097,6 +3017,30 @@ enum CLDRUnitData {
         percent|long|one|{0} procento
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} skandinávských mil
+        mile-scandinavian|long|few|{0} skandinávské míle
+        mile-scandinavian|long|many|{0} skandinávské míle
+        mile-scandinavian|long|one|{0} skandinávská míle
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekund
+        millisecond|long|few|{0} milisekundy
+        millisecond|long|many|{0} milisekundy
+        millisecond|long|one|{0} milisekunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekund
+        microsecond|long|few|{0} mikrosekundy
+        microsecond|long|many|{0} mikrosekundy
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekund
+        nanosecond|long|few|{0} nanosekundy
+        nanosecond|long|many|{0} nanosekundy
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "cst": #"""
         day|long|other|{0} d
@@ -2114,6 +3058,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "csw": #"""
         day|long|other|{0} d
@@ -2131,6 +3087,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "cv": #"""
         day|long|other|{0} кун
@@ -2150,6 +3118,26 @@ enum CLDRUnitData {
         percent|long|zero|{0} %
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} скандинави мили
+        mile-scandinavian|long|one|{0} ск. ми
+        mile-scandinavian|long|zero|{0} ск. ми
+        mile-scandinavian|short|other|{0} ск. ми
+        mile-scandinavian|narrow|other|{0} ск. ми
+        millisecond|long|other|{0} миллиҫеккунт
+        millisecond|long|one|{0} мҫ
+        millisecond|long|zero|{0} мҫ
+        millisecond|short|other|{0} мҫ
+        millisecond|narrow|other|{0} мҫ
+        microsecond|long|other|{0} микроҫеккунт
+        microsecond|long|one|{0} мкҫ
+        microsecond|long|zero|{0} мкҫ
+        microsecond|short|other|{0} мкҫ
+        microsecond|narrow|other|{0} мкҫ
+        nanosecond|long|other|{0} наноҫеккунт
+        nanosecond|long|one|{0} нҫ
+        nanosecond|long|zero|{0} нҫ
+        nanosecond|short|other|{0} нҫ
+        nanosecond|narrow|other|{0} нҫ
         """#,
         "cwd": #"""
         day|long|other|{0} d
@@ -2167,6 +3155,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "cy": #"""
         day|long|other|{0} diwrnod
@@ -2200,6 +3200,26 @@ enum CLDRUnitData {
         percent|long|zero|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milltir Sgandinafia
+        mile-scandinavian|long|one|{0} filltir Sgandinafia
+        mile-scandinavian|long|two|{0} filltir Sgandinafia
+        mile-scandinavian|short|other|{0} mi Sgand.
+        mile-scandinavian|narrow|other|{0}smi
+        mile-scandinavian|narrow|few|{0} smi
+        mile-scandinavian|narrow|many|{0} smi
+        mile-scandinavian|narrow|two|{0} smi
+        mile-scandinavian|narrow|zero|{0} smi
+        millisecond|long|other|{0} milieiliad
+        millisecond|long|two|{0} filieiliad
+        millisecond|short|other|{0} ms
+        millisecond|short|zero|{0} milieil
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microeiliadau
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanoeiliadau
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "da": #"""
         day|long|other|{0} dage
@@ -2223,6 +3243,22 @@ enum CLDRUnitData {
         percent|long|other|{0} procent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} svenske mil
+        mile-scandinavian|long|one|{0} svensk mil
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}sv. mil
+        millisecond|long|other|{0} millisekunder
+        millisecond|long|one|{0} millisekund
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekunder
+        microsecond|long|one|{0} mikrosekund
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekunder
+        nanosecond|long|one|{0} nanosekund
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "dav": #"""
         day|long|other|{0} d
@@ -2240,6 +3276,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "de": #"""
         day|long|other|{0} Tage
@@ -2261,6 +3309,22 @@ enum CLDRUnitData {
         percent|long|other|{0} Prozent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} skandinavische Meilen
+        mile-scandinavian|long|one|{0} skandinavische Meile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} Millisekunden
+        millisecond|long|one|{0} Millisekunde
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} Mikrosekunden
+        microsecond|long|one|{0} Mikrosekunde
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} Nanosekunden
+        nanosecond|long|one|{0} Nanosekunde
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "de-CH": #"""
         day|long|other|{0} Tage
@@ -2282,6 +3346,22 @@ enum CLDRUnitData {
         percent|long|other|{0} Prozent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} skandinavische Meilen
+        mile-scandinavian|long|one|{0} skandinavische Meile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} Millisekunden
+        millisecond|long|one|{0} Millisekunde
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} Mikrosekunden
+        microsecond|long|one|{0} Mikrosekunde
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} Nanosekunden
+        nanosecond|long|one|{0} Nanosekunde
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "de-LI": #"""
         day|long|other|{0} Tage
@@ -2303,6 +3383,22 @@ enum CLDRUnitData {
         percent|long|other|{0} Prozent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} skandinavische Meilen
+        mile-scandinavian|long|one|{0} skandinavische Meile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} Millisekunden
+        millisecond|long|one|{0} Millisekunde
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} Mikrosekunden
+        microsecond|long|one|{0} Mikrosekunde
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} Nanosekunden
+        nanosecond|long|one|{0} Nanosekunde
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "dje": #"""
         day|long|other|{0} d
@@ -2320,6 +3416,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "doi": #"""
         day|long|other|{0} d
@@ -2337,6 +3445,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "dsb": #"""
         day|long|other|{0} dnjow
@@ -2371,6 +3491,30 @@ enum CLDRUnitData {
         percent|long|two|{0} procenta
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} skandinawiskich milow
+        mile-scandinavian|long|few|{0} skandinawiske mile
+        mile-scandinavian|long|one|{0} skandinawiska mila
+        mile-scandinavian|long|two|{0} skandinawiskej mili
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekundow
+        millisecond|long|few|{0} milisekundy
+        millisecond|long|one|{0} milisekunda
+        millisecond|long|two|{0} milisekunźe
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundow
+        microsecond|long|few|{0} mikrosekundy
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|long|two|{0} mikrosekunźe
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundow
+        nanosecond|long|few|{0} nanosekundy
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|long|two|{0} nanosekunźe
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "dua": #"""
         day|long|other|{0} d
@@ -2388,6 +3532,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "dv": #"""
         day|long|other|{0} d
@@ -2405,6 +3561,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "dyo": #"""
         day|long|other|{0} d
@@ -2422,6 +3590,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "dz": #"""
         day|long|other|ཉིན་ཞག་ {0}
@@ -2439,6 +3619,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ebu": #"""
         day|long|other|{0} d
@@ -2456,6 +3648,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ee": #"""
         day|long|other|ŋkeke {0}
@@ -2473,6 +3677,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "el": #"""
         day|long|other|{0} ημέρες
@@ -2495,6 +3711,23 @@ enum CLDRUnitData {
         percent|long|other|{0} τοις εκατό
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} σκανδιναβικά μίλια
+        mile-scandinavian|long|one|{0} σκανδιναβικό μίλι
+        mile-scandinavian|short|other|{0} σκανδ. μίλια
+        mile-scandinavian|short|one|{0} σκανδ. μίλι
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} χιλιοστά του δευτερολέπτου
+        millisecond|long|one|{0} χιλιοστό του δευτερολέπτου
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μικροδευτερόλεπτα
+        microsecond|long|one|{0} μικροδευτερόλεπτο
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} νανοδευτερόλεπτα
+        nanosecond|long|one|{0} νανοδευτερόλεπτο
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "en": #"""
         day|long|other|{0} days
@@ -2520,6 +3753,22 @@ enum CLDRUnitData {
         percent|long|other|{0} percent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} miles-scandinavian
+        mile-scandinavian|long|one|{0} mile-scandinavian
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-001": #"""
         day|long|other|{0} days
@@ -2545,6 +3794,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-150": #"""
         day|long|other|{0} days
@@ -2570,6 +3835,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-AG": #"""
         day|long|other|{0} days
@@ -2595,6 +3876,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-AI": #"""
         day|long|other|{0} days
@@ -2620,6 +3917,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-AL": #"""
         day|long|other|{0} days
@@ -2645,6 +3958,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-AR": #"""
         day|long|other|{0} days
@@ -2670,6 +3999,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-AT": #"""
         day|long|other|{0} days
@@ -2695,6 +4040,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-AU": #"""
         day|long|other|{0} days
@@ -2719,6 +4080,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BB": #"""
         day|long|other|{0} days
@@ -2744,6 +4121,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BD": #"""
         day|long|other|{0} days
@@ -2769,6 +4162,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BE": #"""
         day|long|other|{0} days
@@ -2794,6 +4203,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BG": #"""
         day|long|other|{0} days
@@ -2819,6 +4244,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BM": #"""
         day|long|other|{0} days
@@ -2844,6 +4285,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BN": #"""
         day|long|other|{0} days
@@ -2869,6 +4326,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BR": #"""
         day|long|other|{0} days
@@ -2894,6 +4367,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BS": #"""
         day|long|other|{0} days
@@ -2919,6 +4408,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BW": #"""
         day|long|other|{0} days
@@ -2944,6 +4449,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-BZ": #"""
         day|long|other|{0} days
@@ -2969,6 +4490,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CA": #"""
         day|long|other|{0} days
@@ -2994,6 +4531,25 @@ enum CLDRUnitData {
         percent|long|other|{0} percent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} millisecs
+        millisecond|short|one|{0} millisec
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μsecs
+        microsecond|short|one|{0} μsec
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} nanosecs
+        nanosecond|short|one|{0} nanosec
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CC": #"""
         day|long|other|{0} days
@@ -3019,6 +4575,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CH": #"""
         day|long|other|{0} days
@@ -3044,6 +4616,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CK": #"""
         day|long|other|{0} days
@@ -3069,6 +4657,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CL": #"""
         day|long|other|{0} days
@@ -3094,6 +4698,22 @@ enum CLDRUnitData {
         percent|long|other|{0} percent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} miles-scandinavian
+        mile-scandinavian|long|one|{0} mile-scandinavian
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CM": #"""
         day|long|other|{0} days
@@ -3119,6 +4739,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CO": #"""
         day|long|other|{0} days
@@ -3144,6 +4780,22 @@ enum CLDRUnitData {
         percent|long|other|{0} percent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} miles-scandinavian
+        mile-scandinavian|long|one|{0} mile-scandinavian
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CV": #"""
         day|long|other|{0} days
@@ -3169,6 +4821,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CX": #"""
         day|long|other|{0} days
@@ -3194,6 +4862,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CY": #"""
         day|long|other|{0} days
@@ -3219,6 +4903,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-CZ": #"""
         day|long|other|{0} days
@@ -3244,6 +4944,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-DE": #"""
         day|long|other|{0} days
@@ -3269,6 +4985,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-DG": #"""
         day|long|other|{0} days
@@ -3294,6 +5026,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-DK": #"""
         day|long|other|{0} days
@@ -3319,6 +5067,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-DM": #"""
         day|long|other|{0} days
@@ -3344,6 +5108,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-EE": #"""
         day|long|other|{0} days
@@ -3369,6 +5149,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-ER": #"""
         day|long|other|{0} days
@@ -3394,6 +5190,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-ES": #"""
         day|long|other|{0} days
@@ -3419,6 +5231,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-FI": #"""
         day|long|other|{0} days
@@ -3444,6 +5272,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-FJ": #"""
         day|long|other|{0} days
@@ -3469,6 +5313,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-FK": #"""
         day|long|other|{0} days
@@ -3494,6 +5354,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-FM": #"""
         day|long|other|{0} days
@@ -3519,6 +5395,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-FR": #"""
         day|long|other|{0} days
@@ -3544,6 +5436,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GB": #"""
         day|long|other|{0} days
@@ -3569,6 +5477,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GD": #"""
         day|long|other|{0} days
@@ -3594,6 +5518,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GE": #"""
         day|long|other|{0} days
@@ -3619,6 +5559,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GG": #"""
         day|long|other|{0} days
@@ -3644,6 +5600,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GH": #"""
         day|long|other|{0} days
@@ -3669,6 +5641,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GI": #"""
         day|long|other|{0} days
@@ -3694,6 +5682,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GM": #"""
         day|long|other|{0} days
@@ -3719,6 +5723,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GR": #"""
         day|long|other|{0} days
@@ -3744,6 +5764,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GS": #"""
         day|long|other|{0} days
@@ -3769,6 +5805,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-GY": #"""
         day|long|other|{0} days
@@ -3794,6 +5846,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-HK": #"""
         day|long|other|{0} days
@@ -3819,6 +5887,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-HU": #"""
         day|long|other|{0} days
@@ -3844,6 +5928,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-ID": #"""
         day|long|other|{0} days
@@ -3869,6 +5969,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-IE": #"""
         day|long|other|{0} days
@@ -3894,6 +6010,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-IL": #"""
         day|long|other|{0} days
@@ -3919,6 +6051,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-IM": #"""
         day|long|other|{0} days
@@ -3944,6 +6092,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-IN": #"""
         day|long|other|{0} days
@@ -3969,6 +6133,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-IO": #"""
         day|long|other|{0} days
@@ -3994,6 +6174,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-IT": #"""
         day|long|other|{0} days
@@ -4019,6 +6215,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-JE": #"""
         day|long|other|{0} days
@@ -4044,6 +6256,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-JM": #"""
         day|long|other|{0} days
@@ -4069,6 +6297,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-KE": #"""
         day|long|other|{0} days
@@ -4094,6 +6338,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-KI": #"""
         day|long|other|{0} days
@@ -4119,6 +6379,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-KN": #"""
         day|long|other|{0} days
@@ -4144,6 +6420,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-KY": #"""
         day|long|other|{0} days
@@ -4169,6 +6461,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-LC": #"""
         day|long|other|{0} days
@@ -4194,6 +6502,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-LR": #"""
         day|long|other|{0} days
@@ -4219,6 +6543,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-LS": #"""
         day|long|other|{0} days
@@ -4244,6 +6584,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-LT": #"""
         day|long|other|{0} days
@@ -4269,6 +6625,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-LV": #"""
         day|long|other|{0} days
@@ -4294,6 +6666,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-MG": #"""
         day|long|other|{0} days
@@ -4319,6 +6707,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-MM": #"""
         day|long|other|{0} days
@@ -4344,6 +6748,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-MO": #"""
         day|long|other|{0} days
@@ -4369,6 +6789,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-MS": #"""
         day|long|other|{0} days
@@ -4394,6 +6830,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-MT": #"""
         day|long|other|{0} days
@@ -4419,6 +6871,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-MU": #"""
         day|long|other|{0} days
@@ -4444,6 +6912,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-MV": #"""
         day|long|other|{0} days
@@ -4469,6 +6953,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-MW": #"""
         day|long|other|{0} days
@@ -4494,6 +6994,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-MY": #"""
         day|long|other|{0} days
@@ -4519,6 +7035,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-NA": #"""
         day|long|other|{0} days
@@ -4544,6 +7076,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-NF": #"""
         day|long|other|{0} days
@@ -4569,6 +7117,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-NG": #"""
         day|long|other|{0} days
@@ -4594,6 +7158,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-NL": #"""
         day|long|other|{0} days
@@ -4619,6 +7199,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-NO": #"""
         day|long|other|{0} days
@@ -4644,6 +7240,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-NR": #"""
         day|long|other|{0} days
@@ -4669,6 +7281,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-NU": #"""
         day|long|other|{0} days
@@ -4694,6 +7322,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-NZ": #"""
         day|long|other|{0} days
@@ -4719,6 +7363,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-PG": #"""
         day|long|other|{0} days
@@ -4744,6 +7404,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-PK": #"""
         day|long|other|{0} days
@@ -4769,6 +7445,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-PL": #"""
         day|long|other|{0} days
@@ -4794,6 +7486,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-PN": #"""
         day|long|other|{0} days
@@ -4819,6 +7527,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-PT": #"""
         day|long|other|{0} days
@@ -4844,6 +7568,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-PW": #"""
         day|long|other|{0} days
@@ -4869,6 +7609,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-RO": #"""
         day|long|other|{0} days
@@ -4894,6 +7650,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-RU": #"""
         day|long|other|{0} days
@@ -4919,6 +7691,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-RW": #"""
         day|long|other|{0} days
@@ -4944,6 +7732,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SB": #"""
         day|long|other|{0} days
@@ -4969,6 +7773,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SC": #"""
         day|long|other|{0} days
@@ -4994,6 +7814,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SD": #"""
         day|long|other|{0} days
@@ -5019,6 +7855,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SE": #"""
         day|long|other|{0} days
@@ -5044,6 +7896,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SG": #"""
         day|long|other|{0} days
@@ -5069,6 +7937,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SH": #"""
         day|long|other|{0} days
@@ -5094,6 +7978,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SI": #"""
         day|long|other|{0} days
@@ -5119,6 +8019,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SK": #"""
         day|long|other|{0} days
@@ -5144,6 +8060,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SL": #"""
         day|long|other|{0} days
@@ -5169,6 +8101,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SS": #"""
         day|long|other|{0} days
@@ -5194,6 +8142,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SX": #"""
         day|long|other|{0} days
@@ -5219,6 +8183,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-SZ": #"""
         day|long|other|{0} days
@@ -5244,6 +8224,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-TC": #"""
         day|long|other|{0} days
@@ -5269,6 +8265,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-TH": #"""
         day|long|other|{0} days
@@ -5294,6 +8306,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-TK": #"""
         day|long|other|{0} days
@@ -5319,6 +8347,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-TO": #"""
         day|long|other|{0} days
@@ -5344,6 +8388,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-TR": #"""
         day|long|other|{0} days
@@ -5369,6 +8429,22 @@ enum CLDRUnitData {
         percent|long|other|{0} percent
         percent|short|other|%{0}
         percent|narrow|other|%{0}
+        mile-scandinavian|long|other|{0} miles-scandinavian
+        mile-scandinavian|long|one|{0} mile-scandinavian
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-TT": #"""
         day|long|other|{0} days
@@ -5394,6 +8470,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-TV": #"""
         day|long|other|{0} days
@@ -5419,6 +8511,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-TZ": #"""
         day|long|other|{0} days
@@ -5444,6 +8552,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-UA": #"""
         day|long|other|{0} days
@@ -5469,6 +8593,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-UG": #"""
         day|long|other|{0} days
@@ -5494,6 +8634,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-VC": #"""
         day|long|other|{0} days
@@ -5519,6 +8675,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-VG": #"""
         day|long|other|{0} days
@@ -5544,6 +8716,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-VU": #"""
         day|long|other|{0} days
@@ -5569,6 +8757,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-WS": #"""
         day|long|other|{0} days
@@ -5594,6 +8798,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-ZA": #"""
         day|long|other|{0} days
@@ -5619,6 +8839,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-ZM": #"""
         day|long|other|{0} days
@@ -5644,6 +8880,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "en-ZW": #"""
         day|long|other|{0} days
@@ -5669,6 +8921,22 @@ enum CLDRUnitData {
         percent|long|other|{0} per cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "eo": #"""
         day|long|other|{0} tagoj
@@ -5691,6 +8959,22 @@ enum CLDRUnitData {
         percent|long|one|{0} centono
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} skandinavaj mejloj
+        mile-scandinavian|long|one|{0} skandinava mejlo
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekundoj
+        millisecond|long|one|{0} milisekundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundoj
+        microsecond|long|one|{0} mikrosekundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundoj
+        nanosecond|long|one|{0} nanosekundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "es": #"""
         day|long|other|{0} días
@@ -5712,6 +8996,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-419": #"""
         day|long|other|{0} días
@@ -5741,6 +9041,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-AG": #"""
         day|long|other|{0} días
@@ -5770,6 +9086,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-AR": #"""
         day|long|other|{0} días
@@ -5798,6 +9130,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-BB": #"""
         day|long|other|{0} días
@@ -5827,6 +9175,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-BM": #"""
         day|long|other|{0} días
@@ -5856,6 +9220,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-BQ": #"""
         day|long|other|{0} días
@@ -5885,6 +9265,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-BR": #"""
         day|long|other|{0} días
@@ -5914,6 +9310,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-BS": #"""
         day|long|other|{0} días
@@ -5943,6 +9355,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-BZ": #"""
         day|long|other|{0} días
@@ -5972,6 +9400,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-CA": #"""
         day|long|other|{0} días
@@ -6001,6 +9445,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-CO": #"""
         day|long|other|{0} días
@@ -6028,6 +9488,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-CW": #"""
         day|long|other|{0} días
@@ -6057,6 +9533,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-DM": #"""
         day|long|other|{0} días
@@ -6086,6 +9578,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-DO": #"""
         day|long|other|{0} días
@@ -6113,6 +9621,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-GD": #"""
         day|long|other|{0} días
@@ -6142,6 +9666,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-GY": #"""
         day|long|other|{0} días
@@ -6171,6 +9711,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-HT": #"""
         day|long|other|{0} días
@@ -6200,6 +9756,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-KN": #"""
         day|long|other|{0} días
@@ -6229,6 +9801,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-KY": #"""
         day|long|other|{0} días
@@ -6258,6 +9846,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-LC": #"""
         day|long|other|{0} días
@@ -6287,6 +9891,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-MX": #"""
         day|long|other|{0} días
@@ -6311,6 +9931,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-PY": #"""
         day|long|other|{0} días
@@ -6340,6 +9976,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-TC": #"""
         day|long|other|{0} días
@@ -6369,6 +10021,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-TT": #"""
         day|long|other|{0} días
@@ -6398,6 +10066,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-US": #"""
         day|long|other|{0} días
@@ -6420,6 +10104,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mil
+        mile-scandinavian|narrow|other|{0}mil
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-VC": #"""
         day|long|other|{0} días
@@ -6449,6 +10149,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-VG": #"""
         day|long|other|{0} días
@@ -6478,6 +10194,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "es-VI": #"""
         day|long|other|{0} días
@@ -6507,6 +10239,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por ciento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0}mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "et": #"""
         day|long|other|{0} ööpäeva
@@ -6531,6 +10279,22 @@ enum CLDRUnitData {
         percent|long|one|{0} protsent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Skandinaavia miili
+        mile-scandinavian|long|one|{0} Skandinaavia miil
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisekundit
+        millisecond|long|one|{0} millisekund
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundit
+        microsecond|long|one|{0} mikrosekund
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundit
+        nanosecond|long|one|{0} nanosekund
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "eu": #"""
         day|long|other|{0} egun
@@ -6548,6 +10312,18 @@ enum CLDRUnitData {
         percent|long|other|ehuneko {0}
         percent|short|other|% {0}
         percent|narrow|other|% {0}
+        mile-scandinavian|long|other|{0} milia eskandinaviar
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ewo": #"""
         day|long|other|{0} d
@@ -6565,6 +10341,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "fa": #"""
         day|long|other|{0} روز
@@ -6582,6 +10370,18 @@ enum CLDRUnitData {
         percent|long|other|{0} درصد
         percent|short|other|{0}٪
         percent|narrow|other|{0}٪
+        mile-scandinavian|long|other|{0} مایل اسکاندیناوی
+        mile-scandinavian|short|other|{0}‎ smi
+        mile-scandinavian|narrow|other|{0}‎ smi
+        millisecond|long|other|{0} میلی‌ثانیه
+        millisecond|short|other|{0} میلی‌ثانیه
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} میکروثانیه
+        microsecond|short|other|{0}μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} نانوثانیه
+        nanosecond|short|other|{0} نانوثانیه
+        nanosecond|narrow|other|{0}ns
         """#,
         "ff": #"""
         day|long|other|{0} d
@@ -6599,6 +10399,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ff-Adlm": #"""
         day|long|other|{0} 𞤻𞤢𞤤𞥆𞤫
@@ -6625,6 +10437,22 @@ enum CLDRUnitData {
         percent|long|other|{0} 𞤳𞤢𞤤𞤼𞤫𞥅𞤥𞤵
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} 𞤃𞤢𞤴𞤤𞤭 𞤧𞤭𞤳𞤢𞥄𞤣𞤭𞤲𞤢𞥄𞤾𞤭𞤲𞤳𞤮
+        mile-scandinavian|long|one|{0} 𞤃𞤢𞤴𞤤𞤵 𞤧𞤭𞤳𞤢𞥄𞤣𞤭𞤲𞤢𞥄𞤾𞤭𞤲𞤳𞤮
+        mile-scandinavian|short|other|{0} 𞤥𞤢𞤧
+        mile-scandinavian|narrow|other|{0}𞤥𞤢𞤧
+        millisecond|long|other|{0} 𞤥𞤭𞤤𞤭𞤳𞤭𞤲𞤰𞤫
+        millisecond|long|one|{0} 𞤥𞤭𞤤𞤭𞤳𞤭𞤲𞤰𞤫𞤪𞤫
+        millisecond|short|other|{0} 𞤥𞤳𞤭𞤲
+        millisecond|narrow|other|{0}𞤥𞤳𞤭𞤲
+        microsecond|long|other|{0} 𞤻𞤭𞤤𞤢𞤳𞤭𞤲𞤰𞤫
+        microsecond|long|one|{0} 𞤻𞤭𞤤𞤢𞤳𞤭𞤲𞤰𞤫𞤪𞤫
+        microsecond|short|other|{0} 𞤻𞤳𞤭𞤲
+        microsecond|narrow|other|{0}𞤻𞤳𞤭𞤲
+        nanosecond|long|other|{0} 𞤲𞤢𞤲𞤮𞥅𞤳𞤭𞤲𞤰𞤫
+        nanosecond|long|one|{0} 𞤲𞤢𞤲𞤮𞥅𞤳𞤭𞤲𞤰𞤫𞤪𞤫
+        nanosecond|short|other|{0} 𞤲𞤳𞤭𞤲
+        nanosecond|narrow|other|{0}𞤲𞤳𞤭𞤲
         """#,
         "fi": #"""
         day|long|other|{0} päivää
@@ -6647,6 +10475,22 @@ enum CLDRUnitData {
         percent|long|one|{0} prosentti
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} peninkulmaa
+        mile-scandinavian|long|one|{0} peninkulma
+        mile-scandinavian|short|other|{0} pnk
+        mile-scandinavian|narrow|other|{0} pnk
+        millisecond|long|other|{0} millisekuntia
+        millisecond|long|one|{0} millisekunti
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekuntia
+        microsecond|long|one|{0} mikrosekunti
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekuntia
+        nanosecond|long|one|{0} nanosekunti
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "fil": #"""
         day|long|other|{0} na araw
@@ -6671,6 +10515,19 @@ enum CLDRUnitData {
         percent|long|one|{0} porsyento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} na milya-scandinavian
+        mile-scandinavian|long|one|{0} milya-scandinavian
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} mikrosegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "fla": #"""
         day|long|other|{0} d
@@ -6688,6 +10545,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "fo": #"""
         day|long|other|{0} dagar
@@ -6708,6 +10577,21 @@ enum CLDRUnitData {
         percent|long|other|{0} prosent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} skandinaviskt míl
+        mile-scandinavian|short|other|{0} sk. míl
+        mile-scandinavian|narrow|other|{0} sk. míl
+        millisecond|long|other|{0} millisekundir
+        millisecond|long|one|{0} millisekund
+        millisecond|short|other|{0} ms.
+        millisecond|narrow|other|{0}ms.
+        microsecond|long|other|{0} mikrosekundir
+        microsecond|long|one|{0} mikrosekund
+        microsecond|short|other|{0} μs.
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundir
+        nanosecond|long|one|{0} nanosekund
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "fr": #"""
         day|long|other|{0} jours
@@ -6729,6 +10613,22 @@ enum CLDRUnitData {
         percent|long|other|{0} pour cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} milles scandinaves
+        mile-scandinavian|long|one|{0} mille scandinave
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisecondes
+        millisecond|long|one|{0} milliseconde
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microsecondes
+        microsecond|long|one|{0} microseconde
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosecondes
+        nanosecond|long|one|{0} nanoseconde
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "fr-CA": #"""
         day|long|other|{0} jours
@@ -6750,6 +10650,22 @@ enum CLDRUnitData {
         percent|long|other|{0} pour cent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} milles scandinaves
+        mile-scandinavian|long|one|{0} mille scandinave
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} millisecondes
+        millisecond|long|one|{0} milliseconde
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microsecondes
+        microsecond|long|one|{0} microseconde
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosecondes
+        nanosecond|long|one|{0} nanoseconde
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "fr-CH": #"""
         day|long|other|{0} jours
@@ -6771,6 +10687,22 @@ enum CLDRUnitData {
         percent|long|other|{0} pour cent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milles scandinaves
+        mile-scandinavian|long|one|{0} mille scandinave
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisecondes
+        millisecond|long|one|{0} milliseconde
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microsecondes
+        microsecond|long|one|{0} microseconde
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosecondes
+        nanosecond|long|one|{0} nanoseconde
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "fur": #"""
         day|long|other|{0} zornadis
@@ -6791,6 +10723,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "fy": #"""
         day|long|other|{0} deien
@@ -6813,6 +10757,19 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisekonden
+        millisecond|long|one|{0} millisekonde
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ga": #"""
         day|long|other|{0} lá
@@ -6847,6 +10804,27 @@ enum CLDRUnitData {
         percent|long|two|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} míle Lochlannacha
+        mile-scandinavian|long|few|{0} mhíle Lochlannacha
+        mile-scandinavian|long|one|{0} mhíle Lochlannach
+        mile-scandinavian|long|two|{0} mhíle Lochlannacha
+        mile-scandinavian|short|other|{0} míle Lochl.
+        mile-scandinavian|short|few|{0} mhíle Lochl.
+        mile-scandinavian|short|one|{0} mhíle Lochl.
+        mile-scandinavian|short|two|{0} mhíle Lochl.
+        mile-scandinavian|narrow|other|{0}míle Lochl.
+        mile-scandinavian|narrow|few|{0}mhíle Lochl.
+        mile-scandinavian|narrow|one|{0}mhíle Lochl.
+        mile-scandinavian|narrow|two|{0}mhíle Lochl.
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanashoicind
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "gaa": #"""
         day|long|other|gbii {0}
@@ -6864,6 +10842,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|sɛkɛnsi {0} mlijaa 100
+        millisecond|short|other|sm {0}
+        millisecond|narrow|other|{0}sm
+        microsecond|long|other|sɛkɛnsi {0} mlijaa 1000
+        microsecond|short|other|{0}μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|sɛkɛnsi frim {0}
+        nanosecond|short|other|{0}sf
+        nanosecond|narrow|other|{0}sf
         """#,
         "gcf": #"""
         day|long|other|{0} d
@@ -6881,6 +10871,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "gd": #"""
         day|long|other|{0} latha
@@ -6913,6 +10915,28 @@ enum CLDRUnitData {
         percent|long|other|{0} sa cheud
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} mìle Lochlannach
+        mile-scandinavian|long|few|{0} mìltean Lochlannach
+        mile-scandinavian|long|one|{0} mhìle Lochlannach
+        mile-scandinavian|long|two|{0} mhìle Lochlannach
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} mili-diog
+        millisecond|long|few|{0} mili-diogan
+        millisecond|long|one|{0} mhili-diog
+        millisecond|long|two|{0} mhili-diog
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} micreo-diog
+        microsecond|long|few|{0} micreo-diogan
+        microsecond|long|one|{0} mhicreo-diog
+        microsecond|long|two|{0} mhicreo-diog
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nano-diog
+        nanosecond|long|few|{0} nano-diogan
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "gl": #"""
         day|long|other|{0} días
@@ -6937,6 +10961,22 @@ enum CLDRUnitData {
         percent|long|other|{0} %
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} millas escandinavas
+        mile-scandinavian|long|one|{0} milla escandinava
+        mile-scandinavian|short|other|{0} mi esc.
+        mile-scandinavian|narrow|other|{0} mi esc.
+        millisecond|long|other|{0} milisegundos
+        millisecond|long|one|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "gn": #"""
         day|long|other|{0} d
@@ -6954,6 +10994,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "gsw": #"""
         day|long|other|{0} Tääg
@@ -6973,6 +11025,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "gu": #"""
         day|long|other|{0} દિવસ
@@ -6993,6 +11057,18 @@ enum CLDRUnitData {
         percent|long|other|{0} ટકા
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} માઈલ-સ્કૅન્ડિનેવિઅન
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} મિલિસેકન્ડ
+        millisecond|short|other|{0} મિસે
+        millisecond|narrow|other|{0} મિસે
+        microsecond|long|other|{0} માઇક્રોસેકંડ
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} નેનોસેકંડ
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "guz": #"""
         day|long|other|{0} d
@@ -7010,6 +11086,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "gv": #"""
         day|long|other|{0} d
@@ -7027,6 +11115,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ha": #"""
         day|long|other|ranaku {0}
@@ -7054,6 +11154,22 @@ enum CLDRUnitData {
         percent|long|one|kaso {0}
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|miles-scandinavian {0}
+        mile-scandinavian|long|one|mile-scandinavian {0}
+        mile-scandinavian|short|other|smi {0}
+        mile-scandinavian|narrow|other|smi{0}
+        millisecond|long|other|millisakans {0}
+        millisecond|long|one|millisakan {0}
+        millisecond|short|other|ms {0}
+        millisecond|narrow|other|ms {0}
+        microsecond|long|other|makirosekans {0}
+        microsecond|long|one|makirosekan {0}
+        microsecond|short|other|μs {0}
+        microsecond|narrow|other|μs{0}
+        nanosecond|long|other|nanosekans {0}
+        nanosecond|long|one|nanosekan {0}
+        nanosecond|short|other|ns {0}
+        nanosecond|narrow|other|ns{0}
         """#,
         "haw": #"""
         day|long|other|{0} lā
@@ -7071,6 +11187,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "hch": #"""
         day|long|other|{0} d
@@ -7088,6 +11216,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "he": #"""
         day|long|other|{0} ימ׳
@@ -7122,6 +11262,21 @@ enum CLDRUnitData {
         percent|long|other|{0} אחוז
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} מייל-סקנדינביה
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} אלפיות שנייה
+        millisecond|long|one|{0} אלפית שנייה
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} מיליוניות שנייה
+        microsecond|long|one|{0} מיליונית שנייה
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ננו שניות
+        nanosecond|long|one|{0} ננו שנייה
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "hi": #"""
         day|long|other|{0} दिन
@@ -7140,6 +11295,18 @@ enum CLDRUnitData {
         percent|long|other|{0} प्रतिशत
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} मील-स्कैण्डिनेवियन
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} मिलीसेकंड
+        millisecond|short|other|{0} मि॰से॰
+        millisecond|narrow|other|{0} मि॰से॰
+        microsecond|long|other|{0} माइक्रोसेकंड
+        microsecond|short|other|{0} मा॰से॰
+        microsecond|narrow|other|{0} मा॰से॰
+        nanosecond|long|other|{0} नैनोसेकंड
+        nanosecond|short|other|{0} नै॰से॰
+        nanosecond|narrow|other|{0} नैनो से
         """#,
         "hi-Latn": #"""
         day|long|other|{0} din
@@ -7162,6 +11329,22 @@ enum CLDRUnitData {
         percent|long|other|{0} percent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavian miles
+        mile-scandinavian|long|one|{0} Scandinavian mile
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milliseconds
+        millisecond|long|one|{0} millisecond
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanoseconds
+        nanosecond|long|one|{0} nanosecond
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "hmn": #"""
         day|long|other|{0} d
@@ -7179,6 +11362,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "hr": #"""
         day|long|other|{0} dana
@@ -7203,6 +11398,26 @@ enum CLDRUnitData {
         percent|long|other|{0} posto
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} skandinavskih milja
+        mile-scandinavian|long|few|{0} skandinavske milje
+        mile-scandinavian|long|one|{0} skandinavska milja
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekundi
+        millisecond|long|few|{0} milisekunde
+        millisecond|long|one|{0} milisekunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundi
+        microsecond|long|few|{0} mikrosekunde
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundi
+        nanosecond|long|few|{0} nanosekunde
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "hsb": #"""
         day|long|other|{0} dnjow
@@ -7236,6 +11451,30 @@ enum CLDRUnitData {
         percent|long|two|{0} procentaj
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} skandinawiskich milow
+        mile-scandinavian|long|few|{0} skandinawiske mile
+        mile-scandinavian|long|one|{0} skandinawiska mila
+        mile-scandinavian|long|two|{0} skandinawiskej mili
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekundow
+        millisecond|long|few|{0} milisekundy
+        millisecond|long|one|{0} milisekunda
+        millisecond|long|two|{0} milisekundźe
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundow
+        microsecond|long|few|{0} mikrosekundy
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|long|two|{0} mikrosekundźe
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundow
+        nanosecond|long|few|{0} nanosekundy
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|long|two|{0} nanosekundźe
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ht": #"""
         day|long|other|{0} d
@@ -7253,6 +11492,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "hu": #"""
         day|long|other|{0} nap
@@ -7270,6 +11521,18 @@ enum CLDRUnitData {
         percent|long|other|{0} százalék
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} svéd mérföld
+        mile-scandinavian|short|other|{0} mil
+        mile-scandinavian|narrow|other|{0} mil
+        millisecond|long|other|{0} ezredmásodperc
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikroszekundum
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanoszekundum
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "hy": #"""
         day|long|other|{0} օր
@@ -7287,6 +11550,18 @@ enum CLDRUnitData {
         percent|long|other|{0} տոկոս
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} սկանդինավյան մղոն
+        mile-scandinavian|short|other|{0} սկանդ․ մղ
+        mile-scandinavian|narrow|other|{0} սկանդ․ մղ
+        millisecond|long|other|{0} միլիվայրկյան
+        millisecond|short|other|{0} մվ
+        millisecond|narrow|other|{0} մվ
+        microsecond|long|other|{0} միկրովայրկյան
+        microsecond|short|other|{0} մկվ
+        microsecond|narrow|other|{0} մկվ
+        nanosecond|long|other|{0} նանովայրկյան
+        nanosecond|short|other|{0} նվ
+        nanosecond|narrow|other|{0} նվ
         """#,
         "ia": #"""
         day|long|other|{0} dies
@@ -7310,6 +11585,23 @@ enum CLDRUnitData {
         percent|long|other|{0} per cento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} millias scandinave
+        mile-scandinavian|long|one|{0} millia scandinave
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisecundas
+        millisecond|long|one|{0} millisecunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microsecundas
+        microsecond|long|one|{0} microsecunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        microsecond|narrow|one|{0} μs
+        nanosecond|long|other|{0} nanosecundas
+        nanosecond|long|one|{0} nanosecunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "id": #"""
         day|long|other|{0} hari
@@ -7327,6 +11619,18 @@ enum CLDRUnitData {
         percent|long|other|{0} persen
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} mil skandinavia
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milidetik
+        millisecond|short|other|{0} md
+        millisecond|narrow|other|{0} md
+        microsecond|long|other|{0} mikrodetik
+        microsecond|short|other|{0} μd
+        microsecond|narrow|other|{0} μd
+        nanosecond|long|other|{0} nanodetik
+        nanosecond|short|other|{0} ndtk
+        nanosecond|narrow|other|{0} ndtk
         """#,
         "ie": #"""
         day|long|other|{0} d
@@ -7344,6 +11648,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ig": #"""
         day|long|other|{0} Ọtụtụ Ubochi
@@ -7361,6 +11677,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} miles-scandinavian
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "ii": #"""
         day|long|other|{0} d
@@ -7378,6 +11706,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "inh": #"""
         day|long|other|{0} d
@@ -7395,6 +11735,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "io": #"""
         day|long|other|{0} d
@@ -7412,6 +11764,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "is": #"""
         day|long|other|{0} dagar
@@ -7434,6 +11798,22 @@ enum CLDRUnitData {
         percent|long|other|{0} prósent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} sænskar mílur
+        mile-scandinavian|long|one|{0} sænsk míla
+        mile-scandinavian|short|other|{0} sæ. míl.
+        mile-scandinavian|narrow|other|{0} sæ. míl
+        millisecond|long|other|{0} millisekúndur
+        millisecond|long|one|{0} millisekúnda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} míkrósekúndur
+        microsecond|long|one|{0} míkrósekúnda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanósekúndur
+        nanosecond|long|one|{0} nanósekúnda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "isc": #"""
         day|long|other|{0} d
@@ -7451,6 +11831,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "it": #"""
         day|long|other|{0} giorni
@@ -7477,6 +11869,22 @@ enum CLDRUnitData {
         percent|long|other|{0} percento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} miglia scandinave
+        mile-scandinavian|long|one|{0} miglio scandinavo
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} millisecondi
+        millisecond|long|one|{0} millisecondo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsecondi
+        microsecond|long|one|{0} microsecondo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosecondi
+        nanosecond|long|one|{0} nanosecondo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "iu": #"""
         day|long|other|{0} d
@@ -7494,6 +11902,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ja": #"""
         day|long|other|{0}日
@@ -7511,6 +11931,18 @@ enum CLDRUnitData {
         percent|long|other|{0}パーセント
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0}スカンジナビアマイル
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0}ミリ秒
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0}マイクロ秒
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0}ナノ秒
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "jbo": #"""
         day|long|other|{0} d
@@ -7528,6 +11960,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "jgo": #"""
         day|long|other|{0} lɛ́Ꞌ
@@ -7545,6 +11989,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "jmc": #"""
         day|long|other|{0} d
@@ -7562,6 +12018,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "jv": #"""
         day|long|other|{0} dina
@@ -7579,6 +12047,18 @@ enum CLDRUnitData {
         percent|long|other|{0} persen
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} mil-skandinavia
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milidetik
+        millisecond|short|other|{0} md
+        millisecond|narrow|other|{0} md
+        microsecond|long|other|{0} mikrodetik
+        microsecond|short|other|{0} μd
+        microsecond|narrow|other|{0} μd
+        nanosecond|long|other|{0} nanodetik
+        nanosecond|short|other|{0} nd
+        nanosecond|narrow|other|{0} nd
         """#,
         "ka": #"""
         day|long|other|{0} დღე
@@ -7596,6 +12076,18 @@ enum CLDRUnitData {
         percent|long|other|{0} პროცენტი
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} სკანდინავიური მილი
+        mile-scandinavian|short|other|{0} სკანდ. მილი
+        mile-scandinavian|narrow|other|{0} სკანდ. მილი
+        millisecond|long|other|{0} მილიწამი
+        millisecond|short|other|{0} მწმ
+        millisecond|narrow|other|{0} მწმ
+        microsecond|long|other|{0} მიკროწამი
+        microsecond|short|other|{0} მკწმ
+        microsecond|narrow|other|{0} მკწმ
+        nanosecond|long|other|{0} ნანოწამი
+        nanosecond|short|other|{0} ნწმ
+        nanosecond|narrow|other|{0} ნწმ
         """#,
         "kab": #"""
         day|long|other|{0} d
@@ -7613,6 +12105,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kaj": #"""
         day|long|other|{0} d
@@ -7630,6 +12134,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kam": #"""
         day|long|other|{0} d
@@ -7647,6 +12163,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kcg": #"""
         day|long|other|{0} d
@@ -7664,6 +12192,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kde": #"""
         day|long|other|{0} d
@@ -7681,6 +12221,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kea": #"""
         day|long|other|{0} dia
@@ -7698,6 +12250,18 @@ enum CLDRUnitData {
         percent|long|other|{0} pursentu
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milha skandinavu
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisigundu
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosigundu
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosigundu
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kgp": #"""
         day|long|other|kurã {0}
@@ -7715,6 +12279,18 @@ enum CLDRUnitData {
         percent|long|other|{0} sẽnto ki
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milha enhkỹninỹva ag
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|mĩrisigũnu {0}
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|mĩkrusigũnu {0}
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|nỹnãsigũnu {0}
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "khq": #"""
         day|long|other|{0} d
@@ -7732,6 +12308,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ki": #"""
         day|long|other|{0} d
@@ -7749,6 +12337,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kio": #"""
         day|long|other|{0} d
@@ -7766,6 +12366,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kk": #"""
         day|long|other|{0} күн
@@ -7783,6 +12395,18 @@ enum CLDRUnitData {
         percent|long|other|{0} пайыз
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} скандинавиялық миль
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} ск. миль
+        millisecond|long|other|{0} миллисекунд
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} микросекунд
+        microsecond|short|other|{0} мкс
+        microsecond|narrow|other|{0} мкс
+        nanosecond|long|other|{0} наносекунд
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0} нс
         """#,
         "kk-Arab": #"""
         day|long|other|{0} كۇن
@@ -7800,6 +12424,18 @@ enum CLDRUnitData {
         percent|long|other|{0} پايىز
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} سكانديناۆيالىق ميلى
+        mile-scandinavian|short|other|{0} سكانديناۆيالىق ميلى
+        mile-scandinavian|narrow|other|{0} سكانديناۆيالىق ميلى
+        millisecond|long|other|{0} ميليسەكۋند
+        millisecond|short|other|{0} ميليسەكۋند
+        millisecond|narrow|other|{0} ميليسەكۋند
+        microsecond|long|other|{0} ميكروسەكۋند
+        microsecond|short|other|{0} ميكروسەكۋند
+        microsecond|narrow|other|{0} ميكروسەكۋند
+        nanosecond|long|other|{0} نانوسەكۋند
+        nanosecond|short|other|{0} نانوسەكۋند
+        nanosecond|narrow|other|{0} نانوسەكۋند
         """#,
         "kkj": #"""
         day|long|other|{0} d
@@ -7817,6 +12453,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kl": #"""
         day|long|other|{0} d
@@ -7834,6 +12482,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kln": #"""
         day|long|other|{0} d
@@ -7851,6 +12511,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "km": #"""
         day|long|other|{0} ថ្ងៃ
@@ -7868,6 +12540,18 @@ enum CLDRUnitData {
         percent|long|other|{0} ភាគរយ
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ម៉ាយស្កង់ឌីណាវ
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} មីលី​វិនាទី
+        millisecond|short|other|{0} ម.វិ
+        millisecond|narrow|other|{0} ម.វិ
+        microsecond|long|other|{0} មីក្រូ​វិនាទី
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ណាណូវិនាទី
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kn": #"""
         day|long|other|{0} ದಿನಗಳು
@@ -7893,6 +12577,22 @@ enum CLDRUnitData {
         percent|long|one|{0} ಶೇಕಡಾವು
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ಸ್ಕ್ಯಾಂಡಿನೇವಿಯನ್-ಮೈಲುಗಳು
+        mile-scandinavian|long|one|{0} ಸ್ಕ್ಯಾಂಡಿನೇವಿಯನ್-ಮೈಲು
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} ಮಿಲಿಸೆಕೆಂಡುಗಳು
+        millisecond|long|one|{0} ಮಿಲಿಸೆಕೆಂಡ್
+        millisecond|short|other|{0} ಮಿ.ಸೆ.
+        millisecond|narrow|other|{0}ಮಿ.ಸೆ.
+        microsecond|long|other|{0} ಮೈಕ್ರೊಸೆಕೆಂಡುಗಳು
+        microsecond|long|one|{0} ಮೈಕ್ರೊಸೆಕೆಂಡ್
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} ನ್ಯಾನೊಸೆಕೆಂಡುಗಳು
+        nanosecond|long|one|{0} ನ್ಯಾನೊಸೆಕೆಂಡ್
+        nanosecond|short|other|{0} ನ್ಯಾ.ಸೆ
+        nanosecond|narrow|other|{0}ನ್ಯಾಸೆ
         """#,
         "ko": #"""
         day|long|other|{0}일
@@ -7910,6 +12610,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0}스칸디나비아 마일
+        mile-scandinavian|short|other|{0}smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0}밀리초
+        millisecond|short|other|{0}ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0}마이크로초
+        microsecond|short|other|{0}μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0}나노초
+        nanosecond|short|other|{0}ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "kok": #"""
         day|long|other|{0} दीस
@@ -7933,6 +12645,25 @@ enum CLDRUnitData {
         percent|long|one|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} मायल्स-स्कँडिनेव्हियन
+        mile-scandinavian|long|one|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        mile-scandinavian|narrow|one|{0} smi
+        millisecond|long|other|{0} मिलिसेकंदांनी
+        millisecond|long|one|{0} मिलीसॅकंड
+        millisecond|short|other|{0} मिलिसेकंद
+        millisecond|short|one|{0} मिसॅक
+        millisecond|narrow|other|{0}मिसे
+        millisecond|narrow|one|{0} मिसॅक
+        microsecond|long|other|{0} मायक्रोसेकंदांनी
+        microsecond|long|one|{0} मायक्रोसॅकंड
+        microsecond|short|other|{0} मायसॅक
+        microsecond|narrow|other|{0}मायसॅक
+        nanosecond|long|other|{0} नॅनोसॅकंड
+        nanosecond|long|one|{0} नॅसॅक
+        nanosecond|short|other|{0} नॅसॅक
+        nanosecond|narrow|other|{0}नॅसॅक
         """#,
         "kok-Latn": #"""
         day|long|other|{0} dis
@@ -7954,6 +12685,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekond
+        millisecond|short|other|{0} msek
+        millisecond|narrow|other|{0}msek
+        microsecond|long|other|{0} maikrosekond
+        microsecond|short|other|{0} μsek
+        microsecond|narrow|other|{0}μsek
+        nanosecond|long|other|{0} nanosekond
+        nanosecond|short|other|{0} nsek
+        nanosecond|narrow|other|{0}nsek
         """#,
         "kpe": #"""
         day|long|other|{0} d
@@ -7971,6 +12714,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ks": #"""
         day|long|other|{0} دۄہ
@@ -7988,6 +12743,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}٪
         percent|narrow|other|{0}٪
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ks-Deva": #"""
         day|long|other|{0} d
@@ -8005,6 +12772,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ksb": #"""
         day|long|other|{0} d
@@ -8022,6 +12801,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ksf": #"""
         day|long|other|{0} d
@@ -8039,6 +12830,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ksh": #"""
         day|long|other|{0} Dääsch
@@ -8056,6 +12859,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} Millisekunde
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ku": #"""
         day|long|other|{0} roj
@@ -8073,6 +12888,18 @@ enum CLDRUnitData {
         percent|long|other|ji sedî {0}
         percent|short|other|%{0}
         percent|narrow|other|%{0}
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kw": #"""
         day|long|other|{0} d
@@ -8090,6 +12917,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "kxv": #"""
         day|long|other|{0} d
@@ -8107,6 +12946,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ky": #"""
         day|long|other|{0} күн
@@ -8125,6 +12976,18 @@ enum CLDRUnitData {
         percent|long|other|{0} пайыз
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} миллисекунд
+        millisecond|short|other|{0} мсек
+        millisecond|narrow|other|{0} мсек
+        microsecond|long|other|{0} микросекунд
+        microsecond|short|other|{0}μс
+        microsecond|narrow|other|{0}μс
+        nanosecond|long|other|{0} наносекунд
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0} нс
         """#,
         "lag": #"""
         day|long|other|{0} d
@@ -8142,6 +13005,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lb": #"""
         day|long|other|{0} Deeg
@@ -8162,6 +13037,21 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} Millisekonnen
+        millisecond|long|one|{0} Millisekonn
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} Mikrosekonnen
+        microsecond|long|one|{0} Mikrosekonn
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} Nanosekonnen
+        nanosecond|long|one|{0} Nanosekonn
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lg": #"""
         day|long|other|{0} d
@@ -8179,6 +13069,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lij": #"""
         day|long|other|{0} d
@@ -8196,6 +13098,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lkt": #"""
         day|long|other|{0}-čháŋ
@@ -8213,6 +13127,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lmo": #"""
         day|long|other|{0} d
@@ -8230,6 +13156,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ln": #"""
         day|long|other|{0} d
@@ -8247,6 +13185,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lo": #"""
         day|long|other|{0} ມື້
@@ -8264,6 +13214,18 @@ enum CLDRUnitData {
         percent|long|other|{0} ເປີເຊັນ
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ໄມລ໌ສະກັງດີນາວຽນ
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ມິນລີວິນາທີ
+        millisecond|short|other|{0} ມລວ
+        millisecond|narrow|other|{0} ມລວ
+        microsecond|long|other|{0} ໄມ​ໂຄຣ​ວິ​ນາ​ທີ
+        microsecond|short|other|{0} μວິ
+        microsecond|narrow|other|{0} μວິ
+        nanosecond|long|other|{0} ນາ​ໂນ​ວິ​ນາ​ທີ
+        nanosecond|short|other|{0} ນນ​ວິ
+        nanosecond|narrow|other|{0} ນນ​ວິ
         """#,
         "lrc": #"""
         day|long|other|{0} d
@@ -8281,6 +13243,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}٪
         percent|narrow|other|{0}٪
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lt": #"""
         day|long|other|{0} dienų
@@ -8311,6 +13285,30 @@ enum CLDRUnitData {
         percent|long|many|{0} procento
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} ilgųjų mylių
+        mile-scandinavian|long|few|{0} ilgosios mylios
+        mile-scandinavian|long|many|{0} ilgosios mylios
+        mile-scandinavian|long|one|{0} ilgoji mylia
+        mile-scandinavian|short|other|{0} IM
+        mile-scandinavian|narrow|other|{0} IM
+        millisecond|long|other|{0} milisekundžių
+        millisecond|long|few|{0} milisekundės
+        millisecond|long|many|{0} milisekundės
+        millisecond|long|one|{0} milisekundė
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundžių
+        microsecond|long|few|{0} mikrosekundės
+        microsecond|long|many|{0} mikrosekundės
+        microsecond|long|one|{0} mikrosekundė
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundžių
+        nanosecond|long|few|{0} nanosekundės
+        nanosecond|long|many|{0} nanosekundės
+        nanosecond|long|one|{0} nanosekundė
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lu": #"""
         day|long|other|{0} d
@@ -8328,6 +13326,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "luo": #"""
         day|long|other|{0} d
@@ -8345,6 +13355,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lut": #"""
         day|long|other|{0} d
@@ -8362,6 +13384,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "luy": #"""
         day|long|other|{0} d
@@ -8379,6 +13413,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "lv": #"""
         day|long|other|{0} dienas
@@ -8406,6 +13452,28 @@ enum CLDRUnitData {
         percent|long|zero|{0} procentu
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} skandināvu jūdzes
+        mile-scandinavian|long|one|{0} skandināvu jūdze
+        mile-scandinavian|long|zero|{0} skandināvu jūdžu
+        mile-scandinavian|short|other|{0} skandināvu jūdzes
+        mile-scandinavian|short|one|{0} skandināvu jūdze
+        mile-scandinavian|narrow|other|{0} sk.j.
+        mile-scandinavian|narrow|zero|{0} sk.j.
+        millisecond|long|other|{0} milisekundes
+        millisecond|long|one|{0} milisekunde
+        millisecond|long|zero|{0} milisekunžu
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundes
+        microsecond|long|one|{0} mikrosekunde
+        microsecond|long|zero|{0} mikrosekunžu
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundes
+        nanosecond|long|one|{0} nanosekunde
+        nanosecond|long|zero|{0} nanosekunžu
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mai": #"""
         day|long|other|{0} d
@@ -8423,6 +13491,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mas": #"""
         day|long|other|{0} d
@@ -8440,6 +13520,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mer": #"""
         day|long|other|{0} d
@@ -8457,6 +13549,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mfe": #"""
         day|long|other|{0} d
@@ -8474,6 +13578,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mg": #"""
         day|long|other|{0} d
@@ -8491,6 +13607,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mgh": #"""
         day|long|other|{0} d
@@ -8508,6 +13636,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mgo": #"""
         day|long|other|{0} d
@@ -8525,6 +13665,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mi": #"""
         day|long|other|{0} rā
@@ -8542,6 +13694,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} hēkonamano
+        millisecond|short|other|{0} hm
+        millisecond|narrow|other|{0} hm
+        microsecond|long|other|{0} hēkonamiriona
+        microsecond|short|other|{0} μhēk
+        microsecond|narrow|other|{0} μhēk
+        nanosecond|long|other|{0} nanohēkona
+        nanosecond|short|other|{0} nhēk
+        nanosecond|narrow|other|{0} nhēk
         """#,
         "mic": #"""
         day|long|other|{0} d
@@ -8559,6 +13723,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mid": #"""
         day|long|other|{0} d
@@ -8576,6 +13752,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mk": #"""
         day|long|other|{0} дена
@@ -8599,6 +13787,22 @@ enum CLDRUnitData {
         percent|long|one|{0} процент
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} скандинавски милји
+        mile-scandinavian|long|one|{0} скандинавска милја
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} милисекунди
+        millisecond|long|one|{0} милисекунда
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} микросекунди
+        microsecond|long|one|{0} микросекунда
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μс
+        nanosecond|long|other|{0} наносекунди
+        nanosecond|long|one|{0} наносекунда
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0} нс
         """#,
         "ml": #"""
         day|long|other|{0} ദിവസം
@@ -8616,6 +13820,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} സ്കാൻഡിനേവിയൻ മൈൽ
+        mile-scandinavian|short|other|{0} സ്.മൈ.
+        mile-scandinavian|narrow|other|{0}സ്.മൈ.
+        millisecond|long|other|{0} മില്ലിസെക്കൻഡ്
+        millisecond|short|other|{0} മി.സെ.
+        millisecond|narrow|other|{0} മി.സെ.
+        microsecond|long|other|{0} മൈക്രോസെക്കൻഡ്
+        microsecond|short|other|{0} μ.സെ.
+        microsecond|narrow|other|{0} μ.സെ.
+        nanosecond|long|other|{0} നാനോസെക്കൻഡ്
+        nanosecond|short|other|{0} നാ.സെ.
+        nanosecond|narrow|other|{0} നാ.സെ.
         """#,
         "mn": #"""
         day|long|other|{0} хоног
@@ -8633,6 +13849,18 @@ enum CLDRUnitData {
         percent|long|other|{0} хувь
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} скандинавын миль
+        mile-scandinavian|short|other|{0} ск. миль
+        mile-scandinavian|narrow|other|{0} ск.миль
+        millisecond|long|other|{0} миллисекунд
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} микросекунд
+        microsecond|short|other|{0} μсек
+        microsecond|narrow|other|{0} μсек
+        nanosecond|long|other|{0} наносекунд
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0} нс
         """#,
         "mni": #"""
         day|long|other|{0} d
@@ -8650,6 +13878,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "moh": #"""
         day|long|other|{0} d
@@ -8667,6 +13907,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mr": #"""
         day|long|other|{0} दिवस
@@ -8689,6 +13941,18 @@ enum CLDRUnitData {
         percent|long|other|{0} टक्के
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} मैल-स्कॅन्डीनेव्हियन
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} मिलिसेकंद
+        millisecond|short|other|{0} मिलिसे
+        millisecond|narrow|other|{0} मिलिसे
+        microsecond|long|other|{0} मायक्रोसेकंद
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} नॅनोसेकंद
+        nanosecond|short|other|{0} नॅसे
+        nanosecond|narrow|other|{0} नॅसे
         """#,
         "ms": #"""
         day|long|other|{0} hari
@@ -8706,6 +13970,18 @@ enum CLDRUnitData {
         percent|long|other|{0} peratus
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} batu-skandinavia
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisaat
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} mikrosaat
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosaat
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ms-Arab": #"""
         day|long|other|{0} هاري
@@ -8723,6 +13999,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mt": #"""
         day|long|other|{0} d
@@ -8740,6 +14028,21 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisekonda
+        millisecond|long|few|{0} millisekondi
+        millisecond|long|many|{0}-il millisekonda
+        millisecond|long|two|{0} millisekondi
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mua": #"""
         day|long|other|{0} d
@@ -8757,6 +14060,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mus": #"""
         day|long|other|{0} Nettv
@@ -8774,6 +14089,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "my": #"""
         day|long|other|{0} ရက်
@@ -8791,6 +14118,18 @@ enum CLDRUnitData {
         percent|long|other|{0} ရာခိုင်နှုန်း
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} စကင်ဒီနေဗီးယန်း မိုင်
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} မီလီစက္ကန့်
+        millisecond|short|other|{0} မီလီစက္ကန့်
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} မိုက်ခရိုစက္ကန့်
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} နာနိုစက္ကန့်
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "myv": #"""
         day|long|other|{0} d
@@ -8808,6 +14147,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "mzn": #"""
         day|long|other|{0} روز
@@ -8825,6 +14176,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}٪
         percent|narrow|other|{0}٪
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} میلی‌ثانیه
+        millisecond|short|other|{0} میلی‌ثانیه
+        millisecond|narrow|other|{0} میلی‌ثانیه
+        microsecond|long|other|{0} میکروثانیه
+        microsecond|short|other|{0} میکروثانیه
+        microsecond|narrow|other|{0} میکروثانیه
+        nanosecond|long|other|{0} نانوثانیه
+        nanosecond|short|other|{0} نانوثانیه
+        nanosecond|narrow|other|{0} نانوثانیه
         """#,
         "naq": #"""
         day|long|other|{0} d
@@ -8842,6 +14205,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nb": #"""
         day|long|other|{0} døgn
@@ -8861,6 +14236,21 @@ enum CLDRUnitData {
         percent|long|other|{0} prosent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} mil
+        mile-scandinavian|short|other|{0} mil
+        mile-scandinavian|narrow|other|{0}mil
+        millisecond|long|other|{0} millisekunder
+        millisecond|long|one|{0} millisekund
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekunder
+        microsecond|long|one|{0} mikrosekund
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekunder
+        nanosecond|long|one|{0} nanosekund
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nd": #"""
         day|long|other|{0} d
@@ -8878,6 +14268,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nds": #"""
         day|long|other|{0} Daag
@@ -8895,6 +14297,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ne": #"""
         day|long|other|{0} दिन
@@ -8912,6 +14326,18 @@ enum CLDRUnitData {
         percent|long|other|{0} प्रतिशत
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} माइल-स्क्यान्डिनेभियन
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} मिली सेकेन्ड
+        millisecond|short|other|{0} मि.से.
+        millisecond|narrow|other|{0}मि.से.
+        microsecond|long|other|{0} माइक्रोसेकेन्ड
+        microsecond|short|other|{0} मा.से.
+        microsecond|narrow|other|{0} मा.से.
+        nanosecond|long|other|{0} न्यानोसेकेन्ड
+        nanosecond|short|other|{0} न.से.
+        nanosecond|narrow|other|{0} न.से.
         """#,
         "nez": #"""
         day|long|other|{0} d
@@ -8929,6 +14355,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nl": #"""
         day|long|other|{0} dagen
@@ -8951,6 +14389,21 @@ enum CLDRUnitData {
         percent|long|other|{0} procent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Scandinavische mijl
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milliseconden
+        millisecond|long|one|{0} milliseconde
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microseconden
+        microsecond|long|one|{0} microseconde
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanoseconden
+        nanosecond|long|one|{0} nanoseconde
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nmg": #"""
         day|long|other|{0} d
@@ -8968,6 +14421,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nn": #"""
         day|long|other|{0} døgn
@@ -8987,6 +14452,19 @@ enum CLDRUnitData {
         percent|long|other|{0} prosent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} mil
+        mile-scandinavian|short|other|{0} mil
+        mile-scandinavian|narrow|other|{0}mil
+        millisecond|long|other|{0} millisekund
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekund
+        microsecond|long|one|{0} mikrosekund
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekund
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nnh": #"""
         day|long|other|{0} d
@@ -9004,6 +14482,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nnp": #"""
         day|long|other|{0} d
@@ -9021,6 +14511,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "no": #"""
         day|long|other|{0} døgn
@@ -9040,6 +14542,21 @@ enum CLDRUnitData {
         percent|long|other|{0} prosent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} mil
+        mile-scandinavian|short|other|{0} mil
+        mile-scandinavian|narrow|other|{0}mil
+        millisecond|long|other|{0} millisekunder
+        millisecond|long|one|{0} millisekund
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekunder
+        microsecond|long|one|{0} mikrosekund
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekunder
+        nanosecond|long|one|{0} nanosekund
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nqo": #"""
         day|long|other|ߟߏ߲ ߜߍ {0}
@@ -9057,6 +14574,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|ߝߌ߬ߟߊ߲߬ߥߊ߰ߘߋ߲ {0}
+        millisecond|short|other|ߝߥ {0}
+        millisecond|narrow|other|ߝߥ{0}
+        microsecond|long|other|ߝߌ߬ߟߊ߲߬ߢߊ߲߯ߕߊ {0}
+        microsecond|short|other|ߝߢ {0}
+        microsecond|narrow|other|ߝߢ{0}
+        nanosecond|long|other|ߝߌ߬ߟߊ߲߬ߞߏߦߋ {0}
+        nanosecond|short|other|ߝߞ {0}
+        nanosecond|narrow|other|ߝߞ{0}
         """#,
         "nr": #"""
         day|long|other|{0} d
@@ -9074,6 +14603,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nso": #"""
         day|long|other|{0} d
@@ -9091,6 +14632,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nus": #"""
         day|long|other|{0} d
@@ -9108,6 +14661,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nv": #"""
         day|long|other|{0} d
@@ -9125,6 +14690,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ny": #"""
         day|long|other|{0} d
@@ -9142,6 +14719,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "nyn": #"""
         day|long|other|{0} d
@@ -9159,6 +14748,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "oc": #"""
         day|long|other|{0} jorns
@@ -9176,6 +14777,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "om": #"""
         day|long|other|{0} d
@@ -9193,6 +14806,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "or": #"""
         day|long|other|{0} ଦିନ
@@ -9211,6 +14836,19 @@ enum CLDRUnitData {
         percent|long|other|{0} ଶତକଡ଼ା
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ମାଇଲ୍-ସ୍କାନଡିନାଭିୟ
+        mile-scandinavian|short|other|{0} ସମି
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} ମିଲିସେକେଣ୍ଡ
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        millisecond|narrow|one|{0}ms
+        microsecond|long|other|{0} ମାଇକ୍ରୋସେକେଣ୍ଡ
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ନାନୋସେକେଣ୍ଡ
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "os": #"""
         day|long|other|{0} боны
@@ -9234,6 +14872,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "osa": #"""
         day|long|other|{0} 𐒹𐓘͘𐓬𐓘
@@ -9251,6 +14901,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "pa": #"""
         day|long|other|{0} ਦਿਨ
@@ -9274,6 +14936,18 @@ enum CLDRUnitData {
         percent|long|other|{0} ਪ੍ਰਤਿਸ਼ਤ
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ਮੀਲ-ਸਕੈਂਡਿਨੇਵਿਆਈ
+        mile-scandinavian|short|other|{0} ਸਕੈਂਡ. ਮੀਲ
+        mile-scandinavian|narrow|other|{0} ਸਕੈਂਡ. ਮੀਲ
+        millisecond|long|other|{0} ਮਿਲੀਸਕਿੰਟ
+        millisecond|short|other|{0} ਮਿਲੀਸਕਿੰਟ
+        millisecond|narrow|other|{0} ਮਿ.ਸ.
+        microsecond|long|other|{0} ਮਾਈਕਰੋਸਕਿੰਟ
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ਨੈਨੋਸਕਿੰਟ
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "pa-Arab": #"""
         day|long|other|{0} d
@@ -9291,6 +14965,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}٪
         percent|narrow|other|{0}٪
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "pa-Aran-PK": #"""
         day|long|other|{0} d
@@ -9308,6 +14994,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}٪
         percent|narrow|other|{0}٪
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "pcm": #"""
         day|long|other|{0} Dè
@@ -9327,6 +15025,20 @@ enum CLDRUnitData {
         percent|long|other|{0} Pasẹnt
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} Mail-Skandínévia
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} Mílisẹ́kọn
+        millisecond|short|other|{0} Mílisẹ́kọn
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} Maíkrosẹ́kọn
+        microsecond|short|other|{0}Maiksẹk
+        microsecond|short|one|{0}Maíksẹ́k
+        microsecond|narrow|other|{0}Maiksẹk
+        microsecond|narrow|one|{0}Maíksẹ́k
+        nanosecond|long|other|{0} Nánosẹ́kọn
+        nanosecond|short|other|{0} Nansẹk
+        nanosecond|narrow|other|{0} Nansẹk
         """#,
         "pl": #"""
         day|long|other|{0} dnia
@@ -9370,6 +15082,27 @@ enum CLDRUnitData {
         percent|long|other|{0} procent
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} mili skandynawskiej
+        mile-scandinavian|long|few|{0} mile skandynawskie
+        mile-scandinavian|long|many|{0} mil skandynawskich
+        mile-scandinavian|long|one|{0} mila skandynawska
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekundy
+        millisecond|long|many|{0} milisekund
+        millisecond|long|one|{0} milisekunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundy
+        microsecond|long|many|{0} mikrosekund
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundy
+        nanosecond|long|many|{0} nanosekund
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "pms": #"""
         day|long|other|{0} d
@@ -9387,6 +15120,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "pqm": #"""
         day|long|other|{0} d
@@ -9404,6 +15149,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "prg": #"""
         day|long|other|{0} d
@@ -9421,6 +15178,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ps": #"""
         day|long|other|{0} ورځې
@@ -9446,6 +15215,20 @@ enum CLDRUnitData {
         percent|long|other|{0} سلنه
         percent|short|other|{0}٪
         percent|narrow|other|{0}٪
+        mile-scandinavian|long|other|{0} سکېنډنيوين ميلونه
+        mile-scandinavian|long|one|{0} سکېنډنيوين ميل
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ملی ثانیې
+        millisecond|long|one|{0} ملی ثانیه
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ps-PK": #"""
         day|long|other|{0} ورځے
@@ -9471,6 +15254,20 @@ enum CLDRUnitData {
         percent|long|other|{0} سلنه
         percent|short|other|{0}٪
         percent|narrow|other|{0}٪
+        mile-scandinavian|long|other|{0} سکېنډنيوين ميلونه
+        mile-scandinavian|long|one|{0} سکېنډنيوين ميل
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ملی ثانیې
+        millisecond|long|one|{0} ملی ثانیه
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "pt": #"""
         day|long|other|{0} dias
@@ -9498,6 +15295,22 @@ enum CLDRUnitData {
         percent|long|other|{0} por cento
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milhas escandinavas
+        mile-scandinavian|long|one|{0} milha escandinava
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milissegundos
+        millisecond|long|one|{0} milissegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microssegundos
+        microsecond|long|one|{0} microssegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanossegundos
+        nanosecond|long|one|{0} nanossegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "qu": #"""
         day|long|other|{0} punchaw
@@ -9515,6 +15328,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} milla escandinava
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisegundo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microsegundo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosegundo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "raj": #"""
         day|long|other|{0} d
@@ -9532,6 +15357,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "rej": #"""
         day|long|other|{0} d
@@ -9549,6 +15386,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "rhg": #"""
         day|long|other|{0} d
@@ -9566,6 +15415,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "rm": #"""
         day|long|other|{0} dis
@@ -9589,6 +15450,22 @@ enum CLDRUnitData {
         percent|long|other|{0} pertschient
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} miglias scandinavas
+        mile-scandinavian|long|one|{0} miglia scandinava
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} millisecundas
+        millisecond|long|one|{0} millisecunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microsecundas
+        microsecond|long|one|{0} microsecunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosecundas
+        nanosecond|long|one|{0} nanosecunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "rn": #"""
         day|long|other|{0} d
@@ -9606,6 +15483,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ro": #"""
         day|long|other|{0} de zile
@@ -9636,6 +15525,26 @@ enum CLDRUnitData {
         percent|long|one|{0} procent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} de mile scandinave
+        mile-scandinavian|long|few|{0} mile scandinave
+        mile-scandinavian|long|one|{0} milă scandinavă
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} de milisecunde
+        millisecond|long|few|{0} milisecunde
+        millisecond|long|one|{0} milisecundă
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} de microsecunde
+        microsecond|long|few|{0} microsecunde
+        microsecond|long|one|{0} microsecundă
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} de nanosecunde
+        nanosecond|long|few|{0} nanosecunde
+        nanosecond|long|one|{0} nanosecundă
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ro-MD": #"""
         day|long|other|{0} de zile
@@ -9669,6 +15578,26 @@ enum CLDRUnitData {
         percent|long|one|{0} procent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} de mile scandinave
+        mile-scandinavian|long|few|{0} mile scandinave
+        mile-scandinavian|long|one|{0} milă scandinavă
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} de milisecunde
+        millisecond|long|few|{0} milisecunde
+        millisecond|long|one|{0} milisecundă
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} de microsecunde
+        microsecond|long|few|{0} microsecunde
+        microsecond|long|one|{0} microsecundă
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} de nanosecunde
+        nanosecond|long|few|{0} nanosecunde
+        nanosecond|long|one|{0} nanosecundă
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "rof": #"""
         day|long|other|{0} d
@@ -9686,6 +15615,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ru": #"""
         day|long|other|{0} дня
@@ -9715,6 +15656,27 @@ enum CLDRUnitData {
         percent|long|one|{0} процент
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} скандинавской мили
+        mile-scandinavian|long|few|{0} скандинавские мили
+        mile-scandinavian|long|many|{0} скандинавских миль
+        mile-scandinavian|long|one|{0} скандинавская миля
+        mile-scandinavian|short|other|{0} ск. ми
+        mile-scandinavian|narrow|other|{0} ск. ми
+        millisecond|long|other|{0} миллисекунды
+        millisecond|long|many|{0} миллисекунд
+        millisecond|long|one|{0} миллисекунда
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} микросекунды
+        microsecond|long|many|{0} микросекунд
+        microsecond|long|one|{0} микросекунда
+        microsecond|short|other|{0} мкс
+        microsecond|narrow|other|{0} мкс
+        nanosecond|long|other|{0} наносекунды
+        nanosecond|long|many|{0} наносекунд
+        nanosecond|long|one|{0} наносекунда
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0} нс
         """#,
         "rw": #"""
         day|long|other|{0} d
@@ -9732,6 +15694,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "rwk": #"""
         day|long|other|{0} d
@@ -9749,6 +15723,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sa": #"""
         day|long|other|{0} d
@@ -9766,6 +15752,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sah": #"""
         day|long|other|{0} күн
@@ -9783,6 +15781,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} миллисөкүүндэ
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} микросөкүүндэ
+        microsecond|short|other|{0} мкс
+        microsecond|narrow|other|{0} мкс
+        nanosecond|long|other|{0} наносөкүүндэ
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0} нс
         """#,
         "saq": #"""
         day|long|other|{0} d
@@ -9800,6 +15810,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sat": #"""
         day|long|other|{0} d
@@ -9817,6 +15839,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sbp": #"""
         day|long|other|{0} d
@@ -9834,6 +15868,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sc": #"""
         day|long|other|{0} dies
@@ -9858,6 +15904,22 @@ enum CLDRUnitData {
         percent|long|other|{0} pro chentu
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} mìllias iscandìnavas
+        mile-scandinavian|long|one|{0} mìlliu iscandìnavu
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} millisegundos
+        millisecond|long|one|{0} millisegundu
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microsegundos
+        microsecond|long|one|{0} microsegundu
+        microsecond|short|other|{0}μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegundos
+        nanosecond|long|one|{0} nanosegundu
+        nanosecond|short|other|{0}ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "scn": #"""
         day|long|other|{0} d
@@ -9875,6 +15937,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sd": #"""
         day|long|other|{0} ڏينهن
@@ -9898,6 +15972,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}٪؜
         percent|narrow|other|{0}٪؜
+        mile-scandinavian|long|other|{0} اسڪینڊي نیویائي ميل
+        mile-scandinavian|short|other|{0} اسڪینڊي نیویائي ميل
+        mile-scandinavian|narrow|other|{0}ايس ايم آئي
+        millisecond|long|other|{0} ملي سيڪنڊ
+        millisecond|short|other|{0} ملي سيڪنڊ
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} مائڪرو سيڪنڊ
+        microsecond|short|other|{0} مائڪرو سيڪنڊ
+        microsecond|narrow|other|{0}مائڪرو سيڪنڊ
+        nanosecond|long|other|{0} نينو سيڪنڊ
+        nanosecond|short|other|{0} نينو سيڪنڊ
+        nanosecond|narrow|other|{0} نينو سيڪنڊ
         """#,
         "sd-Deva": #"""
         day|long|other|{0} d
@@ -9915,6 +16001,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "se": #"""
         day|long|other|{0} jándora
@@ -9936,6 +16034,19 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisekundda
+        millisecond|long|one|{0} millisekunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "seh": #"""
         day|long|other|{0} d
@@ -9953,6 +16064,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ses": #"""
         day|long|other|{0} d
@@ -9970,6 +16093,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sg": #"""
         day|long|other|{0} d
@@ -9987,6 +16122,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "shi": #"""
         day|long|other|{0} d
@@ -10004,6 +16151,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "shn": #"""
         day|long|other|{0} ဝၼ်း
@@ -10021,6 +16180,18 @@ enum CLDRUnitData {
         percent|long|other|{0} ဝၢၵ်ႈ
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} လၵ်းသၵႅၼ်ႇတီႇၼေႇဝီႇယႅၼ်ႇ
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} မီႇလီႇၸႅၵ်ႉၵၢၼ်ႉ
+        millisecond|short|other|{0} မီႇလီႇၸႅၵ်ႉ
+        millisecond|narrow|other|{0}မီႇလီႇၸႅၵ်ႉ
+        microsecond|long|other|{0} မၢႆႇၶရူဝ်ႇၸႅၵ်ႉၵၢၼ်ႉ
+        microsecond|short|other|{0} မၢႆႇၸႅၵ်ႉ
+        microsecond|narrow|other|{0}မၢႆႇၸႅၵ်ႉ
+        nanosecond|long|other|{0} ၼႃႇၼူဝ်ႇၸႅၵ်ႉၵၢၼ်ႉ
+        nanosecond|short|other|{0} ၼႃႇၸႅၵ်ႉ
+        nanosecond|narrow|other|{0}ၼႃႇၸႅၵ်ႉ
         """#,
         "shp": #"""
         day|long|other|{0} d
@@ -10038,6 +16209,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "si": #"""
         day|long|other|දින {0}
@@ -10055,6 +16238,18 @@ enum CLDRUnitData {
         percent|long|other|ප්‍රතිශතය {0}
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|ස්කැන්ඩිනේවියානු සැතපුම් {0}
+        mile-scandinavian|short|other|ස්කැසැත {0}
+        mile-scandinavian|narrow|other|ස්කැසැත {0}
+        millisecond|long|other|මිලිතත්පර {0}
+        millisecond|short|other|මිලිතත් {0}
+        millisecond|narrow|other|මිලිතත් {0}
+        microsecond|long|other|මයික්‍රොතත්පර {0}
+        microsecond|short|other|මයික්‍රොතත් {0}
+        microsecond|narrow|other|මයික්‍රොතත් {0}
+        nanosecond|long|other|නැනෝතත්පර {0}
+        nanosecond|short|other|නැත {0}
+        nanosecond|narrow|other|නැත {0}
         """#,
         "sjd": #"""
         day|long|other|{0} d
@@ -10072,6 +16267,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sje": #"""
         day|long|other|{0} d
@@ -10089,6 +16296,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sju": #"""
         day|long|other|{0} d
@@ -10106,6 +16325,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sk": #"""
         day|long|other|{0} dní
@@ -10141,6 +16372,30 @@ enum CLDRUnitData {
         percent|long|one|{0} percento
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} škandinávskych míľ
+        mile-scandinavian|long|few|{0} škandinávske míle
+        mile-scandinavian|long|many|{0} škandinávskej míle
+        mile-scandinavian|long|one|{0} škandinávska míľa
+        mile-scandinavian|short|other|{0} ŠM
+        mile-scandinavian|narrow|other|{0} ŠM
+        millisecond|long|other|{0} milisekúnd
+        millisecond|long|few|{0} milisekundy
+        millisecond|long|many|{0} milisekundy
+        millisecond|long|one|{0} milisekunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekúnd
+        microsecond|long|few|{0} mikrosekundy
+        microsecond|long|many|{0} mikrosekundy
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekúnd
+        nanosecond|long|few|{0} nanosekundy
+        nanosecond|long|many|{0} nanosekundy
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sl": #"""
         day|long|other|{0} dni
@@ -10171,6 +16426,30 @@ enum CLDRUnitData {
         percent|long|two|{0} odstotka
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} skandinavskih milj
+        mile-scandinavian|long|few|{0} skandinavske milje
+        mile-scandinavian|long|one|{0} skandinavska milja
+        mile-scandinavian|long|two|{0} skandinavski milji
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekund
+        millisecond|long|few|{0} milisekunde
+        millisecond|long|one|{0} milisekunda
+        millisecond|long|two|{0} millisekundi
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekund
+        microsecond|long|few|{0} mikrosekunde
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|long|two|{0} mikrosekundi
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekund
+        nanosecond|long|few|{0} nanosekunde
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|long|two|{0} nanosekundi
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sm": #"""
         day|long|other|{0} d
@@ -10188,6 +16467,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "smn": #"""
         day|long|other|{0} d
@@ -10205,6 +16496,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sn": #"""
         day|long|other|{0} d
@@ -10222,6 +16525,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "so": #"""
         day|long|other|{0} maalmood
@@ -10244,6 +16559,19 @@ enum CLDRUnitData {
         percent|long|other|boqolkiiba {0}
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} meyl-iskanddineyfiyaan
+        mile-scandinavian|long|one|{0} meyl-iskandineyfiyaan
+        mile-scandinavian|short|other|{0} smy
+        mile-scandinavian|narrow|other|{0} smy
+        millisecond|long|other|{0} miliseken
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} maykroseken
+        microsecond|short|other|{0} myks
+        microsecond|narrow|other|{0} myks
+        nanosecond|long|other|{0} nanoseken
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sq": #"""
         day|long|other|{0} ditë
@@ -10264,6 +16592,21 @@ enum CLDRUnitData {
         percent|long|other|{0} përqind
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milje skandinave
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekonda
+        millisecond|long|one|{0} milisekondë
+        millisecond|short|other|{0} milisek.
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekonda
+        microsecond|long|one|{0} mikrosekondë
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekonda
+        nanosecond|long|one|{0} nanosekondë
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sr": #"""
         day|long|other|{0} дана
@@ -10289,6 +16632,26 @@ enum CLDRUnitData {
         percent|long|one|{0} проценат
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} скандинавских миља
+        mile-scandinavian|long|few|{0} скандинавске миље
+        mile-scandinavian|long|one|{0} скандинавска миља
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} милисекунди
+        millisecond|long|few|{0} милисекунде
+        millisecond|long|one|{0} милисекунда
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} микросекунди
+        microsecond|long|few|{0} микросекунде
+        microsecond|long|one|{0} микросекунда
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} наносекунди
+        nanosecond|long|few|{0} наносекунде
+        nanosecond|long|one|{0} наносекунда
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sr-Cyrl-BA": #"""
         day|long|other|{0} дана
@@ -10317,6 +16680,26 @@ enum CLDRUnitData {
         percent|long|one|{0} проценат
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} скандинавских миља
+        mile-scandinavian|long|few|{0} скандинавске миље
+        mile-scandinavian|long|one|{0} скандинавска миља
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} милисекунди
+        millisecond|long|few|{0} милисекунде
+        millisecond|long|one|{0} милисекунда
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} микросекунди
+        microsecond|long|few|{0} микросекунде
+        microsecond|long|one|{0} микросекунда
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} наносекунди
+        nanosecond|long|few|{0} наносекунде
+        nanosecond|long|one|{0} наносекунда
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sr-Cyrl-ME": #"""
         day|long|other|{0} dana
@@ -10342,6 +16725,26 @@ enum CLDRUnitData {
         percent|long|one|{0} procenat
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} skandinavskih milja
+        mile-scandinavian|long|few|{0} skandinavske milje
+        mile-scandinavian|long|one|{0} skandinavska milja
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekundi
+        millisecond|long|few|{0} milisekunde
+        millisecond|long|one|{0} milisekunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundi
+        microsecond|long|few|{0} mikrosekunde
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundi
+        nanosecond|long|few|{0} nanosekunde
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sr-Latn": #"""
         day|long|other|{0} dana
@@ -10367,6 +16770,26 @@ enum CLDRUnitData {
         percent|long|one|{0} procenat
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} skandinavskih milja
+        mile-scandinavian|long|few|{0} skandinavske milje
+        mile-scandinavian|long|one|{0} skandinavska milja
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekundi
+        millisecond|long|few|{0} milisekunde
+        millisecond|long|one|{0} milisekunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundi
+        microsecond|long|few|{0} mikrosekunde
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundi
+        nanosecond|long|few|{0} nanosekunde
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sr-Latn-BA": #"""
         day|long|other|{0} dana
@@ -10395,6 +16818,26 @@ enum CLDRUnitData {
         percent|long|one|{0} procenat
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} skandinavskih milja
+        mile-scandinavian|long|few|{0} skandinavske milje
+        mile-scandinavian|long|one|{0} skandinavska milja
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisekundi
+        millisecond|long|few|{0} milisekunde
+        millisecond|long|one|{0} milisekunda
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekundi
+        microsecond|long|few|{0} mikrosekunde
+        microsecond|long|one|{0} mikrosekunda
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekundi
+        nanosecond|long|few|{0} nanosekunde
+        nanosecond|long|one|{0} nanosekunda
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "srs": #"""
         day|long|other|{0} d
@@ -10412,6 +16855,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ss": #"""
         day|long|other|{0} d
@@ -10429,6 +16884,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "st": #"""
         day|long|other|{0} d
@@ -10446,6 +16913,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "su": #"""
         day|long|other|{0} d
@@ -10463,6 +16942,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sv": #"""
         day|long|other|{0} dygn
@@ -10482,6 +16973,21 @@ enum CLDRUnitData {
         percent|long|other|{0} procent
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} mil
+        mile-scandinavian|short|other|{0} mil
+        mile-scandinavian|narrow|other|{0}mil
+        millisecond|long|other|{0} millisekunder
+        millisecond|long|one|{0} millisekund
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosekunder
+        microsecond|long|one|{0} mikrosekund
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanosekunder
+        nanosecond|long|one|{0} nanosekund
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "sw": #"""
         day|long|other|siku {0}
@@ -10505,6 +17011,56 @@ enum CLDRUnitData {
         percent|long|other|asilimia {0}
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|maili {0} za skandinavia
+        mile-scandinavian|long|one|maili {0} ya skandinavia
+        mile-scandinavian|short|other|smi {0}
+        mile-scandinavian|narrow|other|smi {0}
+        millisecond|long|other|millisekunde {0}
+        millisecond|short|other|ms {0}
+        millisecond|narrow|other|ms {0}
+        microsecond|long|other|mikrosekunde {0}
+        microsecond|short|other|mikrosekunde {0}
+        microsecond|narrow|other|mikrosekunde {0}
+        nanosecond|long|other|nanosekunde {0}
+        nanosecond|short|other|nanosekunde {0}
+        nanosecond|narrow|other|nanosekunde {0}
+        """#,
+        "sw-KE": #"""
+        day|long|other|siku {0}
+        day|short|other|siku {0}
+        day|narrow|other|siku {0}
+        week|long|other|wiki {0}
+        week|short|other|wiki {0}
+        week|narrow|other|wiki {0}
+        month|long|other|miezi {0}
+        month|long|one|mwezi {0}
+        month|short|other|miezi {0}
+        month|short|one|mwezi {0}
+        month|narrow|other|miezi {0}
+        month|narrow|one|mwezi {0}
+        year|long|other|miaka {0}
+        year|long|one|mwaka {0}
+        year|short|other|miaka {0}
+        year|short|one|mwaka {0}
+        year|narrow|other|miaka {0}
+        year|narrow|one|mwaka {0}
+        percent|long|other|asilimia {0}
+        percent|short|other|{0}%
+        percent|narrow|other|{0}%
+        mile-scandinavian|long|other|maili {0} za skandinavia
+        mile-scandinavian|long|one|maili {0} ya skandinavia
+        mile-scandinavian|short|other|smi {0}
+        mile-scandinavian|narrow|other|smi {0}
+        millisecond|long|other|millisekunde {0}
+        millisecond|short|other|ms {0}
+        millisecond|narrow|other|ms {0}
+        microsecond|long|other|maikrosekunde {0}
+        microsecond|long|one|maikroseunde {0}
+        microsecond|short|other|mikrosekunde {0}
+        microsecond|narrow|other|mikrosekunde {0}
+        nanosecond|long|other|nanosekunde {0}
+        nanosecond|short|other|nanosekunde {0}
+        nanosecond|narrow|other|nanosekunde {0}
         """#,
         "syr": #"""
         day|long|other|{0} ܝܘܡܢ̈ܐ
@@ -10534,6 +17090,28 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ܡܝܠ̈ܐ ܐܣܟܢܕܝܢܒܝܝܢ
+        mile-scandinavian|long|one|{0} ܡܝܠܐ ܐܣܟܢܕܝܢܒܝܝܢ
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ܡܝܠܝܪ̈ܦܦܐ
+        millisecond|long|one|{0} ܡܝܠܝܪܦܦܐ
+        millisecond|short|other|{0} ܡܝܠܝܪ̈ܦܦܐ
+        millisecond|short|one|{0} ܡܝܠܝܪܦܦܐ
+        millisecond|narrow|other|{0} ܡܝܠܝܪ̈ܦܦܐ
+        millisecond|narrow|one|{0} ܡܝܠܝܪܦܦܐ
+        microsecond|long|other|{0} ܡܝܟܪܘܪ̈ܦܦܐ
+        microsecond|long|one|{0} ܡܝܟܪܘܪܦܦܐ
+        microsecond|short|other|{0} ܡܝܟܪܘܖ̈ܦܦܐ
+        microsecond|short|one|{0} ܡܝܟܪܘܪܦܦܐ
+        microsecond|narrow|other|{0} ܡܝܟܪܘܖ̈ܦܦܐ
+        microsecond|narrow|one|{0} ܡܝܟܪܘܪܦܦܐ
+        nanosecond|long|other|{0} ܢܐܢܘܪ̈ܦܦܐ
+        nanosecond|long|one|{0} ܢܐܢܘܪܦܦܐ
+        nanosecond|short|other|{0} ܢܐܢܘܖ̈ܦܦܐ
+        nanosecond|short|one|{0} ܢܐܢܘܪܦܦܐ
+        nanosecond|narrow|other|{0} ܢܐܢܘܖ̈ܦܦܐ
+        nanosecond|narrow|one|{0} ܢܐܢܘܪܦܦܐ
         """#,
         "szl": #"""
         day|long|other|{0} d
@@ -10551,6 +17129,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ta": #"""
         day|long|other|{0} நாட்கள்
@@ -10576,6 +17166,22 @@ enum CLDRUnitData {
         percent|long|other|{0} சதவீதம்
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ஸ்கேண்டிநேவியன் மைல்கள்
+        mile-scandinavian|long|one|{0} ஸ்கேண்டிநேவியன் மைல்
+        mile-scandinavian|short|other|{0} ஸ்.மை.
+        mile-scandinavian|narrow|other|{0} ஸ்.மை.
+        millisecond|long|other|{0} மில்லிவிநாடிகள்
+        millisecond|long|one|{0} மில்லிவிநாடி
+        millisecond|short|other|{0} மி.வி.
+        millisecond|narrow|other|{0} மி.வி.
+        microsecond|long|other|{0} மைக்ரோவிநாடிகள்
+        microsecond|long|one|{0} மைக்ரோவிநாடி
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} நானோசெகண்டுகள்
+        nanosecond|long|one|{0} நானோசெகண்டு
+        nanosecond|short|other|{0} நா.செ.
+        nanosecond|narrow|other|{0}நா.செ.
         """#,
         "te": #"""
         day|long|other|{0} రోజులు
@@ -10598,6 +17204,22 @@ enum CLDRUnitData {
         percent|long|other|{0} శాతం
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} స్కాండినేవియన్ మైళ్లు
+        mile-scandinavian|long|one|{0} స్కాండినేవియన్ మైలు
+        mile-scandinavian|short|other|{0} స్కాం.మై.
+        mile-scandinavian|narrow|other|{0} స్కాం.మై.
+        millisecond|long|other|{0} మిల్లీసెకన్లు
+        millisecond|long|one|{0} మిల్లీసెకను
+        millisecond|short|other|{0} మి.సె
+        millisecond|narrow|other|{0}మి.సె
+        microsecond|long|other|{0} మైక్రోసెకన్లు
+        microsecond|long|one|{0} మైక్రోసెకను
+        microsecond|short|other|{0} మై.సె
+        microsecond|narrow|other|{0} మై.సె
+        nanosecond|long|other|{0} నానోసెకన్లు
+        nanosecond|long|one|{0} నానోసెకను
+        nanosecond|short|other|{0} నా.సె
+        nanosecond|narrow|other|{0} నా.సె
         """#,
         "teo": #"""
         day|long|other|{0} d
@@ -10615,6 +17237,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "tg": #"""
         day|long|other|{0} d
@@ -10632,6 +17266,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "th": #"""
         day|long|other|{0} วัน
@@ -10649,6 +17295,18 @@ enum CLDRUnitData {
         percent|long|other|{0} เปอร์เซ็นต์
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} ไมล์สแกนดิเนเวีย
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} มิลลิวินาที
+        millisecond|short|other|{0} มิลลิวินาที
+        millisecond|narrow|other|{0} มิลลิวิ
+        microsecond|long|other|{0} ไมโครวินาที
+        microsecond|short|other|{0} ไมโครวิ
+        microsecond|narrow|other|{0}ไมโครวิ
+        nanosecond|long|other|{0} นาโนวินาที
+        nanosecond|short|other|{0} นาโนวิ
+        nanosecond|narrow|other|{0}นาโนวิ
         """#,
         "ti": #"""
         day|long|other|{0} መዓልታት
@@ -10674,6 +17332,18 @@ enum CLDRUnitData {
         percent|long|other|{0} ሚእታዊ
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ሚሊሴኮንድ
+        millisecond|short|other|{0} ሚሴ
+        millisecond|narrow|other|{0} ሚሴ
+        microsecond|long|other|{0} ማይክሮ ሰከንድ
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "tig": #"""
         day|long|other|{0} d
@@ -10691,6 +17361,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "tk": #"""
         day|long|other|{0} gün
@@ -10708,6 +17390,18 @@ enum CLDRUnitData {
         percent|long|other|{0} göterim
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} skandinaw mili
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} millisekunt
+        millisecond|short|other|{0} msek
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} mikrosekunt
+        microsecond|short|other|{0} mks
+        microsecond|narrow|other|{0} mks
+        nanosecond|long|other|{0} nanosekunt
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "tn": #"""
         day|long|other|{0} d
@@ -10725,6 +17419,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "to": #"""
         day|long|other|ʻaho ʻe {0}
@@ -10742,6 +17448,18 @@ enum CLDRUnitData {
         percent|long|other|peseti ʻe {0}
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|maile fakasikanitinavia ʻe {0}
+        mile-scandinavian|short|other|msi ʻe {0}
+        mile-scandinavian|narrow|other|{0} msi
+        millisecond|long|other|milisekoni ʻe {0}
+        millisecond|short|other|ms ʻe {0}
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|mikolosekoni ʻe {0}
+        microsecond|short|other|μs ʻe {0}
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|nanosekoni ʻe {0}
+        nanosecond|short|other|ns ʻe {0}
+        nanosecond|narrow|other|{0} ns
         """#,
         "tok": #"""
         day|long|other|{0} d
@@ -10759,6 +17477,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "tr": #"""
         day|long|other|{0} gün
@@ -10776,6 +17506,18 @@ enum CLDRUnitData {
         percent|long|other|yüzde {0}
         percent|short|other|%{0}
         percent|narrow|other|%{0}
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} milisaniye
+        millisecond|short|other|{0} msn
+        millisecond|narrow|other|{0}msn
+        microsecond|long|other|{0} mikrosaniye
+        microsecond|short|other|{0} μsn
+        microsecond|narrow|other|{0} μsn
+        nanosecond|long|other|{0} nanosaniye
+        nanosecond|short|other|{0} nsn
+        nanosecond|narrow|other|{0} nsn
         """#,
         "trv": #"""
         day|long|other|{0} Jiyax
@@ -10793,6 +17535,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ts": #"""
         day|long|other|{0} d
@@ -10810,6 +17564,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "tt": #"""
         day|long|other|{0} d
@@ -10827,6 +17593,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "twq": #"""
         day|long|other|{0} d
@@ -10844,6 +17622,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "tyv": #"""
         day|long|other|{0} d
@@ -10861,6 +17651,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "tzm": #"""
         day|long|other|{0} d
@@ -10878,6 +17680,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ug": #"""
         day|long|other|{0} كۈن
@@ -10895,6 +17709,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} مىللى سېكۇنت
+        millisecond|short|other|{0} مىللىسېكۇنت
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "uk": #"""
         day|long|other|{0} дня
@@ -10927,6 +17753,29 @@ enum CLDRUnitData {
         percent|long|one|{0} відсоток
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} скандинавської милі
+        mile-scandinavian|long|few|{0} скандинавські милі
+        mile-scandinavian|long|many|{0} скандинавських миль
+        mile-scandinavian|long|one|{0} скандинавська миля
+        mile-scandinavian|short|other|{0} сканд. милі
+        mile-scandinavian|short|many|{0} сканд. миль
+        mile-scandinavian|short|one|{0} сканд. миля
+        mile-scandinavian|narrow|other|{0}ск.мл
+        millisecond|long|other|{0} мілісекунди
+        millisecond|long|many|{0} мілісекунд
+        millisecond|long|one|{0} мілісекунда
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0}мс
+        microsecond|long|other|{0} мікросекунди
+        microsecond|long|many|{0} мікросекунд
+        microsecond|long|one|{0} мікросекунда
+        microsecond|short|other|{0} мкс
+        microsecond|narrow|other|{0}мкс
+        nanosecond|long|other|{0} наносекунди
+        nanosecond|long|many|{0} наносекунд
+        nanosecond|long|one|{0} наносекунда
+        nanosecond|short|other|{0} нс
+        nanosecond|narrow|other|{0}нс
         """#,
         "ur": #"""
         day|long|other|{0} دن
@@ -10950,6 +17799,19 @@ enum CLDRUnitData {
         percent|long|other|{0} فیصد
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} اسکینڈی نیویائی میل
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ملی سیکنڈ
+        millisecond|short|other|{0} ملی سیکنڈ
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} مائیکرو سیکنڈز
+        microsecond|long|one|{0} مائیکرو سیکنڈ
+        microsecond|short|other|{0} مائیکرو سیکنڈ
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} نینو سیکنڈ
+        nanosecond|short|other|{0} نینو سیکنڈ
+        nanosecond|narrow|other|{0} نینو سیکنڈ
         """#,
         "uz": #"""
         day|long|other|{0} kun
@@ -10967,6 +17829,18 @@ enum CLDRUnitData {
         percent|long|other|{0} foiz
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} skandinav mili
+        mile-scandinavian|short|other|{0} sk. mili
+        mile-scandinavian|narrow|other|{0} sk. mili
+        millisecond|long|other|{0} millisoniya
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrosoniya
+        microsecond|short|other|{0} mks
+        microsecond|narrow|other|{0} mks
+        nanosecond|long|other|{0} nanosoniya
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "uz-Arab": #"""
         day|long|other|{0} d
@@ -10984,6 +17858,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}٪
         percent|narrow|other|{0}٪
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "uz-Cyrl": #"""
         day|long|other|{0} кун
@@ -11001,6 +17887,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} миллисония
+        millisecond|short|other|{0} мс
+        millisecond|narrow|other|{0} мс
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "vai": #"""
         day|long|other|{0} d
@@ -11018,6 +17916,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "ve": #"""
         day|long|other|{0} d
@@ -11035,6 +17945,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "vec": #"""
         day|long|other|{0} dì
@@ -11059,6 +17981,22 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} miji scandìnavi
+        mile-scandinavian|long|one|{0} mijo scandìnavo
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0} milisegondi
+        millisecond|long|one|{0} milisegondo
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0} microsegondi
+        microsecond|long|one|{0} microsegondo
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0} nanosegondi
+        nanosecond|long|one|{0} nanosegondo
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0}ns
         """#,
         "vi": #"""
         day|long|other|{0} ngày
@@ -11076,6 +18014,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} dặm scandinavia
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} mili giây
+        millisecond|short|other|{0} mili giây
+        millisecond|narrow|other|{0} mili giây
+        microsecond|long|other|{0} micrô giây
+        microsecond|short|other|{0} micrô giây
+        microsecond|narrow|other|{0} micrô giây
+        nanosecond|long|other|{0} nano giây
+        nanosecond|short|other|{0} nano giây
+        nanosecond|narrow|other|{0} nano giây
         """#,
         "vmw": #"""
         day|long|other|{0} d
@@ -11093,6 +18043,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "vun": #"""
         day|long|other|{0} d
@@ -11110,6 +18072,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "wa": #"""
         day|long|other|{0} d
@@ -11127,6 +18101,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "wae": #"""
         day|long|other|{0} täg
@@ -11145,6 +18131,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "wal": #"""
         day|long|other|{0} d
@@ -11162,6 +18160,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "wo": #"""
         day|long|other|{0} d
@@ -11179,6 +18189,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "xh": #"""
         day|long|other|{0} d
@@ -11196,6 +18218,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "xnr": #"""
         day|long|other|{0} d
@@ -11213,6 +18247,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "xog": #"""
         day|long|other|{0} d
@@ -11230,6 +18276,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "yav": #"""
         day|long|other|{0} d
@@ -11247,6 +18305,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "yi": #"""
         day|long|other|{0} d
@@ -11264,6 +18334,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "yo": #"""
         day|long|other|ọj {0}
@@ -11281,6 +18363,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "yo-BJ": #"""
         day|long|other|ɔj {0}
@@ -11298,6 +18392,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "yrl": #"""
         day|long|other|{0} ara-ita
@@ -11315,6 +18421,76 @@ enum CLDRUnitData {
         percent|long|other|{0} sẽtu rupi
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milha esikãdinaua-ita
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} mirisegũdu rupi
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrusegũdu-ita
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanusegũdu-ita
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
+        """#,
+        "yrl-CO": #"""
+        day|long|other|{0} ara-ita
+        day|short|other|{0} ara
+        day|narrow|other|{0} ara
+        week|long|other|{0} sẽmãna-ita
+        week|short|other|{0} sem
+        week|narrow|other|{0} sem
+        month|long|other|{0} yasí-ita
+        month|short|other|{0} yasí
+        month|narrow|other|{0} yasí
+        year|long|other|{0} akayú-ita
+        year|short|other|{0} akayú
+        year|narrow|other|{0} akayú
+        percent|long|other|{0} sẽtu rupi
+        percent|short|other|{0}%
+        percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milla esikãdinaua-ita
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} mirisegũdu rupi
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrusegũdu-ita
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanusegũdu-ita
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
+        """#,
+        "yrl-VE": #"""
+        day|long|other|{0} ara-ita
+        day|short|other|{0} ara
+        day|narrow|other|{0} ara
+        week|long|other|{0} sẽmãna-ita
+        week|short|other|{0} sem
+        week|narrow|other|{0} sem
+        month|long|other|{0} yasí-ita
+        month|short|other|{0} yasí
+        month|narrow|other|{0} yasí
+        year|long|other|{0} akayú-ita
+        year|short|other|{0} akayú
+        year|narrow|other|{0} akayú
+        percent|long|other|{0} sẽtu rupi
+        percent|short|other|{0}%
+        percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} milla esikãdinaua-ita
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} mirisegũdu rupi
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} mikrusegũdu-ita
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} nanusegũdu-ita
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "yue": #"""
         day|long|other|{0} 天
@@ -11332,6 +18508,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} 斯堪地那維亞英里
+        mile-scandinavian|short|other|{0} 斯堪地那維亞英里
+        mile-scandinavian|narrow|other|{0} 斯堪地那維亞英里
+        millisecond|long|other|{0} 毫秒
+        millisecond|short|other|{0} 毫秒
+        millisecond|narrow|other|{0} 毫秒
+        microsecond|long|other|{0} 微秒
+        microsecond|short|other|{0} 微秒
+        microsecond|narrow|other|{0} 微秒
+        nanosecond|long|other|{0} 奈秒
+        nanosecond|short|other|{0} 奈秒
+        nanosecond|narrow|other|{0} 奈秒
         """#,
         "yue-Hans": #"""
         day|long|other|{0} 天
@@ -11349,6 +18537,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} 斯堪地那维亚英里
+        mile-scandinavian|short|other|{0} 斯堪地那维亚英里
+        mile-scandinavian|narrow|other|{0} 斯堪地那维亚英里
+        millisecond|long|other|{0} 毫秒
+        millisecond|short|other|{0} 毫秒
+        millisecond|narrow|other|{0} 毫秒
+        microsecond|long|other|{0} 微秒
+        microsecond|short|other|{0} 微秒
+        microsecond|narrow|other|{0} 微秒
+        nanosecond|long|other|{0} 奈秒
+        nanosecond|short|other|{0} 奈秒
+        nanosecond|narrow|other|{0} 奈秒
         """#,
         "za": #"""
         day|long|other|{0} d
@@ -11366,6 +18566,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "zgh": #"""
         day|long|other|{0} d
@@ -11383,6 +18595,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0} %
         percent|narrow|other|{0} %
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} μs
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
         "zh": #"""
         day|long|other|{0}天
@@ -11400,6 +18624,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0}斯堪的纳维亚英里
+        mile-scandinavian|short|other|{0}斯堪的纳维亚英里
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0}毫秒
+        millisecond|short|other|{0}毫秒
+        millisecond|narrow|other|{0}ms
+        microsecond|long|other|{0}微秒
+        microsecond|short|other|{0}微秒
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0}纳秒
+        nanosecond|short|other|{0}纳秒
+        nanosecond|narrow|other|{0}ns
         """#,
         "zh-Hant": #"""
         day|long|other|{0}天
@@ -11417,6 +18653,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0}斯堪地那維亞里
+        mile-scandinavian|short|other|{0}斯堪地那維亞里
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0}毫秒
+        millisecond|short|other|{0}毫秒
+        millisecond|narrow|other|{0}毫秒
+        microsecond|long|other|{0}微秒
+        microsecond|short|other|{0}微秒
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0}奈秒
+        nanosecond|short|other|{0}奈秒
+        nanosecond|narrow|other|{0}ns
         """#,
         "zh-Hant-HK": #"""
         day|long|other|{0}日
@@ -11434,6 +18682,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0}斯堪地那維亞里
+        mile-scandinavian|short|other|{0}斯堪地那維亞里
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0}毫秒
+        millisecond|short|other|{0}毫秒
+        millisecond|narrow|other|{0}毫秒
+        microsecond|long|other|{0}微秒
+        microsecond|short|other|{0}微秒
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0}納秒
+        nanosecond|short|other|{0}納秒
+        nanosecond|narrow|other|{0}ns
         """#,
         "zh-Hant-MO": #"""
         day|long|other|{0}日
@@ -11451,6 +18711,18 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0}斯堪地那維亞里
+        mile-scandinavian|short|other|{0}斯堪地那維亞里
+        mile-scandinavian|narrow|other|{0}smi
+        millisecond|long|other|{0}毫秒
+        millisecond|short|other|{0}毫秒
+        millisecond|narrow|other|{0}毫秒
+        microsecond|long|other|{0}微秒
+        microsecond|short|other|{0}微秒
+        microsecond|narrow|other|{0}μs
+        nanosecond|long|other|{0}納秒
+        nanosecond|short|other|{0}納秒
+        nanosecond|narrow|other|{0}ns
         """#,
         "zu": #"""
         day|long|other|{0} izinsuku
@@ -11475,6 +18747,19 @@ enum CLDRUnitData {
         percent|long|other|{0}%
         percent|short|other|{0}%
         percent|narrow|other|{0}%
+        mile-scandinavian|long|other|{0} smi
+        mile-scandinavian|short|other|{0} smi
+        mile-scandinavian|narrow|other|{0} smi
+        millisecond|long|other|{0} ms
+        millisecond|short|other|{0} ms
+        millisecond|narrow|other|{0} ms
+        microsecond|long|other|{0} microseconds
+        microsecond|long|one|{0} microsecond
+        microsecond|short|other|{0} μs
+        microsecond|narrow|other|{0} μs
+        nanosecond|long|other|{0} ns
+        nanosecond|short|other|{0} ns
+        nanosecond|narrow|other|{0} ns
         """#,
     ]
 }

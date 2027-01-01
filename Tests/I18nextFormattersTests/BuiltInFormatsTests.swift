@@ -208,6 +208,20 @@ struct BuiltInFormatsTests {
         #expect(ru.t("d", .init(variables: ["v": 1234.5])).hasSuffix(" дней"))
     }
 
+    @Test func subSecondAndScandinavianMileUnitsWorkOnEveryPlatform() {
+        let templates = [
+            "ms": "{{v, number(style: unit; unit: millisecond)}}",
+            "us": "{{v, number(style: unit; unit: microsecond; unitDisplay: long)}}",
+            "ns": "{{v, number(style: unit; unit: nanosecond; unitDisplay: narrow)}}",
+            "smi": "{{v, number(style: unit; unit: mile-scandinavian)}}",
+        ]
+        let i18n = makeI18n(lng: "en", templates)
+        #expect(i18n.t("ms", .init(variables: ["v": 2.5])) == "2.5 ms")
+        #expect(i18n.t("us", .init(variables: ["v": 2])) == "2 microseconds")
+        #expect(i18n.t("ns", .init(variables: ["v": 1])) == "1ns")
+        #expect(i18n.t("smi", .init(variables: ["v": 3])) == "3 smi")
+    }
+
     @Test func longCompactNamesAgreeWithTheNumber() {
         let en = makeI18n([
             "n": "{{v, number(notation: compact; compactDisplay: long)}}",

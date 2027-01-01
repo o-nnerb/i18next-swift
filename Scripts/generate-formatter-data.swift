@@ -312,7 +312,8 @@ let unitProbe = """
     tags.forEach(function (tag) {
         if (Intl.NumberFormat.supportedLocalesOf([tag]).length === 0) return;
         var plurals = new Intl.PluralRules(tag), rows = [];
-        ['day', 'week', 'month', 'year', 'percent'].forEach(function (unit) {
+        ['day', 'week', 'month', 'year', 'percent', 'mile-scandinavian', 'millisecond', 'microsecond', 'nanosecond']
+            .forEach(function (unit) {
             ['long', 'short', 'narrow'].forEach(function (width) {
                 var format = new Intl.NumberFormat(tag, { style: 'unit', unit: unit, unitDisplay: width });
                 var forms = {};

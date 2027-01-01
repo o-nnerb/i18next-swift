@@ -65,13 +65,13 @@ The options are `Intl`'s: `minimumFractionDigits`, `maximumFractionDigits`, `min
 The behavior was checked against i18next 27.2.2 on thousands of values (13,043 scenarios, on Apple platforms), and these
 are the known gaps:
 
-- Numbers: `day`, `week`, `month`, `year` and `percent`, and the names of `compactDisplay: long`, come from tables
-  read out of the ICU on macOS (`CLDRUnitData`, `CLDRCompactData`), so they work on every platform. The other units go
-  through Foundation's `Measurement`, which has none for `mile-scandinavian`, `mile-per-gallon` or compounds such as
-  `kilometer-per-day`, and does not translate `millisecond`, `microsecond` and `nanosecond` for every locale; those
-  are left as written. The rest (length, mass, volume, temperature, speed, information storage, `second` to `hour`, …)
-  match `Intl`, and need Apple platforms: elsewhere Foundation has no `Measurement.FormatStyle`, and they too are left
-  as written.
+- Numbers: `day`, `week`, `month`, `year`, `percent`, `mile-scandinavian`, `millisecond`, `microsecond` and
+  `nanosecond`, and the names of `compactDisplay: long`, come from tables read out of the ICU on macOS
+  (`CLDRUnitData`, `CLDRCompactData`), so they work on every platform. The other units go through Foundation's
+  `Measurement`, which has none for `mile-per-gallon` or compounds such as `kilometer-per-day`; those are left as
+  written. The rest (length, mass, volume, temperature, speed, information storage, `second` to `hour`, …) match
+  `Intl`, and need Apple platforms: elsewhere Foundation has no `Measurement.FormatStyle`, and they too are left as
+  written.
 - A negative compact amount in Hebrew has its invisible direction marks in another order.
 - Dates: a JavaScript number is milliseconds since the epoch, as in i18next. Text is also read as an ISO 8601 date,
   which JSON has no type for. `UTC`, `GMT` and `Etc/UTC` are one zone named "UTC", as in `Intl`; other zone names
