@@ -34,6 +34,9 @@ jobs:
     name: "Swift CI"
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     uses: request-dl/.github/.github/workflows/swift-ci.yaml@main
+    # Only the token of the coverage upload: the shared workflow needs no other secret.
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       name: i18next-swift
       product-name: I18next
@@ -85,6 +88,5 @@ jobs:
       enable-release-builds: true
       enable-static-sdk: true
 
-      # Step 5 – Needs a Codecov token for this repository, passed as
-      # `secrets: { CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }} }` next to `with`.
-      enable-coverage-upload: false
+      # Step 5 – Coverage of the Apple and Linux tests, sent to Codecov
+      enable-coverage-upload: true
