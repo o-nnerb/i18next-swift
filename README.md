@@ -2,7 +2,7 @@
 
 [![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fo-nnerb%2Fi18next-swift%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/o-nnerb/i18next-swift)
 [![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fo-nnerb%2Fi18next-swift%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/o-nnerb/i18next-swift)
-[![CI](https://github.com/o-nnerb/i18next-swift/actions/workflows/swift-ci.yaml/badge.svg)](https://github.com/o-nnerb/i18next-swift/actions/workflows/swift-ci.yaml)
+[![codecov](https://codecov.io/gh/o-nnerb/i18next-swift/graph/badge.svg)](https://codecov.io/gh/o-nnerb/i18next-swift)
 
 A from-scratch Swift port of [i18next](https://github.com/i18next/i18next). Swift 6.4, language mode 6, `defaultIsolation(nil)`.
 
