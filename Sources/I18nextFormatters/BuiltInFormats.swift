@@ -15,6 +15,7 @@ import I18next
 /// options.formats = BuiltInFormats.all
 /// ```
 public enum BuiltInFormats {
+    /// Every built-in format, keyed by the name used in a translation.
     public static var all: [String: I18next.Format] {
         [
             "number": NumberFormats.number,

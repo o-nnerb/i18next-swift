@@ -106,16 +106,19 @@ extension JSONValue: ExpressibleByDictionaryLiteral {
 // MARK: - Accessors
 
 extension JSONValue {
+    /// The string, or `nil` when the value is of another kind.
     public var stringValue: String? {
         if case .string(let value) = self { return value }
         return nil
     }
 
+    /// The object, or `nil` when the value is of another kind.
     public var objectValue: [String: JSONValue]? {
         if case .object(let value) = self { return value }
         return nil
     }
 
+    /// The value of `key`, or `nil` when this is not an object or has no such key.
     public subscript(key: String) -> JSONValue? {
         objectValue?[key]
     }

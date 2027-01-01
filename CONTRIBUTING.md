@@ -10,7 +10,7 @@ swift test
 The sources are formatted with the `.swift-format` file in the root, and CI checks it together with the license header
 of each file. `main` takes pull requests only, squash-merged, with signed commits.
 
-The documentation is in the `Documentation.docc` folder of each target, and its module list in `.spi.yml`.
+The documentation is in the `<Module>.docc` folder of each target, and its module list in `.spi.yml`.
 
 ## Conformance
 

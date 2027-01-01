@@ -20,6 +20,7 @@ public protocol LanguageDetector: Sendable {
 }
 
 extension LanguageDetector {
+    /// Does nothing by default, for detectors that do not remember the language.
     public func cacheUserLanguage(_ language: String) async {}
 }
 
