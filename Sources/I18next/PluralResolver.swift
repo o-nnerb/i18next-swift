@@ -144,9 +144,8 @@ public struct PluralResolver: Sendable {
 
     /// The plural forms the language has, in CLDR order (what `Intl.PluralRules` reports as `pluralCategories`).
     public func categories(for code: String, ordinal: Bool = false) -> [PluralCategory] {
-        let lng = code == "dev" ? "en" : code
         let table = ordinal ? CLDRPluralData.ordinalCategories : CLDRPluralData.cardinalCategories
-        return table[lng] ?? table[LanguageUtils().languagePart(lng)] ?? table["en"] ?? []
+        return Self.entry(for: code, in: table) ?? table["en"] ?? []
     }
 
     /// The suffixes of every plural form the language has: `_zero`, `_one`, … (`_ordinal_one`, …).
@@ -154,12 +153,19 @@ public struct PluralResolver: Sendable {
         categories(for: lng, ordinal: ordinal).map { separator + (ordinal ? "ordinal" + separator : "") + $0.rawValue }
     }
 
-    /// The exact tag (`pt-PT`), then its language (`pt`). An unknown language gets English cardinal rules and
-    /// no ordinal rules, which is what `Intl.PluralRules` falls back to.
+    /// An unknown language gets English cardinal rules and no ordinal rules, which is what `Intl.PluralRules` falls
+    /// back to.
     static func rule(for code: String, ordinal: Bool) -> PluralRule? {
-        let lng = code == "dev" ? "en" : code  // i18next's placeholder language uses English rules
         let table = ordinal ? CLDRPluralData.ordinal : CLDRPluralData.cardinal
-        if let rule = table[lng] ?? table[LanguageUtils().languagePart(lng)] { return rule }
+        if let rule = entry(for: code, in: table) { return rule }
         return ordinal ? nil : CLDRPluralData.cardinal["en"]
+    }
+
+    /// What `table` holds for the exact tag (`pt-PT`, also written `pt-pt` or `pt_PT`), else for its language (`pt`).
+    private static func entry<Value>(for code: String, in table: [String: Value]) -> Value? {
+        let lng = code == "dev" ? "en" : code  // i18next's placeholder language uses English rules
+        return table[lng]
+            ?? BCP47.canonical(LanguageUtils.hyphenated(lng)).flatMap { table[$0] }
+            ?? table[LanguageUtils().languagePart(lng)]
     }
 }

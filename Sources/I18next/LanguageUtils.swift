@@ -85,7 +85,7 @@ public struct LanguageUtils: Sendable {
         return format(kept.joined(separator: "-"))
     }
 
-    private static func hyphenated(_ code: String) -> String {
+    static func hyphenated(_ code: String) -> String {
         String(code.map { $0 == "_" ? "-" : $0 })
     }
 

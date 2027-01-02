@@ -31,6 +31,12 @@ Translation files in the i18next v4 JSON format work unchanged: plural and conte
 The tests hold 2,226 scenarios with the answer i18next 27.2.2 itself gives for each, computed by running it inside
 JavaScriptCore. Four are known differences, listed with their reasons in `ConformanceTests.swift`.
 
+## Changing to a language `supportedLngs` leaves out
+
+``I18next/changeLanguage(_:)`` keeps a regional variant of a supported language (`de-AT` when `de` is supported), so
+that formats follow the region, where i18next switches to `de` unless `de-AT` has translations. And when nothing
+supported matches and there is no fallback, the port takes the language as asked, while i18next keeps the current one.
+
 ## Not ported: `overloadTranslationOptionHandler`
 
 i18next lets `t("key", "default value")` and `t("key", "default", { ... })` stand for `t("key", { defaultValue: ... })`,
