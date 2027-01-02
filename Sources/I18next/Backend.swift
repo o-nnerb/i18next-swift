@@ -19,6 +19,7 @@ public protocol Backend: Sendable {
 }
 
 extension Backend {
+    /// Ignores the missing key by default, for backends that cannot store it.
     public func create(
         languages: [String],
         namespace: String,
