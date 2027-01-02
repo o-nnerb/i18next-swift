@@ -1,4 +1,4 @@
-// Copyright (c) 2027 Brenno Giovanini de Moura
+// Copyright (c) 2026 Brenno Giovanini de Moura
 // SPDX-License-Identifier: MIT
 
 import Testing
