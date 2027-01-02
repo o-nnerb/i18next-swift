@@ -52,7 +52,7 @@ jobs:
       enable-header-validation: true
       header-use-regex: true
       header-template: |
-        // Copyright (\(c\) 2026 Brenno Giovanini de Moura|© 1991-[0-9]{4} Unicode, Inc\.)
+        // Copyright (\(c\) 20[0-9]{2} Brenno Giovanini de Moura|© 1991-[0-9]{4} Unicode, Inc\.)
         // SPDX-License-Identifier: (MIT|Unicode-3\.0)
 
       # Step 2 – Format (generated files opt out with `swift-format-ignore-file`)
