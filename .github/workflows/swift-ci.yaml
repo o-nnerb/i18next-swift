@@ -8,6 +8,7 @@ on:
       - 'Sources/**'
       - 'Tests/**'
       - '.swift-format'
+      - '.github/workflows/swift-ci.yaml'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
@@ -67,6 +68,9 @@ jobs:
       package-name: "i18next-swift-Package"
       xcode-version: '27.3'
       apple-coverage-enabled: true
+      # Xcode's compilation cache for the Apple tests. Pull requests only restore it; a push to
+      # main saves it.
+      apple-tests-compilation-cache-enabled: true
       apple-tests-matrix: >-
         [{"destination":"platform=iOS Simulator,arch=arm64,name=iPhone 18 Pro,OS=27.2","name":"iOS"},
         {"destination":"platform=iOS Simulator,arch=arm64,name=iPad (A16),OS=27.2","name":"iPadOS"},
