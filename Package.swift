@@ -18,7 +18,7 @@ let package = Package(
     ],
     dependencies: [
         // Provides `Lock` (os_unfair_lock / pthread / SRWLOCK) and `AsyncSemaphore`.
-        .package(url: "https://github.com/o-nnerb/swift-async-stream.git", from: "3.0.2"),
+        .package(url: "https://github.com/o-nnerb/swift-async-stream.git", from: "3.1.0"),
         .package(
             url: "https://github.com/request-dl/request-dl-nio.git",
             from: "4.6.0"
