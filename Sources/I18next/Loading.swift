@@ -43,8 +43,10 @@ extension I18next {
         }
     }
 
-    /// Loads `lng` (and its fallbacks), then makes it the active language. `nil` asks the detector, and changes
-    /// nothing without one.
+    /// Loads `lng` (and its fallbacks), then makes it the active language. One that
+    /// ``I18next/Options/supportedLngs`` has neither as itself nor as its language, and that has no translations,
+    /// gives way to the closest supported one, or the first fallback; with neither, it is taken as asked. `nil` asks
+    /// the detector, and changes nothing without one, or when it finds nothing and there is no fallback.
     ///
     /// The most recently *requested* change wins, whatever order the loads finish in. Cancelling the task gives the
     /// change up: the call returns at once, and the latest change that wasn't cancelled is the one made.
@@ -64,7 +66,12 @@ extension I18next {
         if requested == nil, let detector = options.languageDetector {
             requested = languageUtils.bestMatch(from: await detector.detect())
         }
-        let formatted = requested.map(languageUtils.format)
+        guard let requested else {
+            hub.emit(.languageChanging(nil))
+            await abandonChange(token)
+            return LoadReport()
+        }
+        let formatted = supportedLanguage(languageUtils.format(requested))
         hub.emit(.languageChanging(formatted))
 
         let languages = languagesToLoad(for: formatted)
@@ -94,13 +101,26 @@ extension I18next {
                 return report
             }
         }
-        // Given up. An earlier change may have been waiting to know whether this one would happen.
+        await abandonChange(token)
+        return report
+    }
+
+    /// A regional variant of a supported language is kept, for the formats to follow the region.
+    private func supportedLanguage(_ lng: String) -> String {
+        let isKnown =
+            languageUtils.isSupported(lng)
+            || languageUtils.isSupported(languageUtils.languagePart(lng))
+            || store.hasLanguageSomeTranslations(lng: lng)
+        return isKnown ? lng : languageUtils.bestMatch(from: [lng]) ?? lng
+    }
+
+    /// Gives the change up. An earlier one may have been waiting to know whether this one would happen.
+    private func abandonChange(_ token: Int) async {
         let change = state.withLock { state in
             state.pendingChanges.remove(token)
             return state.applyFinishedChange()
         }
         await announce(change)
-        return report
     }
 
     private enum ChangeStep {

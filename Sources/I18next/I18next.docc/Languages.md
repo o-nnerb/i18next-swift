@@ -25,7 +25,8 @@ await i18n.initialize()
 also when it comes from ``I18next/Options/lng``. As in i18next, that includes `cimode`, so skip it if you persist
 the value.
 
-``I18next/changeLanguage(_:)`` with `nil` detects again. Without a detector it changes nothing, as in i18next.
+``I18next/changeLanguage(_:)`` with `nil` detects again. Without a detector it changes nothing, as in i18next. A
+detector that finds nothing gives the first fallback, and without one the language stays as it is.
 
 With ``I18next/Options/nonExplicitSupportedLngs``, a regional variant such as `de-AT` is accepted when `de` is
 supported.
@@ -45,3 +46,8 @@ i18n.dir()          // the resolved language's direction
 
 ``I18next/setLanguage(_:)`` switches immediately. When resources come from a backend, use
 ``I18next/changeLanguage(_:)`` instead, which loads first and applies afterwards. See <doc:Loading-Resources>.
+
+``I18next/changeLanguage(_:)`` also keeps to ``I18next/Options/supportedLngs``. With `["en", "de"]` supported and
+`["en"]` as fallback, asking for `de-AT` keeps the region, because its language is supported, while `fr` gives way to
+`en`. A language that already has translations is kept either way, and ``I18next/setLanguage(_:)`` takes any language
+as it is.
